@@ -7,12 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( ! class_exists( __NAMESPACE__ . '\StreamCast_PromoBanner' ) ) {
 
     class StreamCast_PromoBanner {
-        const DISMISSED_KEY   = 'streamcast_promo_banner_dismissed_permanent';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
-
-        /** Target landing URLs */
-        const DASHBOARD_URL    = 'https://bplugins.com/products/streamcast-radio-player/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
-        const PLUGINS_PAGE_URL = 'https://bplugins.com/products/streamcast-radio-player/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+        const DISMISSED_KEY = 'streamcast_promo_banner_dismissed_permanent';
 
         public function __construct() {
             add_action( 'admin_notices',                            [ $this, 'render' ] );
@@ -79,35 +74,10 @@ if ( ! class_exists( __NAMESPACE__ . '\StreamCast_PromoBanner' ) ) {
         }
 
         /**
-         * Check if current date is past December 5, 2026
-         */
-        private function is_expired(): bool {
-            $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
-            $current_time     = time();
-            return ( $current_time > $expiry_timestamp );
-        }
-
-        /**
          * Check if current user has permanently dismissed the banner
          */
         private function is_dismissed(): bool {
             return (bool) get_user_meta( get_current_user_id(), self::DISMISSED_KEY, true );
-        }
-
-        /**
-         * Check if Pro / Premium version is active
-         */
-        private function is_pro_active(): bool {
-            if ( defined( 'STREAMCAST_HAS_PRO' ) && STREAMCAST_HAS_PRO ) {
-                return true;
-            }
-            if ( file_exists( dirname( __DIR__ ) . '/inc/class-streamcast-metabox-pro.php' ) ) {
-                return true;
-            }
-            if ( function_exists( 'str_fs' ) && str_fs()->can_use_premium_code() ) {
-                return true;
-            }
-            return false;
         }
 
         /**
@@ -117,13 +87,16 @@ if ( ! class_exists( __NAMESPACE__ . '\StreamCast_PromoBanner' ) ) {
             if ( ! $this->is_plugin_screen() ) {
                 return true;
             }
-            if ( $this->is_expired() ) {
+            // The sale page itself needs no banner above it
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            if ( isset( $_GET['page'] ) && Deal::SLUG === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+                return true;
+            }
+            // Hide when the sale has ended or the site is on Pro
+            if ( ! Deal::isActive() ) {
                 return true;
             }
             if ( $this->is_dismissed() ) {
-                return true;
-            }
-            if ( $this->is_pro_active() ) {
                 return true;
             }
             return false;
@@ -137,17 +110,18 @@ if ( ! class_exists( __NAMESPACE__ . '\StreamCast_PromoBanner' ) ) {
          * Add promotional upgrade link under plugin name in plugins.php
          */
         public function add_plugin_action_link( array $links ): array {
-            if ( $this->is_expired() || $this->is_pro_active() ) {
+            if ( ! Deal::isActive() ) {
                 return $links;
             }
 
-            $campaign_url = esc_url( self::PLUGINS_PAGE_URL );
-            $link_text    = esc_html__( 'Black Friday Sale – 45% OFF', 'streamcast' );
-
             $links['streamcast_bfcm'] = sprintf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer" style="color: #d63638; font-weight: 700;">%s</a>',
-                $campaign_url,
-                $link_text
+                '<a href="%s" style="color: #d63638; font-weight: 700;">%s</a>',
+                esc_url( Deal::url() ),
+                sprintf(
+                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                    esc_html__( 'Get Pro Now and Save %s in this BFCM!', 'streamcast' ),
+                    esc_html( Deal::offText() )
+                )
             );
 
             return $links;
@@ -238,11 +212,11 @@ if ( ! class_exists( __NAMESPACE__ . '\StreamCast_PromoBanner' ) ) {
                 flex: 1;
                 padding: 16px 24px;
                 display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: center;
-                gap: 10px;
-                padding-right: 38px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 24px;
+                padding-right: 48px;
             }
 
             /* Left Text Stack */
@@ -317,7 +291,8 @@ if ( ! class_exists( __NAMESPACE__ . '\StreamCast_PromoBanner' ) ) {
                 align-items: center !important;
                 gap: 6px !important;
                 line-height: 1.2 !important;
-                margin-top: 2px !important;
+                margin: 0 !important;
+                flex-shrink: 0 !important;
             }
             #streamcast-promo-banner .streamcast-btn-cta:hover {
                 background: var(--bpl-primary-hover) !important;
@@ -424,7 +399,6 @@ if ( ! class_exists( __NAMESPACE__ . '\StreamCast_PromoBanner' ) ) {
         public function render(): void {
             if ( $this->should_skip() ) { return; }
 
-            $coupon_url = esc_url( self::DASHBOARD_URL );
             $icon_url   = esc_url( plugins_url( 'assets/images/promo-icon.png', dirname( __DIR__ ) . '/streamcast.php' ) );
             ?>
             <div id="streamcast-promo-banner" class="notice">
@@ -439,7 +413,17 @@ if ( ! class_exists( __NAMESPACE__ . '\StreamCast_PromoBanner' ) ) {
                 <div class="streamcast-content-zone">
                     <div class="streamcast-text-stack">
                         <div class="streamcast-headline">
-                            <span><?php esc_html_e( "StreamCast's Biggest Black Friday Sale is Live – Up to 45% OFF!", 'streamcast' ); ?></span>
+                            <span>
+                                <?php
+                                echo esc_html(
+                                    sprintf(
+                                        /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                        __( "StreamCast's Biggest Black Friday Sale is Live – Save %s!", 'streamcast' ),
+                                        Deal::offText()
+                                    )
+                                );
+                                ?>
+                            </span>
                         </div>
                         <p class="streamcast-desc">
                             <?php esc_html_e( 'The biggest deal of the year is here! This is your once-a-year opportunity to upgrade to StreamCast Pro at an exclusive price.', 'streamcast' ); ?> <br class="streamcast-desc-break" /><?php esc_html_e( 'Unlock 85+ radio skins, live "Now Playing" metadata, auto station fetcher, and everything you need for live radio streaming!', 'streamcast' ); ?>
@@ -453,7 +437,7 @@ if ( ! class_exists( __NAMESPACE__ . '\StreamCast_PromoBanner' ) ) {
                     </div>
 
                     <!-- CTA Button -->
-                    <a href="<?php echo esc_url( $coupon_url ); ?>" target="_blank" rel="noopener noreferrer" class="streamcast-btn-cta">
+                    <a href="<?php echo esc_url( Deal::url() ); ?>" class="streamcast-btn-cta">
                         <?php esc_html_e( 'Unlock PRO Features →', 'streamcast' ); ?>
                     </a>
                 </div>

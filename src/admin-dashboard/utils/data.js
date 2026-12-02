@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { gutenbergTabIcon, shortcodeTabIcon } from './icons';
 
 const slug = 'streamcast';
@@ -103,13 +103,6 @@ export const welcomeInfo = ( adminUrl ) => {
 			],
 		},
 		changelogs: [
-			{
-				version: '2.4.8 - 17 Nov, 2026',
-				type: 'enhancement',
-				list: [
-					'<strong>Enhancement:</strong> Added Black Friday promotional banner and campaign notices.',
-				],
-			},
 			{
 				version: '2.4.7 - 27 October 2026',
 				type: 'Fix',
@@ -255,4 +248,74 @@ export const pricingInfo = {
 	featured: {
 		selected: 3, // choose from licenses item
 	},
+};
+
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (StreamCast\Admin\Deal).
+export const dealPageInfo = ( info ) => {
+	const {
+		version,
+		endTime = 0,
+		discount = 0,
+		upTo = 0,
+		coupon = '',
+		dashboardUrl = '',
+	} = info;
+	const { media, freemius } = dashboardInfo( { version } );
+	const productSlug = 'streamcast-radio-player';
+	const utm =
+		'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date( endTime ).toLocaleDateString( undefined, {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+		timeZone: 'UTC',
+	} );
+
+	return {
+		name: 'StreamCast',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __( 'Black Friday · Cyber Monday', 'streamcast' ),
+			licenses: [ 1, 3, null ],
+			featured: 3,
+			hero: {
+				description: __(
+					'You are on the free version. Upgrade at our lowest price of the year and unlock 80+ radio skins, an audio visualizer, live now-playing metadata and more.',
+					'streamcast'
+				),
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				items: [
+					{ title: __( 'Professional Skin Library', 'streamcast' ), description: __( 'Choose from 80+ ready-made radio player skins', 'streamcast' ) },
+					{ title: __( 'Audio Visualizer', 'streamcast' ), description: __( 'Show animated bars that move with the music', 'streamcast' ) },
+					{ title: __( 'Full Metadata Fetching', 'streamcast' ), description: __( 'Show the artist and track name that are playing now', 'streamcast' ) },
+					{ title: __( 'Background Image Support', 'streamcast' ), description: __( 'Put your own image behind the player', 'streamcast' ) },
+					{ title: __( 'Typography Control', 'streamcast' ), description: __( 'Pick the fonts of the station name, artist and time', 'streamcast' ) },
+					{ title: __( 'Priority Expert Support', 'streamcast' ), description: __( 'Get answers from our team first', 'streamcast' ) },
+				],
+			},
+			secondaryBtn: {
+				label: __( 'View Demos', 'streamcast' ),
+				link: `https://bplugins.com/products/${ productSlug }/#demos`,
+			},
+			pricingUrl: `https://bplugins.com/products/${ productSlug }/pricing/?${ utm }`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__( 'Sale ends %s. Prices are in USD.', 'streamcast' ),
+				endDate
+			),
+		},
+	};
 };
