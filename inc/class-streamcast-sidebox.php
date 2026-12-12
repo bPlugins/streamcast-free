@@ -112,10 +112,10 @@ if (!class_exists('StreamCast\STREAMCAST_SideBox')) {
 		}
 
 		/**
-		 * The settings this build gates. Kept in step with the crown-marked and locked
-		 * fields in class-streamcast-metabox.php.
+		 * Settings that StreamCast Pro adds. Kept in step with the Pro notes in
+		 * class-streamcast-metabox.php.
 		 */
-		private function locked_features() {
+		private function pro_features() {
 			return [
 				__('Auto play & initial volume', 'streamcast'),
 				__('Artwork & background image', 'streamcast'),
@@ -179,7 +179,7 @@ if (!class_exists('StreamCast\STREAMCAST_SideBox')) {
 		}
 
 		public function render_pro() {
-			$features = $this->locked_features();
+			$features = $this->pro_features();
 			$upgrade  = \StreamCast\Functions::pro_url();
 			?>
 			<div class="streamcast-tuner">
@@ -200,32 +200,19 @@ if (!class_exists('StreamCast\STREAMCAST_SideBox')) {
 
 			<div class="streamcast-tuner__body">
 				<h4>
-					<?php
-					printf(
-						/* translators: %d: number of settings available only in the Pro version. */
-						esc_html__('%d switches on this screen are shut.', 'streamcast'),
-						absint(count($features))
-					);
-					?>
+					<?php esc_html_e('Available in StreamCast Pro', 'streamcast'); ?>
 				</h4>
 
-				<ul class="streamcast-tuner__locks">
+				<ul class="streamcast-tuner__list">
 					<?php foreach ($features as $feature) { ?>
-						<li>
-							<?php
-							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline icon markup.
-							echo \StreamCast\Functions::lock_icon();
-							echo esc_html($feature);
-							?>
-						</li>
+						<li><?php echo esc_html($feature); ?></li>
 					<?php } ?>
 				</ul>
 
-				<a class="streamcast-tuner__cta" href="<?php echo esc_url($upgrade); ?>" target="_blank" rel="noopener">
-					<?php esc_html_e('See what Pro unlocks', 'streamcast'); ?>
+				<a class="streamcast-tuner__cta" href="<?php echo esc_url($upgrade); ?>">
+					<?php esc_html_e('See Pro features', 'streamcast'); ?>
 				</a>
 
-				<p class="streamcast-tuner__foot"><?php esc_html_e('14-day refund policy', 'streamcast'); ?></p>
 			</div>
 			<?php
 		}

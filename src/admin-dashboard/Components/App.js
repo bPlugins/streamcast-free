@@ -4,7 +4,7 @@ import Demos from '../../../../bpl-tools/Admin/Demos';
 import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
 import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
-import Welcome from '../../../../bpl-tools/Admin/Welcome';
+import Welcome from './Welcome';
 
 import Layout from './Layout';
 import { demoInfo, pricingInfo, productInfo, welcomeInfo } from '../utils/data';

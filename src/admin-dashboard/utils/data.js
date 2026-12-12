@@ -37,6 +37,7 @@ export const dashboardInfo = ( info ) => {
 			landing: `https://bplugins.com/products/${ slug }/`,
 			docs: `https://bplugins.com/docs/${ slug }/`,
 			pricing: `https://bplugins.com/products/${ slug }/pricing`,
+			featureRequest: `https://bplugins.com/products/streamcast-radio-player/roadmap-and-ideas/`
 		},
 		freemius: {
 			product_id: '6433',
@@ -111,7 +112,6 @@ export const welcomeInfo = ( adminUrl ) => {
 					'<strong>Security:</strong> [radio_player] shows only published players, and colour and size values are checked before they are used in CSS.',
 					'<strong>Security:</strong> Added permission checks to the Codestar options framework.',
 					'<strong>Privacy:</strong> The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin; the dashboard makes no request to api.bplugins.com. Default artwork, icon and banner are local files.',
-					'<strong>Removed:</strong> The sale banner and the admin promo notice.',
 					'<strong>Fix:</strong> Text domain is "streamcast" for every string.',
 					'<strong>Fix:</strong> The [radio_player] shortcode now uses the "Fetch From URL" setting of the Advanced, Ultimate, EchoStream, AuroraPlay and Wooden players. Turn it on in the player settings; it is off for existing players, so they look the same.',
 					'<strong>Tweak:</strong> Removed the Auto Play and Initial Volume code, which only Pro could set, from the free player. Players start at 65% volume and do not autoplay, as before.',
@@ -121,28 +121,12 @@ export const welcomeInfo = ( adminUrl ) => {
 					'<strong>Tweak:</strong> The plugin dashboard no longer loads Google Fonts.',
 					'<strong>Performance:</strong> The player scripts and styles load only on pages that show a player, not on every page.',
 					'<strong>Tweak:</strong> Added "Requires PHP: 7.1" to the plugin header.',
+					'<strong>Removed:</strong> The Freemius "Upgrade" submenu. Links to Pro go to the dashboard Pricing tab.',
+					'<strong>Tweak:</strong> The player settings list what StreamCast Pro adds as plain text, without lock icons.',
 				],
-			},
-			{
-				version: '2.4.7 - 27 October 2026',
-				type: 'Fix',
-				list: [
-					'<strong>Security:</strong> Completed the SSRF fix from 2.4.6 (CVE-2026-62030).',
-					"<strong>Security:</strong> Fixed a stored XSS in the Standard player's title and welcome message.",
-					'<strong>Fix:</strong> Restored now-playing metadata for streams on ports like 8000.',
-					"<strong>Fix:</strong> Fixed the Standard player's B Circle skin not loading (broken since 2.4.0).",
-					'<strong>Tweak:</strong> Resolved WordPress Plugin Check warnings.',
-				],
-			},
-			{
-				version: '2.4.6 - 15 October 2026',
-				type: 'Fix',
-				list: [
-					'<strong>Fix:</strong> Server-Side Request Forgery (SSRF) vulnerability in the stream metadata AJAX endpoint.',
-				],
-			},
+			}
 		],
-		changelogsLimit: 3,
+		changelogsLimit: 1,
 		changelogsReadMoreLabel: 'View More Changelogs',
 		proFeatures: [
 			__(

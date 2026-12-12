@@ -229,15 +229,14 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 			),
 
 
-			// --- Shut marquees ---
-			// One per player type: how many settings that type cannot reach in this build.
-			// These state a fact and link out; the side column's Pro card carries the
-			// pitch, so nothing here repeats it.
+			// --- Pro notes ---
+			// One per player type: a plain list of the extra settings StreamCast Pro adds
+			// for that type. Read-only text with a link to the pricing tab.
 
 			// Minimal
 			array(
 				'type' => 'content',
-				'content' => \StreamCast\Functions::shut_marquee(array(
+				'content' => \StreamCast\Functions::pro_note(array(
 					array(
 						'name' => __('Custom CSS', 'streamcast'),
 						'desc' => __('Add your own styles to match your site.', 'streamcast'),
@@ -253,7 +252,7 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 			// Standard
 			array(
 				'type' => 'content',
-				'content' => \StreamCast\Functions::shut_marquee(array(
+				'content' => \StreamCast\Functions::pro_note(array(
 					array(
 						'name' => __('Auto play & volume', 'streamcast'),
 						'desc' => __('Start playing automatically at a preset volume.', 'streamcast'),
@@ -277,7 +276,7 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 			// Advanced
 			array(
 				'type' => 'content',
-				'content' => \StreamCast\Functions::shut_marquee(array(
+				'content' => \StreamCast\Functions::pro_note(array(
 					array(
 						'name' => __('Custom artwork', 'streamcast'),
 						'desc' => __('Show a station image at 94x94 px.', 'streamcast'),
@@ -297,7 +296,7 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 			// Ultimate
 			array(
 				'type' => 'content',
-				'content' => \StreamCast\Functions::shut_marquee(array(
+				'content' => \StreamCast\Functions::pro_note(array(
 					array(
 						'name' => __('Visualizer', 'streamcast'),
 						'desc' => __('Live audio waves while the stream plays.', 'streamcast'),
@@ -321,7 +320,7 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 			// EchoStream, AuroraPlay, Wooden
 			array(
 				'type' => 'content',
-				'content' => \StreamCast\Functions::shut_marquee(array(
+				'content' => \StreamCast\Functions::pro_note(array(
 					array(
 						'name' => __('Background & blur', 'streamcast'),
 						'desc' => __('Set a background image with a blur treatment.', 'streamcast'),

@@ -48,7 +48,10 @@ if (function_exists('str_fs')) {
                         'slug' => 'edit.php?post_type=streamcast',
                         'first-path' => 'edit.php?post_type=streamcast&page=streamcast#/dashboard',
                         'support' => false,
+                        'contact' => false,
                         'affiliation' => false,
+                        // Freemius's own pricing page loads remote scripts; the dashboard has the pricing table.
+                        'pricing' => false,
                     ),
                     'is_live' => true,
                 ));

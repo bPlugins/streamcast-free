@@ -337,7 +337,6 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **Security:** The background colour of the [radio_player] AuroraPlay and Wooden players is checked before it is used in CSS.
 * **Security:** Added permission checks to the Codestar options framework (saving player settings and loading the icon list).
 * **Privacy:** The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin and the dashboard makes no request to api.bplugins.com. Default station artwork, the plugin icon and the banner are local files.
-* **Removed:** The sale banner, the admin promo notice and their notice-dismiss AJAX action.
 * **Fix:** Text domain is "streamcast" for every string, including the ones from the shared library and the Codestar framework.
 * **Tweak:** The Codestar framework no longer ships unused views, samples, the link field, language files or its Google Fonts loader. The admin menu moved to position 81.
 * **Update:** Updated the bundled Plyr to 3.8.5 (used by the Standard player's B Circle skin).
@@ -353,6 +352,8 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **Tweak:** The readme lists the live demos on the dashboard page as an external service, and no longer lists AniView, which the plugin never calls.
 * **Tweak:** The plugin dashboard no longer loads Google Fonts.
 * **Tweak:** Added "Requires PHP: 7.1" to the plugin header.
+* **Removed:** The Freemius "Upgrade" submenu, which opened Freemius's hosted pricing page with remote scripts. Links to Pro now go to the dashboard's own Pricing tab.
+* **Tweak:** The player settings and the side column list what StreamCast Pro adds as plain text ("Available in StreamCast Pro"), without lock icons. The Welcome page box is now "What StreamCast Pro adds".
 
 = 2.4.7 - 27 October 2026 =
 * **Security:** Completed the SSRF fix from 2.4.6 (CVE-2026-62030).
