@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import defaultImg from "../../../../public/images/on-air.png";
+import demoPoster from "../../../../public/images/ultimate-poster.png";
 
 const Ultimate = ({ attributes, fetchedStationName }) => {
   const { radioStyles, radioPlayer } = attributes;
@@ -377,11 +378,11 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
         <div className="imageHolder">
           <img
             src={
-              posterImg?.url !== ""
-                ? posterImg === ""
-                  ? defaultImg
-                  : posterImg?.url
-                : defaultImg
+              posterImg?.url === undefined
+                ? demoPoster
+                : posterImg.url !== ""
+                  ? posterImg.url
+                  : defaultImg
             }
             alt={`${fetchNameFromUrl ? fetchedStationName : stationName
               } station poster`}

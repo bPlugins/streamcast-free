@@ -1,8 +1,8 @@
 === StreamCast – bring live radio to your site with a sleek player ===
 Contributors: bplugins, abuhayat, freemius, shamim10
 Tags: live stream, icecast, shoutcast, radio player, audio player
-Tested up to: 7.1
-Stable tag: 2.4.9
+Tested up to: 7.2
+Stable tag: 2.4.10
 Requires PHP: 7.1
 Requires at least: 6.2
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -42,6 +42,7 @@ https://www.youtube.com/watch?v=ad_LKLe_YQg
 * **Lightweight & Fast** – Minimal load, no performance issues.  
 * **Single Station Player** – Designed for one stream per page.  
 * **Background Color Support** – Personalize using shortcode attributes.
+* **Station Name From the Stream** – The Advanced, Ultimate, EchoStream, AuroraPlay and Wooden players can show the station name the stream sends (Fetch From URL).
 
 ---
 
@@ -53,7 +54,8 @@ The **StreamCast Premium** version includes advanced player controls, profession
 
 * Advanced Player UI (85+ Radio Player)
 * Professional Skin Library  
-* Automatic Station Name From Stream URL
+* Automatic Station Name From Stream URL for the Standard player
+* Auto Play and Initial Volume
 * Brand Color Picker & Custom Colors  
 * Text Color & Typography
 * Ultimate Player Type  
@@ -183,7 +185,7 @@ Yes. StreamCast is fully compatible with Live365, Radio.co, and most modern radi
 
 Yes. You can manually set a custom station name.
 
-StreamCast Pro can also fetch the station name automatically from the stream metadata.
+The Advanced, Ultimate, EchoStream, AuroraPlay and Wooden players can also show the station name that the stream sends: turn on "Fetch From URL" in the block or in the player settings of the shortcode. For the Standard player this is part of StreamCast Pro.
 
 = Can I use StreamCast on multiple websites? =
 
@@ -193,7 +195,7 @@ Pro licenses are based on the plan you purchase.
 
 = Does StreamCast affect website performance? =
 
-No. StreamCast is lightweight and loads only when the player is present on the page.
+StreamCast is lightweight. Its player scripts are loaded by the block and the shortcode, and the plugin makes no requests to bPlugins or any other third-party site on your visitors' pages. Your visitors only connect to the radio stream address you enter.
 
 = What should I do if my stream stops working suddenly? =
 
@@ -233,67 +235,52 @@ Please report security bugs found in the source code of the StreamCast plugin th
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository: 
-[**StreamCast on GitHub**](https://github.com/bPlugins/streamcast-free)
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is available on GitHub: https://github.com/bPlugins/streamcast-free (release tag `v2.4.10`: https://github.com/bPlugins/streamcast-free/tree/v2.4.10).
+
+How to build it:
+
+1. The plugin uses the shared library bpl-tools 2.3.0 (https://github.com/bPlugins/bpl-tools/tree/2.3.0). Place it in the `wp-content/plugins/bpl-tools` folder, next to this plugin.
+2. In the plugin folder run `npm install`, then `npm run build`. This compiles `src/` into `build/`.
+3. The other bundled JavaScript files in `assets/` and `public/js/` are third-party libraries that are already included in their original or minified form. See "Third-Party Libraries" below for their sources.
 
 == External Services ==
 
-This plugin connects to the following external services to provide enhanced functionality:
+When a visitor plays a stream, the player connects to the radio stream address that you enter in the plugin settings (for example your Shoutcast or Icecast server). That server then receives the visitor's IP address and browser details, as with any audio stream. To show the current song, the plugin's server (not the visitor's browser) can also request `/currentsong` or `/status-json.xsl` from the stream host you entered; only public hosts are contacted, and only the song and station title is kept.
 
-1. **Muses Radio Player API** (muses.org)
-   - Used for: Fetching player skins and sending anonymous usage statistics
-   - Data sent: Player configuration and anonymous listener data (legacy player reports)
-   - Loaded on: Pages where the radio player block or shortcode is displayed
-   - Terms: https://www.muses.org/terms-and-conditions | Privacy Policy: https://www.muses.org/privacy-policy
+Apart from the stream you enter, this plugin connects to the following services:
 
-2. **Plyr Video Player Assets** (Local)
-   - Used for: Localized SVG icons and blank video assets for the Plyr player
-   - Data sent: None (Assets are bundled locally)
-   - Loaded on: Pages using the shortcode or block
-   - Terms: https://plyr.io/ | Privacy Policy: https://plyr.io/
+1. **Live demos on the dashboard page** (wpradioplayer.com)
+   - Used for: Showing the live player demos on the admin-only dashboard page in a frame
+   - Data sent: Your IP address and browser details, as with any web page
+   - Loaded on: Only when an administrator opens the dashboard page and views a demo
+   - wpradioplayer.com is run by bPlugins. Terms: https://bplugins.com/terms-of-service/ | Privacy Policy: https://bplugins.com/privacy-policy/
 
-3. **YouTube Data API** (googleapis.com)
-   - Used for: Fetching video/stream metadata (title) by video ID
-   - Data sent: YouTube video ID and API key
-   - Loaded on: Pages where a YouTube stream source is configured
-   - Terms: https://policies.google.com/terms | Privacy: https://policies.google.com/privacy
+2. **Freemius** (freemius.com / wp.freemius.com)
+   - Used for: The optional Freemius SDK that handles opt-in usage tracking and the paid-plan checkout and upgrade page
+   - Data sent: Nothing until you opt in. After opt-in, basic site and plugin information as described by Freemius
+   - Loaded on: The plugin's admin pages, and the checkout page if you choose to upgrade
+   - Terms: https://freemius.com/terms/ | Privacy Policy: https://freemius.com/privacy/
 
-4. **Google IMA SDK** (imasdk.googleapis.com)
-   - Used for: Loading video ad support (VAST/VMAP ads)
-   - Data sent: Standard ad request data
-   - Loaded on: Pages
-   - Terms: https://policies.google.com/terms | Privacy: https://policies.google.com/privacy
+3. **YouTube, Vimeo and Google IMA ad SDK** (youtube.com, vimeo.com, googleapis.com, imasdk.googleapis.com)
+   - Used for: Only when the Plyr-based player is used with a YouTube or Vimeo address, or a video ad tag, that you enter yourself
+   - Data sent: The video ID or ad tag you entered, and the visitor's IP address and browser details
+   - Loaded on: Pages where such a source is configured
+   - Terms: https://policies.google.com/terms | Privacy: https://policies.google.com/privacy | Vimeo: https://vimeo.com/terms and https://vimeo.com/privacy
 
-5. **Vimeo API** (vimeo.com)
-   - Used for: Fetching Vimeo video metadata
-   - Data sent: Vimeo video ID
-   - Loaded on: Pages where a Vimeo stream source is configured
-   - Terms: https://vimeo.com/terms | Privacy: https://vimeo.com/privacy
+The player skins and images that the Standard player and the dashboard page use (including the Muses Radio Player skins, the plugin icon and banner) are bundled with the plugin and are not loaded from other sites. The Muses Radio Player's own statistics reporting is turned off.
 
-6. **AniView Ad Server** (go.aniview.com)
-   - Used for: Serving VAST video ads
-   - Data sent: Standard VAST ad request parameters
-   - Loaded on: Pages where AniView ads are enabled
-   - Terms: https://www.aniview.com/terms-of-service/ | Privacy Policy: https://www.aniview.com/privacy-policy/
-
-7. **bPlugins Templates** (templates.bplugins.com)
-   - Used for: Loading default radio station artwork and player skins
-   - Data sent: Asset request (no personal data)
-   - Loaded on: Admin dashboard and player initialization
-   - Terms: https://bplugins.com/terms-of-service/ | Privacy Policy: https://bplugins.com/privacy-policy/
-
----
+Share buttons in the player (Facebook, Twitter/X) only open the network's share page when a visitor clicks them.
 
 == Third-Party Libraries ==
 
-This plugin bundles the following third-party JavaScript/PHP libraries.
+This plugin bundles the following third-party libraries. Their licenses are GPL-compatible unless noted.
 
 = Codestar Framework =
 
 * **Source:** [http://codestarframework.com/](http://codestarframework.com/)
 * **GitHub:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 or later – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
-* **Purpose:** Provides the options framework for the plugin's settings and shortcode generator.
+* **Purpose:** Provides the options framework for the plugin's settings and shortcode generator (version 2.3.1, bundled in `vendor/codestar-framework`; unused views, samples, link field and language files were removed).
 
 = Freemius SDK =
 
@@ -302,11 +289,35 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **License:** GPLv3 – [https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt](https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt)
 * **Purpose:** Provides opt-in usage tracking and analytics to help improve the plugin.
 
+= Muses Radio Player =
+
+* **Source:** https://www.muses.org/ (bundled in `assets/vendor/muses-player/`, version 2.4.4; the same player code with a local patch is in `public/js/streamcast-final.js`, version 2.4.5)
+* **Purpose:** The "Standard" radio player and its skins. The skins are stored in `assets/vendor/muses-player/skins/`.
+* **Local changes:** Skins are loaded from the plugin folder instead of muses.org, and the player's statistics reporting is disabled.
+
+= Plyr =
+
+* **Source / GitHub:** https://github.com/sampotts/plyr
+* **License:** MIT – https://github.com/sampotts/plyr/blob/master/license.md
+* **Purpose:** Media player for the Advanced, Ultimate, Aurora and Wooden players.
+
+= Font Awesome =
+
+* **Source / GitHub:** https://github.com/FortAwesome/Font-Awesome
+* **License:** Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – https://fontawesome.com/license/free
+* **Purpose:** Icons in the admin screens (bundled locally).
+
+= Other JavaScript libraries (compiled into build/) =
+
+* **Immer** (MIT) – https://github.com/immerjs/immer
+* **React Router** (MIT) – https://github.com/remix-run/react-router
+* **flatpickr** (MIT) – https://github.com/flatpickr/flatpickr
+* **Ace editor** (BSD-3-Clause) – https://github.com/ajaxorg/ace
+
 = bpl-tools =
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
+* Source / GitHub: https://github.com/bPlugins/bpl-tools (version 2.3.0)
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls. The pricing and feature-compare screens use data bundled with the plugin and make no requests.
 
 == Screenshots ==
 
@@ -321,6 +332,23 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 ---
 
 == Changelog ==
+
+= 2.4.10 - 12 December 2026 =
+* **Security:** The player no longer loads anything from muses.org: the Standard player skins are now bundled with the plugin and the player's statistics reporting is turned off.
+* **Security:** [radio_player] now shows only published players (editors can still preview drafts). Colour and size values saved with a player are checked before they are used in CSS.
+* **Security:** Added permission checks to the Codestar options framework (saving player settings and loading the icon list).
+* **Privacy:** The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin and the dashboard makes no request to api.bplugins.com. Default station artwork, the plugin icon and the banner are local files.
+* **Removed:** The sale banner, the admin promo notice and their notice-dismiss AJAX action.
+* **Fix:** Text domain is "streamcast" for every string, including the ones from the shared library and the Codestar framework.
+* **Tweak:** The Codestar framework no longer ships unused views, samples, the link field, language files or its Google Fonts loader. The admin menu moved to position 81.
+* **Tweak:** Plugin header says GPLv2 or later; readme lists all bundled libraries and external services.
+* **Fix:** The [radio_player] shortcode now uses the "Fetch From URL" setting of the Advanced, Ultimate, EchoStream, AuroraPlay and Wooden players. Turn it on in the player settings; it is off for existing players, so they look the same.
+* **Tweak:** Removed the Auto Play and Initial Volume code, which only Pro could set, from the free player. Players start at 65% volume and do not autoplay, as before.
+* **Tweak:** The Standard player shows the station name you enter; reading the name from the stream is part of Pro for this player.
+* **Tweak:** The "Standard Player Skins" picture on the dashboard page is now part of the plugin instead of loading from an image host.
+* **Tweak:** The readme lists the live demos on the dashboard page as an external service, and no longer lists AniView, which the plugin never calls.
+* **Tweak:** The plugin dashboard no longer loads Google Fonts.
+* **Tweak:** Added "Requires PHP: 7.1" to the plugin header.
 
 = 2.4.7 - 27 October 2026 =
 * **Security:** Completed the SSRF fix from 2.4.6 (CVE-2026-62030).
@@ -359,7 +387,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 
 = 2.4.0 - 6 May 2026 =
 * Compliance: Removed all trialware/feature-gating logic to ensure full functionality for all users.
-* Compliance: Localized third-party assets (WebFontLoader, FontAwesome, Plyr, Muses) to eliminate remote CDN dependencies.
+* Compliance: Localized third-party assets (FontAwesome, Plyr, Muses) to eliminate remote CDN dependencies.
 * Privacy: Removed unconditional Google Analytics tracking from the player script.
 * Compliance: Standardized internationalization (i18n) by migrating all text domains to 'streamcast'.
 * Security: Enhanced output escaping and data sanitization in shortcodes and Gutenberg blocks.

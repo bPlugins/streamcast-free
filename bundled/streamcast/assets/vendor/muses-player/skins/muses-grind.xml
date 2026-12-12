@@ -1,0 +1,8 @@
+<muses-skin folder="ffmp3-grind" togglePlayStop="true">
+	<bg y="0" x="0" image="bg.png"/>
+	<play y="108" x="155" image="play.png" bgimage="play.png" clickimage="stop.png"/>
+	<stop y="108" x="155" image="stop.png" bgimage="stop.png" clickimage="play.png"/>
+	<volume y="229" x="106" height="71" width="188" mode="holder" holderImage="holder.png"/>
+	<status y="97" x="48" imagePlay="statusplay.png"/>
+	<text x="119" y="292" width="160" height="20" color="#ffffff" align="center" font="Arial" size="18" />
+</muses-skin>

@@ -5819,7 +5819,11 @@ $jscomp.polyfill(
 );
 var mrx24gx = mrx24gx || [];
 mrx24gx.push("ftinc");
-// Run this bundled copy instead of loading hosted.muses.org
+// Run this bundled copy. Its skins load from assets/vendor/muses-player/skins in this plugin (not from hosted.muses.org).
+var scMusesSkinBase = (function () {
+  var s = document.currentScript;
+  return s && s.src ? s.src.split("/public/js/")[0] + "/assets/vendor/muses-player/skins" : "assets/vendor/muses-player/skins";
+})();
 1 == mrx24gx.length && mrx24gx.push("bundled");
 if (2 == mrx24gx.length) {
   (function (d, q) {
@@ -6110,12 +6114,12 @@ if (2 == mrx24gx.length) {
       musesCallback = a;
     };
     e.getScriptBaseHREF = function () {
-      return "//hosted.muses.org";
+      return scMusesSkinBase;
     };
     e.getSkin = function (a, b) {
       return -1 != a.indexOf("/") || (b && ("original" == a || "tiny" == a))
         ? a
-        : e.getScriptBaseHREF() + "/2.4.5/muses-" + a + ".xml";
+        : e.getScriptBaseHREF() + "/muses-" + a + ".xml";
     };
     e.createMusesStyleReset = function () {
       if (null == mrpStyleReset) {
@@ -8033,20 +8037,7 @@ if (2 == mrx24gx.length) {
             website: b,
           });
           b = O.encode(a);
-          var c = this.legacyData;
-          (null != t[b] ? c.existsReserved(b) : c.h.hasOwnProperty(b)) ||
-            ((c = this.legacyData),
-            null != t[b] ? c.setReserved(b, !0) : (c.h[b] = !0),
-            P.exists(b)
-              ? console.log("COOKIE EXISTS!")
-              : (P.set(b, "1", 43200),
-                (b = new T("https://www.muses.org/ws/legacyPlayer")),
-                (b.onData = function (a) {
-                  console.log(a);
-                }),
-                (b.async = !0),
-                b.setParameter("json", a),
-                b.request(!0)));
+          // The legacy player report to muses.org is removed.
         }
       },
       __class__: F,
@@ -9574,7 +9565,7 @@ if (2 == mrx24gx.length) {
         "src",
         document,
         "script",
-        "aHR0cHM6Ly9ob3N0ZWQubXVzZXMub3JnL21ycC5qcw=="
+        ""
       )
     : (function (d, q, k) {
         24.1 <= d || k.call(3);

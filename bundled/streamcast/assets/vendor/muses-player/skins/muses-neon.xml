@@ -1,0 +1,8 @@
+﻿<ffmp3-skin folder="ffmp3-neon">
+  <bg image="neon.png" x="0" y="0" ></bg>
+  <play image="Play.png" x="16" y="15" clickimage="Playclick.png" />
+  <stop image="Stop.png" x="16" y="39" clickimage="Stopclick.png" />
+  <text x="75" y="15" width="120" height="20" color="#0000FF" font="Verdana" size="10" />
+  <volume x="61" y="44" width="80" height="16" color1="#0000FF" color2="#000000" barwidth="3" barStep="5" holderImage="holder.jpg" mode="bars" />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="205" y="12" />
+</ffmp3-skin>

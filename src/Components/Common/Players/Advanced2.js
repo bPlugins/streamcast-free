@@ -21,40 +21,18 @@ const Advanced2 = ({ attributes, fetchedStationName }) => {
     stationName,
     welcomeMessage,
     artWork,
-    autoPlay,
-    initialVolume,
     showTime,
     fetchNameFromUrl,
     playerPosition,
   } = radioPlayer;
 
-  // Set initial volume and autoplay
+  // Start at 65% volume.
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-
-    // Set initial volume
-    const vol = initialVolume !== undefined ? initialVolume / 100 : 1;
-    setVolume(vol);
-
-    if (autoPlay) {
-      audio.muted = true;
-
-      audio
-        .play()
-        .then(() => {
-          audio.muted = false;
-          audio.volume = vol;
-          setIsPlaying(true);
-        })
-        .catch(() => {
-          setIsPlaying(false);
-        });
-    } else {
-      // If not autoplay, just set volume
-      audio.volume = vol;
-    }
-  }, [autoPlay, initialVolume]);
+    setVolume(0.65);
+    audio.volume = 0.65;
+  }, []);
 
   // Update current time while audio plays
   useEffect(() => {

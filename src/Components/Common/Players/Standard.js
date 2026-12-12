@@ -6,13 +6,10 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
   const { radioPlayer } = attributes;
   const {
     skin,
-    initialVolume,
     streamURL,
-    autoPlay,
     stationName,
     welcomeMessage,
     playerPosition,
-    fetchNameFromUrl,
   } = radioPlayer;
 
   const iframeRef = useRef(null);
@@ -24,12 +21,11 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
       url: streamURL,
       lang: "en",
       codec: "mp3",
-      volume: initialVolume,
-      autoplay: autoPlay,
+      volume: 65,
       forceHTML5: true,
       jsevents: true,
       buffering: 0,
-      title: fetchNameFromUrl ? fetchedStationName : stationName,
+      title: stationName,
       welcome: welcomeMessage,
       wmode: "transparent",
       skin: skin.name,
@@ -41,13 +37,9 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
   }, [
     skin,
     streamURL,
-    initialVolume,
-    autoPlay,
     stationName,
     welcomeMessage,
     playerPosition,
-    fetchNameFromUrl,
-    fetchedStationName,
   ]);
 
   // Apply styles to iframe
@@ -165,7 +157,7 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
         });
       });
     }
-  }, [skin, finalStreamURL, initialVolume]);
+  }, [skin, finalStreamURL]);
 
   return (
     <section
@@ -180,7 +172,7 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
             className="b_free"
             src={finalStreamURL}
             aria-label={`Audio stream for ${
-              fetchNameFromUrl ? fetchedStationName : stationName
+              stationName
             }`}
           ></audio>
         </div>
@@ -191,7 +183,7 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
           width="100%"
           height={skin.height}
           title={`Radio player for ${
-            fetchNameFromUrl ? fetchedStationName : stationName
+            stationName
           }`}
         ></iframe>
       )}

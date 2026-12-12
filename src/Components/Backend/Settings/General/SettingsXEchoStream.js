@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { playerTypeOptions } from '../../../../utils/options';
 import { playerTypeSwitch } from '../../../../utils/functions'; 
-import { Notice } from '../../../../../../bpl-tools/Components';
+import Notice from '../../../../../../bpl-tools/Components/Notice';
 
 const SettingsXEchoStream = ({ setAttributes, attributes }) => {
     const { radioPlayer, radioStyles } = attributes;

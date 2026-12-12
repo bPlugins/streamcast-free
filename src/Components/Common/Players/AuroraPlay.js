@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import defaultArtwork from "../../../../public/images/radio-bg.jpg";
 import {
   Email,
   Facebook,
@@ -102,7 +103,7 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
         {/* Artwork */}
         <div className="posterImg">
           <img
-            src={artWork?.url ?? artWork}
+            src={artWork?.url || (typeof artWork === "string" && artWork) || defaultArtwork}
             alt={`Artwork for ${
               fetchNameFromUrl ? fetchedStationName : stationName
             }`}

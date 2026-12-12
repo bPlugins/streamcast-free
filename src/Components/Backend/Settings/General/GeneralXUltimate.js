@@ -4,7 +4,7 @@ import { playerTypeOptions } from '../../../../utils/options';
 import { updateData } from '../../../../../../bpl-tools/utils/functions'; 
 import { Tab } from '../../../../Panel/Tab/Tab'; 
 import { playerTypeSwitch } from '../../../../utils/functions'; 
-import { Notice } from '../../../../../../bpl-tools/Components';
+import Notice from '../../../../../../bpl-tools/Components/Notice';
 
 const GeneralXUltimate = ({ attributes, setAttributes }) => {
     const { radioPlayer } = attributes; 
@@ -41,7 +41,7 @@ const GeneralXUltimate = ({ attributes, setAttributes }) => {
         {
             streamProvider !== "other" && <NumberControl
                 className='mt10'
-                label={__("Stream Port", "stramcast-block")}
+                label={__("Stream Port", "streamcast")}
                 labelPosition='left'
                 isShiftStepEnabled={true}
                 onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "streamPort") })}

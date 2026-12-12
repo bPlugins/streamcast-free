@@ -1,0 +1,8 @@
+<ffmp3-skin folder="ffmp3-terawhite">
+  <bg image="terawhite_bg.png" x="0" y="0" />
+  <play image="play-a.png" x="47" y="57" clickimage="playclick.png" bgimage="play.png" />
+  <stop image="stop-a.png" x="79" y="57" clickimage="stopclick.png" bgimage="stop.png" />
+  <text x="16" y="14" width="130" align="left" height="20" color="#FFDA00" font="Tahoma" size="11" />
+  <volume x="144" y="56" width="86" height="18" color1="#E2B61D" color2="#454545" barwidth="3" barStep="5" mode="bars" />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="16" y="57" />
+</ffmp3-skin>

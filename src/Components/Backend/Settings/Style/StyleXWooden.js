@@ -1,7 +1,8 @@
 import { __experimentalUnitControl as UnitControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { perUnit, pxUnit } from '../../../../../../bpl-tools/utils/options';
-import { ColorControl, Notice } from '../../../../../../bpl-tools/Components';
+import { ColorControl } from '../../../../../../bpl-tools/Components/ColorControl/ColorControl';
+import Notice from '../../../../../../bpl-tools/Components/Notice';
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 
 const StyleXWooden = ({ attributes, setAttributes }) => {

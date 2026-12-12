@@ -1,0 +1,8 @@
+<muses-skin folder="ffmp3-cassette" >
+  <bg image="bg.png" x="0" y="0" ></bg>
+  <play image="Play_Hover.png" x="21" y="78" clickimage="Play_Down.png" />
+  <stop image="Stopp_Hover.png" x="60" y="77" clickimage="Stopp_Down.png" />
+  <text x="19" y="9" width="154" height="17" color="#000000" font="Arial" size="11" />
+  <volume mode="holder" x="111" y="35" width="44" height="100" holderImage="Regler.png" />
+  <status imagePlay="on.png" imageStop="off.png" x="6" y="46" />
+</muses-skin>

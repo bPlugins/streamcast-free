@@ -307,6 +307,10 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Metabox' ) ) {
         return $post_id;
       }
 
+      if ( ! current_user_can( 'edit_post', $post_id ) ) {
+        return $post_id;
+      }
+
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
       $request = ( ! empty( $_POST[ $this->unique ] ) ) ? \wp_kses_post_deep( \wp_unslash( $_POST[ $this->unique ] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized

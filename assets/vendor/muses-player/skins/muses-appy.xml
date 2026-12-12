@@ -1,0 +1,8 @@
+<muses-skin folder="ffmp3-appy" togglePlayStop="true">
+  <bg image="bg.png" x="0" y="0" />
+  <play image="play.png" x="16" y="49" clickimage="play.png" />
+  <stop image="stop.png" x="16" y="49" clickimage="stop.png" bgimage="stop.png" />
+  <text x="90" y="10" width="246" height="28" color="#000" font="Georgia, 'Times New Roman', Times, serif" size="12" />
+  <volume x="120" y="67" width="117" height="15" holderImage="holder.png" mode="holder" />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="20" y="135" />
+</muses-skin>

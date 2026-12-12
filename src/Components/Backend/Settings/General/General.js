@@ -4,9 +4,8 @@ import { __ } from '@wordpress/i18n';
 import { playerTypeOptions, skins } from '../../../../utils/options';
 import { updateData } from '../../../../../../bpl-tools/utils/functions'; 
 import { playerTypeSwitch, skinSwitch } from '../../../../utils/functions';
-import { ProAds } from '../../../../../../bpl-tools/ProControls';
 import { perUnit, pxUnit } from '../../../../../../bpl-tools/utils/options'; 
-import { Notice } from '../../../../../../bpl-tools/Components';
+import Notice from '../../../../../../bpl-tools/Components/Notice';
 
 const General = ({ attributes, setAttributes }) => {
     const { radioPlayer = {}, radioStyles = {} } = attributes;

@@ -16,6 +16,10 @@ if ( ! function_exists( 'streamcast_csf_get_icons' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'streamcast' ) ) );
     }
 
+    if ( ! current_user_can( 'edit_posts' ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Permission denied.', 'streamcast' ) ) );
+    }
+
     ob_start();
 
     $icon_library = ( apply_filters( 'streamcast_csf_fa4', false ) ) ? 'fa4' : 'fa5';

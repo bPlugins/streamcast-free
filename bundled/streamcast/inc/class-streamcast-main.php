@@ -62,7 +62,7 @@ class STREAMCAST_Main {
 			wp_enqueue_script('streamcast-admin-js', STREAMCAST_PLUGIN_DIR . 'assets/admin.js', ['jquery'], STREAMCAST_PLUGIN_VERSION, true);
 		}
 
-		if ('streamcast_page_streamcast' === $hook || 'streamcast_page_' . \StreamCast\Admin\Deal::SLUG === $hook) {
+		if ('streamcast_page_streamcast' === $hook) {
 			wp_enqueue_style('streamcast-dashboard-css', STREAMCAST_PLUGIN_DIR . 'build/admin-dashboard.css', [], STREAMCAST_PLUGIN_VERSION);
 
 			$asset_file = include STREAMCAST_PLUGIN_PATH . 'build/admin-dashboard.asset.php';
@@ -90,8 +90,7 @@ class STREAMCAST_Main {
 			'isPremium' => false,
 			'hasPro' => false,
 			'adminUrl' => admin_url(),
-			'pluginUrl' => STREAMCAST_PLUGIN_DIR,
-			'licenseActiveNonce' => wp_create_nonce('bPlLicenseActivation')
+			'pluginUrl' => STREAMCAST_PLUGIN_DIR
 		])); ?>'></div>
 		<?php
 	}

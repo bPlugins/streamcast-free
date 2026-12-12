@@ -1,15 +1,15 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv2.
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: StreamCast – bring live radio to your site with a sleek player 2.4.9\n"
+"Project-Id-Version: StreamCast – bring live radio to your site with a sleek player 2.4.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/streamcast\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:12:24+00:00\n"
+"POT-Creation-Date: 2026-12-12T02:11:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: streamcast\n"
@@ -41,8 +41,6 @@ msgstr ""
 
 #: inc/class-streamcast-admin.php:24
 #: inc/class-streamcast-admin.php:25
-#: inc/class-streamcast-promo-banner.php:408
-#: inc/class-streamcast-promo-banner.php:409
 msgid "StreamCast"
 msgstr ""
 
@@ -96,38 +94,6 @@ msgstr ""
 msgid "Paste it into any post, page, or widget."
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
-#: inc/class-streamcast-deal.php:102
-#, php-format
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: inc/class-streamcast-deal.php:104
-#, php-format
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: inc/class-streamcast-deal.php:131
-#, php-format
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: inc/class-streamcast-deal.php:133
-#, php-format
-msgid "%d%% OFF"
-msgstr ""
-
-#: inc/class-streamcast-deal.php:137
-msgid "Black Friday Deal"
-msgstr ""
-
-#: inc/class-streamcast-deal.php:138
-msgid "Black Friday"
-msgstr ""
-
 #: inc/class-streamcast-functions.php:80
 msgid "Setting shut"
 msgid_plural "Settings shut"
@@ -151,7 +117,7 @@ msgstr ""
 msgid "14-day refund"
 msgstr ""
 
-#: inc/class-streamcast-main.php:142
+#: inc/class-streamcast-main.php:141
 msgid "Help & Demo's"
 msgstr ""
 
@@ -200,7 +166,7 @@ msgid "Wooden"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:46
-#: src/Components/Backend/Settings/General/General.js:51
+#: src/Components/Backend/Settings/General/General.js:50
 msgid "Stream URL*"
 msgstr ""
 
@@ -228,8 +194,8 @@ msgstr ""
 
 #: inc/class-streamcast-metabox.php:68
 #: inc/class-streamcast-metabox.php:75
-#: src/Components/Backend/Settings/General/General.js:56
-#: src/Components/Backend/Settings/General/General.js:106
+#: src/Components/Backend/Settings/General/General.js:55
+#: src/Components/Backend/Settings/General/General.js:105
 #: src/Components/Backend/Settings/General/GeneralXUltimate.js:63
 #: src/Components/Backend/Settings/General/SettingsXAurora.js:28
 #: src/Components/Backend/Settings/General/SettingsXEchoStream.js:30
@@ -238,8 +204,8 @@ msgid "Station Name*"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:84
-#: src/Components/Backend/Settings/General/General.js:63
-#: src/Components/Backend/Settings/General/General.js:119
+#: src/Components/Backend/Settings/General/General.js:62
+#: src/Components/Backend/Settings/General/General.js:118
 msgid "Welcome Message*"
 msgstr ""
 
@@ -250,10 +216,10 @@ msgstr ""
 #: inc/class-streamcast-metabox.php:99
 #: inc/class-streamcast-metabox.php:107
 #: inc/class-streamcast-metabox.php:256
-#: src/Components/Backend/Settings/General/General.js:79
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:16
+#: src/Components/Backend/Settings/General/General.js:78
+#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:17
 #: src/Components/Backend/Settings/Style/StyleXUltimate.js:15
-#: src/Components/Backend/Settings/Style/StyleXWooden.js:13
+#: src/Components/Backend/Settings/Style/StyleXWooden.js:14
 msgid "Player Width"
 msgstr ""
 
@@ -290,15 +256,15 @@ msgid "Stream Mount Point *"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:247
-#: inc/class-streamcast-shortcode.php:33
-#: inc/class-streamcast-shortcode.php:40
+#: inc/class-streamcast-shortcode.php:49
+#: inc/class-streamcast-shortcode.php:56
 msgid "Station Name"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:264
 #: inc/class-streamcast-metabox.php:300
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:35
-#: src/Components/Backend/Settings/Style/StyleXWooden.js:31
+#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:36
+#: src/Components/Backend/Settings/Style/StyleXWooden.js:32
 msgid "Content Color"
 msgstr ""
 
@@ -308,176 +274,134 @@ msgstr ""
 
 #: inc/class-streamcast-metabox.php:284
 #: inc/class-streamcast-metabox.php:292
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:27
-#: src/Components/Backend/Settings/Style/StyleXWooden.js:24
+#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:28
+#: src/Components/Backend/Settings/Style/StyleXWooden.js:25
 msgid "Background Color"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:315
-#: inc/class-streamcast-metabox.php:339
+#: inc/class-streamcast-metabox.php:307
+msgid "Fetch From URL"
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:308
+msgid "Show the station name that the stream sends instead of the name above. The welcome message is not shown then."
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:324
+#: inc/class-streamcast-metabox.php:348
 msgid "Custom CSS"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:316
-#: inc/class-streamcast-metabox.php:340
+#: inc/class-streamcast-metabox.php:325
+#: inc/class-streamcast-metabox.php:349
 msgid "Add your own styles to match your site."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:319
-#: inc/class-streamcast-metabox.php:343
+#: inc/class-streamcast-metabox.php:328
+#: inc/class-streamcast-metabox.php:352
 msgid "Player Position"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:320
-#: inc/class-streamcast-metabox.php:344
+#: inc/class-streamcast-metabox.php:329
+#: inc/class-streamcast-metabox.php:353
 msgid "Align the player left, center, or right."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:331
-#: inc/class-streamcast-metabox.php:363
+#: inc/class-streamcast-metabox.php:340
+#: inc/class-streamcast-metabox.php:372
 msgid "Auto play & volume"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:332
-#: inc/class-streamcast-metabox.php:364
+#: inc/class-streamcast-metabox.php:341
+#: inc/class-streamcast-metabox.php:373
 msgid "Start playing automatically at a preset volume."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:335
-#: inc/class-streamcast-metabox.php:367
+#: inc/class-streamcast-metabox.php:344
 msgid "Fetch name from URL"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:336
-#: inc/class-streamcast-metabox.php:368
+#: inc/class-streamcast-metabox.php:345
 msgid "Read the station name from the stream itself."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:355
+#: inc/class-streamcast-metabox.php:364
 msgid "Custom artwork"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:356
+#: inc/class-streamcast-metabox.php:365
 msgid "Show a station image at 94x94 px."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:359
+#: inc/class-streamcast-metabox.php:368
 msgid "Timestamp & background"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:360
+#: inc/class-streamcast-metabox.php:369
 msgid "Display duration and recolor the layout."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:379
+#: inc/class-streamcast-metabox.php:384
 msgid "Visualizer"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:380
+#: inc/class-streamcast-metabox.php:385
 msgid "Live audio waves while the stream plays."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:383
+#: inc/class-streamcast-metabox.php:388
 msgid "Advanced themes"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:384
+#: inc/class-streamcast-metabox.php:389
 msgid "Dodger Blue, Bittersweet, and more."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:387
+#: inc/class-streamcast-metabox.php:392
 msgid "Custom branding"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:388
+#: inc/class-streamcast-metabox.php:393
 msgid "Poster art, background image, and color overlays."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:391
-msgid "Station metadata"
+#: inc/class-streamcast-metabox.php:396
+msgid "Full metadata fetching"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:392
-msgid "Fetch station and artist name from the URL."
-msgstr ""
-
-#: inc/class-streamcast-metabox.php:403
-msgid "Background & blur"
-msgstr ""
-
-#: inc/class-streamcast-metabox.php:404
-msgid "Set a background image with a blur treatment."
-msgstr ""
-
-#: inc/class-streamcast-metabox.php:407
-msgid "Detailed styling"
+#: inc/class-streamcast-metabox.php:397
+msgid "More details from the stream in the player."
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:408
-msgid "Recolor station name, artist name, and hover states."
+msgid "Background & blur"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:411
-msgid "Timestamp styling"
+#: inc/class-streamcast-metabox.php:409
+msgid "Set a background image with a blur treatment."
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:412
+msgid "Detailed styling"
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:413
+msgid "Recolor station name, artist name, and hover states."
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:416
+msgid "Timestamp styling"
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:417
 msgid "Wooden only -- timestamp and hover backgrounds."
 msgstr ""
 
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: inc/class-streamcast-promo-banner.php:122
-#, php-format
-msgid "Get Pro Now and Save %s in this BFCM!"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: inc/class-streamcast-promo-banner.php:421
-#, php-format
-msgid "StreamCast's Biggest Black Friday Sale is Live – Save %s!"
-msgstr ""
-
-#: inc/class-streamcast-promo-banner.php:429
-msgid "The biggest deal of the year is here! This is your once-a-year opportunity to upgrade to StreamCast Pro at an exclusive price."
-msgstr ""
-
-#: inc/class-streamcast-promo-banner.php:429
-msgid "Unlock 85+ radio skins, live \"Now Playing\" metadata, auto station fetcher, and everything you need for live radio streaming!"
-msgstr ""
-
-#: inc/class-streamcast-promo-banner.php:432
-msgid "85+ Professional Radio Skins"
-msgstr ""
-
-#: inc/class-streamcast-promo-banner.php:433
-msgid "Live \"Now Playing\" Metadata"
-msgstr ""
-
-#: inc/class-streamcast-promo-banner.php:434
-msgid "Automatic Station Name Fetcher"
-msgstr ""
-
-#: inc/class-streamcast-promo-banner.php:435
-msgid "Brand Color & Custom CSS"
-msgstr ""
-
-#: inc/class-streamcast-promo-banner.php:441
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#: inc/class-streamcast-promo-banner.php:448
-msgid "Dismiss"
-msgstr ""
-
-#: inc/class-streamcast-promo-banner.php:449
-msgid "Dismiss banner"
-msgstr ""
-
-#: inc/class-streamcast-shortcode.php:34
+#: inc/class-streamcast-shortcode.php:50
 msgid "Welcome Message"
 msgstr ""
 
-#: inc/class-streamcast-shortcode.php:44
+#: inc/class-streamcast-shortcode.php:60
 msgid "Hello London"
 msgstr ""
 
@@ -558,7 +482,7 @@ msgid "Player colors & themes"
 msgstr ""
 
 #: inc/class-streamcast-sidebox.php:123
-msgid "Fetch station name from URL"
+msgid "Fetch station name from URL (Standard player)"
 msgstr ""
 
 #: inc/class-streamcast-sidebox.php:124
@@ -615,106 +539,41 @@ msgstr ""
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:128
+#: src/admin-dashboard/utils/data.js:148
 msgid "Customize You Player with some awesome options"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:132
+#: src/admin-dashboard/utils/data.js:152
 msgid "Enhance your player using 85+ radio player skins."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:136
+#: src/admin-dashboard/utils/data.js:156
 msgid "Works great with Shoutcast, Icecast, and other compatible streaming servers."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:140
+#: src/admin-dashboard/utils/data.js:160
 msgid "This plugin creates ShortCode for Each radio. So that you can play radio anywhere without coding."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:144
+#: src/admin-dashboard/utils/data.js:164
 msgid "Collect Stream Name or Title or Artist Name from you streaming name."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:148
+#: src/admin-dashboard/utils/data.js:168
 msgid "Alignment your player like left, center, right."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:152
+#: src/admin-dashboard/utils/data.js:172
 msgid "Set image for player background, player poster or art image."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:286
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:290
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock 80+ radio skins, an audio visualizer, live now-playing metadata and more."
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:299
-msgid "Professional Skin Library"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:299
-msgid "Choose from 80+ ready-made radio player skins"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:300
-msgid "Audio Visualizer"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:300
-msgid "Show animated bars that move with the music"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:301
-msgid "Full Metadata Fetching"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:301
-msgid "Show the artist and track name that are playing now"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:302
-msgid "Background Image Support"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:302
-msgid "Put your own image behind the player"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:303
-msgid "Typography Control"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:303
-msgid "Pick the fonts of the station name, artist and time"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:304
-msgid "Priority Expert Support"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:304
-msgid "Get answers from our team first"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:308
-msgid "View Demos"
-msgstr ""
-
-#. translators: %s: Last day of the sale.
-#: src/admin-dashboard/utils/data.js:316
-#, js-format
-msgid "Sale ends %s. Prices are in USD."
-msgstr ""
-
-#: src/Components/Backend/Settings/General/General.js:18
+#: src/Components/Backend/Settings/General/General.js:17
+#: src/Components/Backend/Settings/General/GeneralTab.js:16
 #: src/Components/Backend/Settings/Style/Style.js:15
 msgid "Player"
 msgstr ""
 
-#: src/Components/Backend/Settings/General/General.js:20
+#: src/Components/Backend/Settings/General/General.js:19
 #: src/Components/Backend/Settings/General/GeneralXUltimate.js:17
 #: src/Components/Backend/Settings/General/SettingsXAurora.js:15
 #: src/Components/Backend/Settings/General/SettingsXEchoStream.js:17
@@ -722,27 +581,31 @@ msgstr ""
 msgid "Radio Player Type:"
 msgstr ""
 
-#: src/Components/Backend/Settings/General/General.js:32
-#: src/Components/Backend/Settings/General/General.js:101
+#: src/Components/Backend/Settings/General/General.js:31
+#: src/Components/Backend/Settings/General/General.js:100
 #: src/Components/Backend/Settings/General/GeneralXUltimate.js:36
 #: src/Components/Backend/Settings/General/SettingsXAurora.js:23
 msgid "Stream Source"
 msgstr ""
 
-#: src/Components/Backend/Settings/General/General.js:38
+#: src/Components/Backend/Settings/General/General.js:37
 msgid "Player Position (Left, Center, Right) are available in Premium Version."
 msgstr ""
 
-#: src/Components/Backend/Settings/General/General.js:70
+#: src/Components/Backend/Settings/General/General.js:69
 msgid "Skins:"
 msgstr ""
 
-#: src/Components/Backend/Settings/General/General.js:91
+#: src/Components/Backend/Settings/General/General.js:90
 msgid "Auto Play, Initial Volume Control, Fetch Station Name from URL, Player Position (Left, Center, Right) are available in Premium Version."
 msgstr ""
 
-#: src/Components/Backend/Settings/General/General.js:125
+#: src/Components/Backend/Settings/General/General.js:124
 msgid "Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, Background Color Styling, Player Position (Left, Center, Right) are available in Premium Version."
+msgstr ""
+
+#: src/Components/Backend/Settings/General/GeneralXUltimate.js:44
+msgid "Stream Port"
 msgstr ""
 
 #: src/Components/Backend/Settings/General/GeneralXUltimate.js:55
@@ -774,11 +637,11 @@ msgstr ""
 msgid "Vintage Textures, Hover Effects, Player Metadata, Timestamp Styling are available in Premium Version."
 msgstr ""
 
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:43
+#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:44
 msgid "Advanced Color control for every UI element, Hover Background Colors, Typography control (Station Name & Artist Name) are available in Premium Version."
 msgstr ""
 
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:49
+#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:50
 msgid "Advanced Color control for small elements, Hover Background Styles, Typography control (Station Name & Artist Name) are available in Premium Version."
 msgstr ""
 
@@ -786,7 +649,7 @@ msgstr ""
 msgid "Custom Branding (Poster Image, Background Image), Custom Color Overlays for visualizer and buttons are available in Premium Version."
 msgstr ""
 
-#: src/Components/Backend/Settings/Style/StyleXWooden.js:38
+#: src/Components/Backend/Settings/Style/StyleXWooden.js:39
 msgid "Station Name Typography (Font Control), Timestamp Typography & Color, Custom Premium Textures are available in Premium Version."
 msgstr ""
 

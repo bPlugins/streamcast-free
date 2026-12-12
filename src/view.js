@@ -1,4 +1,4 @@
-/* StreamCast - Source code available at https://github.com/taninrahman21/streamcast-free */
+/* StreamCast - Source code available at https://github.com/bPlugins/streamcast-free */
 import { createRoot } from 'react-dom/client';
 
 import './style.scss';

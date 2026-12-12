@@ -1,0 +1,7 @@
+<muses-skin folder="ffmp3-kplayer" togglePlayStop="true">
+  <bg image="bg.png" x="0" y="0" />
+  <play image="play.png" x="60" y="43" clickimage="play.png" />
+  <stop image="stop.png" x="60" y="43" clickimage="stop.png" bgimage="stop.png" />
+  <text x="10" y="10" width="200" height="28" color="#ffffff" align="center" font="Georgia, 'Times New Roman', Times, serif" size="13" />
+  <volume x="49" y="159" width="117" height="15" holderImage="holder.png" mode="holder" />
+</muses-skin>

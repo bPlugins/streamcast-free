@@ -1,0 +1,8 @@
+﻿<ffmp3-skin folder="ffmp3-bogusblue">
+  <bg image="bg.png" x="0" y="0" />
+  <play image="play.png" x="311" y="50" clickimage="playclick.png" />
+  <stop image="stop.png" x="270" y="49" clickimage="stopclick.png" />
+  <text x="271" y="127" width="470" height="37" color="#FFFFFF" font="Arial BLACK" size="15" />
+  <volume mode="holder" x="120" y="177" width="438" height="23" holderImage="holder.png" />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="356" y="50" />
+</ffmp3-skin>

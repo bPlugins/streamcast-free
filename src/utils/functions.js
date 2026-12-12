@@ -107,9 +107,7 @@ export const playerTypeSwitch = (playerType = "ultimate", attributes) =>
       case "auroraPlay":
         draft["radioStyles"]["backgroundColor"] = "black";
         draft["radioStyles"]["playerWidth"] = "100%";
-        draft["radioPlayer"]["artWork"] = {
-          url: "https://danialsabagh.com/singleaudioplayer/img/radio.jpg",
-        };
+        draft["radioPlayer"]["artWork"] = {};
         draft["radioStyles"]["contentColor"] = "#fff";
         draft["radioPlayer"]["welcomeMessage"] = "106.2";
         break;

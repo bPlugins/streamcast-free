@@ -4,7 +4,7 @@ import { TabPanel } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 
 import { tabController } from "../../../../../bpl-tools/utils/functions";
-import { AdvertiseCard } from "../../../../../bpl-tools/ProControls";
+import AdvertiseCard from "../../../../../bpl-tools/ProControls/AdvertiseCard";
 import { generalStyleTabs } from "../../../utils/options";
 import General from "./General/General"; 
 import GeneralTab from "./General/GeneralTab";

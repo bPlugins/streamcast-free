@@ -13,7 +13,7 @@ const GeneralTab = ({ attributes, setAttributes }) => {
     const { radioPlayer } = attributes;
     const { playerType } = radioPlayer;
     return <>
-        <PanelBody className='bPlPanelBody' title={__("Player", "stream")}>
+        <PanelBody className='bPlPanelBody' title={__("Player", "streamcast")}>
             {
                 playerType === "ultimate" && <GeneralXUltimate attributes={attributes} setAttributes={setAttributes} />
             }

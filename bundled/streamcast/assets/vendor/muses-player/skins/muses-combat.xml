@@ -1,0 +1,8 @@
+﻿<ffmp3-skin folder="ffmp3-combat">
+  <bg image="bg.png" x="0" y="0" />
+  <play image="play.png" x="400" y="203" clickimage="playclick.png" />
+  <stop image="stop.png" x="274" y="203" clickimage="stopclick.png" />
+  <text x="281" y="105" width="470" height="37" color="#FFFFFF" font="Arial BLACK" size="15" />
+  <volume mode="holder" x="305" y="191" width="75" height="23" holderImage="holder.png" />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="234" y="180" />
+</ffmp3-skin>

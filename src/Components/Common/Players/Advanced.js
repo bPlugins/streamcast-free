@@ -9,8 +9,6 @@ const Advanced = ({ attributes, fetchedStationName }) => {
     stationName,
     welcomeMessage,
     artWork,
-    autoPlay,
-    initialVolume,
     showTime,
     fetchNameFromUrl,
   } = radioPlayer;
@@ -21,8 +19,8 @@ const Advanced = ({ attributes, fetchedStationName }) => {
   // Initialize jQuery musicPlayer
   useEffect(() => {
     $(advConRef?.current).musicPlayer({
-      autoPlay,
-      volume: initialVolume,
+      autoPlay: false,
+      volume: 65,
       loop: false,
       timeSeparator: " / ",
       playerAbovePlaylist: true,
@@ -41,8 +39,6 @@ const Advanced = ({ attributes, fetchedStationName }) => {
   }, [
     advConRef.current,
     fetchedStationName,
-    autoPlay,
-    initialVolume,
     showTime,
     welcomeMessage,
     artWork,

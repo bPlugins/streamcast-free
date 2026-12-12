@@ -1,0 +1,13 @@
+<ffmp3-skin folder="ffmp3-brujulalatina">
+  <bg image="bg.png" x="0" y="0" ></bg>
+  <play image="Play.png" x="118" y="8" clickimage="Playclick.png" />
+  <stop image="Stop.png" x="148" y="8" clickimage="Stopclick.png" />
+  <text x="160" y="12" width="130" align="center" height="20" color="#C0C0C0" font="Verdana" size="10" />
+  <volume x="118" y="55" width="80" height="18"
+      color1="#E2B61D" color2="#454545"
+      barwidth="3"
+      barStep="5"
+      mode="bars"
+  />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="120" y="52" />
+</ffmp3-skin>

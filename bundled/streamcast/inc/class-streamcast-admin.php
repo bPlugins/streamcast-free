@@ -36,7 +36,7 @@ if (!class_exists('STREAMCAST_Admin')) {
 				'show_ui' => true,
 				'publicly_queryable' => true,
 				'exclude_from_search' => true,
-				'menu_position' => 14,
+				'menu_position' => 81,
 				'menu_icon' => 'dashicons-microphone',
 				'has_archive' => false,
 				'hierarchical' => false,

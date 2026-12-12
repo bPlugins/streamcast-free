@@ -67,9 +67,6 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
       // Init action
       do_action( 'streamcast_csf_init' );
 
-      // Setup textdomain
-      self::textdomain();
-
       add_action( 'after_setup_theme', array( 'STREAMCAST_STREAMCAST_CSF', 'setup' ) );
       add_action( 'init', array( 'STREAMCAST_STREAMCAST_CSF', 'setup' ) );
       add_action( 'switch_theme', array( 'STREAMCAST_STREAMCAST_CSF', 'setup' ) );
@@ -82,9 +79,6 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
 
     // Setup frameworks
     public static function setup() {
-
-      // Welcome
-      self::include_plugin_file( 'views/welcome.php' );
 
       // Setup admin option framework
       $params = array();
@@ -309,11 +303,11 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
       // We need this path-finder code for set URL of framework
       $dirname        = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
       $theme_dir      = str_replace( '//', '/', wp_normalize_path( get_parent_theme_file_path() ) );
-      $plugin_dir     = str_replace( '//', '/', wp_normalize_path( WP_PLUGIN_DIR ) );
+      $plugin_dir     = str_replace( '//', '/', wp_normalize_path( dirname( untrailingslashit( STREAMCAST_PLUGIN_PATH ) ) ) );
       $plugin_dir     = str_replace( '/opt/bitnami', '/bitnami', $plugin_dir );
       $located_plugin = ( preg_match( '#'. self::sanitize_dirname( $plugin_dir ) .'#', self::sanitize_dirname( $dirname ) ) ) ? true : false;
       $directory      = ( $located_plugin ) ? $plugin_dir : $theme_dir;
-      $directory_uri  = ( $located_plugin ) ? WP_PLUGIN_URL : get_parent_theme_file_uri();
+      $directory_uri  = ( $located_plugin ) ? dirname( untrailingslashit( STREAMCAST_PLUGIN_DIR ) ) : get_parent_theme_file_uri();
       $foldername     = str_replace( $directory, '', $dirname );
       $protocol_uri   = ( is_ssl() ) ? 'https' : 'http';
       $directory_uri  = set_url_scheme( $directory_uri, $protocol_uri );
@@ -425,7 +419,6 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
         'heading',
         'icon',
         'image_select',
-        'link',
         'link_color',
         'map',
         'media',
@@ -458,11 +451,6 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
         }
       }
 
-    }
-
-    // Setup textdomain
-    public static function textdomain() {
-      load_textdomain( 'streamcast', self::$dir .'/languages/'. get_locale() .'.mo' );
     }
 
     // Set all of used fields
@@ -634,46 +622,7 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
     // Add typography enqueue styles to front page
     public static function add_typography_enqueue_styles() {
 
-      if ( ! empty( self::$webfonts ) ) {
-
-        if ( ! empty( self::$webfonts['enqueue'] ) ) {
-
-          $query = array();
-          $fonts = array();
-
-          foreach ( self::$webfonts['enqueue'] as $family => $styles ) {
-            $fonts[] = $family . ( ( ! empty( $styles ) ) ? ':'. implode( ',', $styles ) : '' );
-          }
-
-          if ( ! empty( $fonts ) ) {
-            $query['family'] = implode( '%7C', $fonts );
-          }
-
-          if ( ! empty( self::$subsets ) ) {
-            $query['subset'] = implode( ',', self::$subsets );
-          }
-
-          $query['display'] = 'swap';
-
-          wp_enqueue_style( 'streamcast-csf-google-web-fonts', esc_url( add_query_arg( $query, '//fonts.googleapis.com/css' ) ), array(), self::$version );
-
-        }
-
-        if ( ! empty( self::$webfonts['async'] ) ) {
-
-          $fonts = array();
-
-          foreach ( self::$webfonts['async'] as $family => $styles ) {
-            $fonts[] = $family . ( ( ! empty( $styles ) ) ? ':'. implode( ',', $styles ) : '' );
-          }
-
-          wp_enqueue_script( 'streamcast-csf-google-web-fonts', self::include_plugin_url( 'assets/vendor/webfontloader/webfontloader.min.js' ), array(), '1.6.26', true );
-
-          wp_localize_script( 'streamcast-csf-google-web-fonts', 'streamcastWebFontConfig', array( 'google' => array( 'families' => $fonts ) ) );
-
-        }
-
-      }
+      // Remote Google Fonts loading was removed: fonts are never requested from third parties.
 
     }
 

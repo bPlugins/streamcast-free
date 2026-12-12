@@ -1,4 +1,6 @@
 import { getTypoCSS, isValidCSS } from "../../../../bpl-tools/utils/getCSS";
+import { safeUrl, safeValue } from "../../utils/safeCss";
+import radioBg from "../../../public/images/radio-bg.jpg";
 
 const Style = ({ attributes, id }) => {
   const { radioPlayer = {}, radioStyles = {} } = attributes;
@@ -23,6 +25,15 @@ const Style = ({ attributes, id }) => {
     visualizerColor = "orangered",
     playerBackgroundImg = "",
   } = ultimate;
+
+  // Everything below goes into a <style> block, so each value is cleaned first.
+  const safePlayerWidth = safeValue(playerWidth, "100%");
+  const safeOverlayColor = safeValue(playerOverlayColor, "rgba(15,17,21,0.5)");
+  const safeBorderColor = safeValue(thumbnailBorderColor, "rgba(255, 255, 255, 0.2)");
+  const safeContentColor = safeValue(contentColor, "#fff");
+  const safeProgressColor = safeValue(progressActiveColor, "orangered");
+  const safeHoverColor = safeValue(buttonHoverColor, "orangered");
+  const safeVisualizerColor = safeValue(visualizerColor, "orangered");
 
   if (
     ![
@@ -79,62 +90,62 @@ const Style = ({ attributes, id }) => {
 
   const ultimateCustom = `
             ${ultimatePlayer} #bRadioPlayer {
-                width: ${playerWidth};
-                background-color: ${playerOverlayColor};
+                width: ${safePlayerWidth};
+                background-color: ${safeOverlayColor};
             }
             ${ultimatePlayer} #bRadioPlayer .imageHolder img {
-                border-color: ${thumbnailBorderColor};
+                border-color: ${safeBorderColor};
             }
             ${ultimatePlayer} #bRadioPlayer button svg,
             ${ultimatePlayer} #bRadioPlayer svg:active,
             ${ultimatePlayer} #bRadioPlayer svg:focus {
-                fill: ${contentColor};
+                fill: ${safeContentColor};
             }
             ${ultimatePlayer} #bRadioPlayer .text p,
             ${ultimatePlayer} #bRadioPlayer .rangeControls span {
-                color: ${contentColor};
+                color: ${safeContentColor};
             }
             ${ultimatePlayer} #bRadioPlayer button svg:hover {
-                fill: ${buttonHoverColor};
+                fill: ${safeHoverColor};
             }
             ${ultimatePlayer} #bRadioPlayer .audioControl button.live svg {
                 -webkit-animation: cngBlinking 2s infinite; animation: cngBlinking 2s infinite;
             }
             
             ${ultimatePlayer} #bRadioPlayer input[type='range'] {
-                background: linear-gradient(90deg, ${progressActiveColor} 50%, white 50%);
+                background: linear-gradient(90deg, ${safeProgressColor} 50%, white 50%);
             }
 
             ${ultimatePlayer} .bRadioPlayer input[type='range']::-webkit-slider-thumb {
-                background: ${progressActiveColor};
+                background: ${safeProgressColor};
             }
             ${ultimatePlayer} .bRadioPlayer input[type='range']::-moz-range-thumb {
-                background: ${progressActiveColor};
+                background: ${safeProgressColor};
             }
             ${ultimatePlayer} .bRadioPlayer .visualizerCircle .visualizerCircleEl {
-                background-image: linear-gradient(to bottom, ${visualizerColor}, transparent);
+                background-image: linear-gradient(to bottom, ${safeVisualizerColor}, transparent);
             }
 
             @-webkit-keyframes cngBlinking {
             0% {
-                fill: ${contentColor};
+                fill: ${safeContentColor};
             }
             50% {
-                fill: ${buttonHoverColor};
+                fill: ${safeHoverColor};
             }
             100% {
-                fill: ${contentColor};
+                fill: ${safeContentColor};
             } }
             }
             @keyframes cngBlinking {
             0% {
-                fill: ${contentColor};
+                fill: ${safeContentColor};
             }
             50% {
-                fill: ${buttonHoverColor};
+                fill: ${safeHoverColor};
             }
             100% {
-                fill: ${contentColor};
+                fill: ${safeContentColor};
             } }
             }
     `;
@@ -159,13 +170,13 @@ const Style = ({ attributes, id }) => {
                 ${isValidCSS("justify-content", playerPosition)}
             }
             ${ultimatePlayer} #bRadioPlayer{
-                background-image: url(${playerBackgroundImg?.url});
+                ${safeUrl(playerBackgroundImg?.url) ? `background-image: url('${safeUrl(playerBackgroundImg?.url)}');` : ""}
                 ${isValidCSS("width", playerWidth)}
             }
         `,
     advanced: `
            ${advancedPlayer} {
-                background: ${backgroundColor};
+                background: ${safeValue(backgroundColor, "#f09f8b")};
            }
         `,
     echoStream: `
@@ -174,8 +185,8 @@ const Style = ({ attributes, id }) => {
             }
             ${echoStreamContainer} {
                 ${isValidCSS("width", playerWidth)}
-                background-image: url('${echoStream?.bgImg?.url}');
-                backdrop-filter: blur(${echoStream?.blur}px);
+                background-image: url('${safeUrl(echoStream?.bgImg?.url ?? radioBg) || safeUrl(radioBg)}');
+                backdrop-filter: blur(${Number(echoStream?.blur) || 0}px);
             }
             ${echoStreamContainer} .echoStream__content .echoStream__info h1 {
                 ${isValidCSS("color", stationName?.color)}
@@ -187,7 +198,7 @@ const Style = ({ attributes, id }) => {
                 ${isValidCSS("color", radioStyles?.contentColor)}
             }
             ${echoStreamPlayer} .echoStream__bg-blur {
-                filter: blur(${echoStream?.blur}px);
+                filter: blur(${Number(echoStream?.blur) || 0}px);
             }
 
             ${echoStreamContainer} .echoStream__content .echoStream__play-button svg {

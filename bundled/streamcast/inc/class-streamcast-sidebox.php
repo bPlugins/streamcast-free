@@ -120,7 +120,7 @@ if (!class_exists('StreamCast\STREAMCAST_SideBox')) {
 				__('Auto play & initial volume', 'streamcast'),
 				__('Artwork & background image', 'streamcast'),
 				__('Player colors & themes', 'streamcast'),
-				__('Fetch station name from URL', 'streamcast'),
+				__('Fetch station name from URL (Standard player)', 'streamcast'),
 				__('Sticky player position', 'streamcast'),
 				__('Visualizer & progress colors', 'streamcast'),
 			];

@@ -1,0 +1,13 @@
+﻿<ffmp3-skin folder="ffmp3-easyplay">
+  <bg image="bg.png" x="0" y="0" ></bg>
+  <play image="play.png" x="3" y="4" clickimage="playclick.png" />
+  <stop image="stop.png" x="27" y="4" clickimage="stopclick.png" />
+  <text x="54" y="9" width="84" height="33" color="#000000" font="georgia" size="9" align="center" />
+  <volume x="143" y="7" width="48" height="16" 
+      color1="#e22222" color2="#000000"
+      barwidth="2"
+      barStep="3"
+	  mode="bars"
+  />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="204" y="4" />
+</ffmp3-skin>

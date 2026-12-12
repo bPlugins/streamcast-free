@@ -4,12 +4,13 @@
  * Plugin Name: StreamCast – bring live radio to your site with a sleek player
  * Plugin URI:  https://wordpress.org/plugins/streamcast
  * Description: Play iceCast, Shoutcast, Radioco, Radionomy Live stream in Wordpress.
- * Version: 2.4.9
+ * Version: 2.4.10
  * Author: bPlugins
  * Author URI: http://bPlugins.com
- * License: GPLv2
+ * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 6.2
+ * Requires PHP: 7.1
  * Text Domain:  streamcast
  * Domain Path:  /languages
  */
@@ -25,7 +26,7 @@ if (function_exists('str_fs')) {
     // Some Setup
     define('STREAMCAST_PLUGIN_DIR', plugin_dir_url(__FILE__));
     define('STREAMCAST_PLUGIN_PATH', plugin_dir_path(__FILE__));
-    define('STREAMCAST_PLUGIN_VERSION', '2.4.9');
+    define('STREAMCAST_PLUGIN_VERSION', '2.4.10');
     define('STREAMCAST_PLUGIN_FILE', __FILE__);
     define('STREAMCAST_HAS_PRO', 'streamcast-premium/streamcast.php' === plugin_basename(__FILE__));
 
@@ -67,11 +68,5 @@ if (function_exists('str_fs')) {
     require_once plugin_dir_path(__FILE__) . 'inc/class-streamcast-main.php';
     // Initialize
     new \StreamCast\STREAMCAST_Main();
-
-    require_once STREAMCAST_PLUGIN_PATH . 'inc/class-streamcast-deal.php';
-
-    if ( file_exists( STREAMCAST_PLUGIN_PATH . 'inc/class-streamcast-promo-banner.php' ) ) {
-        require_once STREAMCAST_PLUGIN_PATH . 'inc/class-streamcast-promo-banner.php';
-    }
 
 }

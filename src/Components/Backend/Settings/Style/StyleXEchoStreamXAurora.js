@@ -1,5 +1,6 @@
 import { __experimentalUnitControl as UnitControl } from '@wordpress/components';
-import { ColorControl, Notice } from '../../../../../../bpl-tools/Components';
+import { ColorControl } from '../../../../../../bpl-tools/Components/ColorControl/ColorControl';
+import Notice from '../../../../../../bpl-tools/Components/Notice';
 import { __ } from "@wordpress/i18n";
 import { perUnit, pxUnit } from '../../../../../../bpl-tools/utils/options';
 import { updateData } from '../../../../../../bpl-tools/utils/functions'; 

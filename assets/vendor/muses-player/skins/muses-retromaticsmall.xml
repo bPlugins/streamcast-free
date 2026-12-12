@@ -1,0 +1,7 @@
+﻿<muses-skin folder="ffmp3-retromaticsmall">
+  <bg image="bg.png" x="0" y="0" />
+  <play image="play-a.png" x="15" y="10" clickimage="playclick.png" bgimage="play.png" />
+  <stop image="stop-a.png" x="75" y="10" clickimage="stopclick.png" bgimage="stop.png" />
+  <volume x="0" y="54" width="290" height="68" color1="#ff31f8" color2="#666666" barwidth="8" barStep="10" holderImage="holder.png" mode="bars" You-can-try-with-mode="bars" />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="150" y="0" />
+</muses-skin>

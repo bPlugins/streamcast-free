@@ -1,0 +1,8 @@
+﻿<ffmp3-skin folder="ffmp3-oldstereo">
+  <bg image="stereo.png" x="0" y="0" />
+  <play image="play.png" x="93" y="73" clickimage="playclick.png" />
+  <stop image="stop.png" x="169" y="73" clickimage="stopclick.png" />
+  <text x="78" y="18" width="170" height="25" color="#000000" font="Verdana" size="16" />
+  <volume mode="holder" x="75" y="48" width="165" height="17" holderImage="holder.png" />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="67" y="8" />
+</ffmp3-skin>

@@ -1,0 +1,7 @@
+<muses-skin folder="ffmp3-uuskin">
+  <bg image="bg.png" x="0" y="0" />
+  <play image="play.png" x="8" y="48" clickimage="play.png" />
+  <stop image="stop.png" x="39" y="48" clickimage="stop.png" />
+  <text x="14" y="15" width="138" height="20" color="#889CAA" font="Arial" size="12" />
+  <volume mode="holder" x="102" y="53" width="48" height="16" holderImage="curseur.png" />
+</muses-skin>

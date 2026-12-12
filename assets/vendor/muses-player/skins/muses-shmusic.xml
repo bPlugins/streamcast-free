@@ -1,0 +1,10 @@
+﻿<ffmp3-skin folder="ffmp3-shmusic">
+  <bg image="bg.jpg" x="0" y="0" />
+  <play image="playclick.png" x="160" y="142" clickimage="playclick.png" />
+  <stop image="stopclick.png" x="221" y="142" clickimage="stopclick.png" />
+  <text x="125" y="24" width="150" height="20" color="#000000" font="Arial" style="black" size="14" align="center" />
+  <songtitle x="125" y="44" width="150" height="20" color="#000000" font="Arial" style="black" size="14" align="center" />
+  <artist x="125" y="64" width="150" height="20" color="#000000" font="Arial" style="black" size="14" align="center" />
+  <volume mode="holder" x="113" y="93" width="175" height="25" holderImage="holder.png" />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="0" y="0" />
+</ffmp3-skin>

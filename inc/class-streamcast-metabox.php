@@ -301,6 +301,15 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 				'default' => '#ffffff',
 			),
 
+			array(
+				'id' => 'fetchNameFromUrl',
+				'type' => 'switcher',
+				'title' => __('Fetch From URL', 'streamcast'),
+				'desc' => __('Show the station name that the stream sends instead of the name above. The welcome message is not shown then.', 'streamcast'),
+				'default' => false,
+				'dependency' => array('opt-radio', 'any', 'advanced,ultimate,echoStream,auroraPlay,wooden'),
+			),
+
 
 			// --- Shut marquees ---
 			// One per player type: how many settings that type cannot reach in this build.
@@ -363,10 +372,6 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 						'name' => __('Auto play & volume', 'streamcast'),
 						'desc' => __('Start playing automatically at a preset volume.', 'streamcast'),
 					),
-					array(
-						'name' => __('Fetch name from URL', 'streamcast'),
-						'desc' => __('Read the station name from the stream itself.', 'streamcast'),
-					),
 				)),
 				'dependency' => array('opt-radio', '==', 'advanced'),
 			),
@@ -388,8 +393,8 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 						'desc' => __('Poster art, background image, and color overlays.', 'streamcast'),
 					),
 					array(
-						'name' => __('Station metadata', 'streamcast'),
-						'desc' => __('Fetch station and artist name from the URL.', 'streamcast'),
+						'name' => __('Full metadata fetching', 'streamcast'),
+						'desc' => __('More details from the stream in the player.', 'streamcast'),
 					),
 				)),
 				'dependency' => array('opt-radio', '==', 'ultimate'),

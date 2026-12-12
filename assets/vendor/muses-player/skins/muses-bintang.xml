@@ -1,0 +1,8 @@
+<ffmp3-skin folder="ffmp3-bintang">
+  <bg image="bintang_bg.jpg" x="0" y="0" />
+  <play image="play-a.png" x="20" y="10" clickimage="playclick.png" bgimage="play.png" />
+  <stop image="stop-a.png" x="20" y="52" clickimage="stopclick.png" bgimage="stop.png" />
+  <text x="86" y="24" width="169" height="40" color="#ffffff" font="Arial" size="11" />
+  <volume x="65" y="94" width="211" height="7" holderImage="holder.png" mode="holder" />
+  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="72" y="21" />
+</ffmp3-skin>
