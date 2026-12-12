@@ -69,6 +69,11 @@ if (!class_exists('STREAMCAST_Shortcode')) {
 				return false;
 			}
 
+			// A password-protected player stays hidden until its password is entered, like a password-protected post.
+			if ($id && post_password_required($id)) {
+				return false;
+			}
+
 			$player_type = streamcast_get_meta($id, 'opt-radio', 'minimal');
 			$skin_name = (string) streamcast_get_meta($id, 'player_skin', 'classic');
 

@@ -110,6 +110,7 @@ export const welcomeInfo = ( adminUrl ) => {
 				list: [
 					'<strong>Removed:</strong> The Muses Radio Player and its skins (their license does not allow them in a GPL plugin). A Standard player that used a Muses skin now uses the new Classic skin at about the same width; B Circle is unchanged and saved settings are kept.',
 					'<strong>Security:</strong> [radio_player] shows only published players, and colour and size values are checked before they are used in CSS.',
+					'<strong>Security:</strong> [radio_player] also hides password-protected players.',
 					'<strong>Security:</strong> Added permission checks to the Codestar options framework.',
 					'<strong>Privacy:</strong> The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin; the dashboard makes no request to api.bplugins.com. Default artwork, icon and banner are local files.',
 					'<strong>Fix:</strong> Text domain is "streamcast" for every string.',

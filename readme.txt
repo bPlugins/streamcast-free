@@ -334,11 +334,12 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 = 2.4.10 - 12 December 2026 =
 * **Removed:** The Muses Radio Player and its skins. Its license does not allow it to be shipped in a GPL plugin, and part of its code was obfuscated. A Standard player that used a Muses skin now uses the new Classic skin (play/stop, volume, station name and welcome message) at about the same width. The B Circle skin is unchanged, and saved player settings are kept. Nothing is loaded from muses.org.
 * **Security:** [radio_player] now shows only published players (editors can still preview drafts). Colour and size values saved with a player are checked before they are used in CSS.
+* **Security:** [radio_player] also hides password-protected players.
 * **Security:** The background colour of the [radio_player] AuroraPlay and Wooden players is checked before it is used in CSS.
 * **Security:** Added permission checks to the Codestar options framework (saving player settings and loading the icon list).
 * **Privacy:** The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin and the dashboard makes no request to api.bplugins.com. Default station artwork, the plugin icon and the banner are local files.
 * **Fix:** Text domain is "streamcast" for every string, including the ones from the shared library and the Codestar framework.
-* **Tweak:** The Codestar framework no longer ships unused views, samples, the link field, language files or its Google Fonts loader. The admin menu moved to position 81.
+* **Tweak:** The Codestar framework no longer ships unused views, samples, the link field, language files or its Google Fonts loader (webfontloader). The admin menu moved to position 81.
 * **Update:** Updated the bundled Plyr to 3.8.5 (used by the Standard player's B Circle skin).
 * **Performance:** The player scripts and styles load only on pages that show a player (block, [radio_player] or [stream]), not on every page. A player placed in a widget or page builder still loads them. The [stream] shortcode player now starts after the page loads, and the console error that appeared on every page is gone.
 * **Tweak:** Plugin header says GPLv2 or later; readme lists all bundled libraries and external services.
