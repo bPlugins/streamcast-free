@@ -103,7 +103,7 @@ class STREAMCAST_Main {
 		);
 
 		$url = esc_url($atts['url']);
-		$background = sanitize_hex_color($atts['background']) ?: 'transparent';
+		$background = sanitize_hex_color((string) $atts['background']) ?: 'transparent';
 
 		if ( class_exists( '\StreamCast\STREAMCAST_Block' ) ) {
 			\StreamCast\STREAMCAST_Block::ensure_assets();

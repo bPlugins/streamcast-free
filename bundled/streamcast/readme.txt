@@ -353,6 +353,7 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **Tweak:** The readme lists the live demos on the dashboard page as an external service, and no longer lists AniView, which the plugin never calls.
 * **Tweak:** The plugin dashboard no longer loads Google Fonts.
 * **Tweak:** Added "Requires PHP: 7.1" to the plugin header.
+* **Fix:** The [stream] shortcode without a background colour no longer shows a PHP 8.1+ deprecation notice.
 * **Removed:** The Freemius "Upgrade" submenu, which opened Freemius's hosted pricing page with remote scripts. Links to Pro now go to the dashboard's own Pricing tab.
 * **Tweak:** The player settings and the side column list what StreamCast Pro adds as plain text ("Available in StreamCast Pro"), without lock icons. The Welcome page box is now "What StreamCast Pro adds".
 
