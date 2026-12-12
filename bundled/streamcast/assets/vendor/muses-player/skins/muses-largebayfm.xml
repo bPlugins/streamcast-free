@@ -1,7 +1,0 @@
-<muses-skin folder="ffmp3-largebayfm" togglePlayStop="true">
-  <bg image="bayfm_player_bg.jpg" x="0" y="0" ></bg>
-  <play image="newplay.jpg" x="29" y="32" clickimage="newplayclick.jpg" />
-  <stop image="newstopclick.jpg" x="29" y="32" clickimage="newstop.jpg" bgimage="newstop.jpg"/>
-  <text x="70" y="34" width="170" height="22" color="#444444" font="Arial" size="16" align="left" />
-  <volume x="316" y="34" width="100" height="22" color1="#a3b9d1" color2="#3d2c24" barwidth="3" barStep="5" mode="bars" />
-</muses-skin>

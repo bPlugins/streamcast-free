@@ -1,82 +1,138 @@
 import React, { useEffect, useRef, useState } from "react";
+import { __ } from "@wordpress/i18n";
+import { decodeEntities } from "@wordpress/html-entities";
+import { PauseIcon, PlayIcon, VolumeUp, VolumeX } from "../../../utils/icons";
 import pauseIcon from "../../../../public/images/Pause_circle_icon.png";
 import playIcon from "../../../../public/images/Play_circle_icon.png";
+
+
+// The Standard player's skins (other than B Circle) use this player. It is part of
+// the plugin and keeps the width that was chosen for the player.
+const Classic = ({ src, stationName, welcomeMessage, width, playerPosition }) => {
+  const audioRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  const [volume, setVolume] = useState(0.65);
+  const [muted, setMuted] = useState(false);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+      audioRef.current.muted = muted;
+    }
+  }, [volume, muted]);
+
+  // A new stream URL stops the old one.
+  useEffect(() => {
+    stop();
+  }, [src]);
+
+  const stop = () => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    }
+    setPlaying(false);
+    setLoading(false);
+  };
+
+  const play = () => {
+    const audio = audioRef.current;
+    if (!audio || !src) return;
+    setError(false);
+    setLoading(true);
+    // Load the stream again so it starts live, not where it stopped.
+    audio.src = src;
+    audio.volume = volume;
+    audio.muted = muted;
+    audio
+      .play()
+      .then(() => {
+        setPlaying(true);
+        setLoading(false);
+      })
+      .catch(() => {
+        setPlaying(false);
+        setLoading(false);
+        setError(true);
+      });
+  };
+
+  const message = error
+    ? __("The stream could not be played.", "streamcast")
+    : loading
+    ? __("Connecting…", "streamcast")
+    : decodeEntities(welcomeMessage || "");
+
+  const parsedWidth = parseInt(width, 10);
+  const style = {
+    width: parsedWidth ? `${Math.max(parsedWidth, 280)}px` : undefined,
+  };
+
+  return (
+    <div
+      className={`streamcast-classic align-${playerPosition || "center"}`}
+      style={style}
+    >
+      <button
+        type="button"
+        className="streamcast-classic__play"
+        onClick={() => (playing || loading ? stop() : play())}
+        aria-label={playing || loading ? __("Stop", "streamcast") : __("Play", "streamcast")}
+      >
+        {playing || loading ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
+      </button>
+      <div className="streamcast-classic__info">
+        <span className="streamcast-classic__title">{decodeEntities(stationName || "")}</span>
+        {message && (
+          <span className="streamcast-classic__message" aria-live="polite">
+            {message}
+          </span>
+        )}
+      </div>
+      {playing && <span className="streamcast-classic__live">{__("Live", "streamcast")}</span>}
+      <div className="streamcast-classic__volume">
+        <button
+          type="button"
+          className="streamcast-classic__mute"
+          onClick={() => setMuted(!muted)}
+          aria-label={muted ? __("Unmute", "streamcast") : __("Mute", "streamcast")}
+        >
+          {muted || volume === 0 ? <VolumeX aria-hidden="true" /> : <VolumeUp aria-hidden="true" />}
+        </button>
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value={muted ? 0 : volume}
+          onChange={(e) => {
+            setVolume(parseFloat(e.target.value));
+            setMuted(false);
+          }}
+          aria-label={__("Volume", "streamcast")}
+        />
+      </div>
+      <audio ref={audioRef} preload="none" />
+    </div>
+  );
+};
 
 const Standard = ({ attributes, id, fetchedStationName }) => {
   const { radioPlayer } = attributes;
   const {
-    skin,
-    streamURL,
+    streamURL = "",
     stationName,
     welcomeMessage,
     playerPosition,
   } = radioPlayer;
+  const skin = radioPlayer.skin || {};
 
-  const iframeRef = useRef(null);
   const audioRef = useRef(null);
   const [finalStreamURL, setFinalStreamURL] = useState("");
-
-  useEffect(() => {
-    window[id] = {
-      url: streamURL,
-      lang: "en",
-      codec: "mp3",
-      volume: 65,
-      forceHTML5: true,
-      jsevents: true,
-      buffering: 0,
-      title: stationName,
-      welcome: welcomeMessage,
-      wmode: "transparent",
-      skin: skin.name,
-      width: skin.width,
-      height: skin.height,
-      metadataMode: "shoutcast",
-      metadataInterval: 15,
-    };
-  }, [
-    skin,
-    streamURL,
-    stationName,
-    welcomeMessage,
-    playerPosition,
-  ]);
-
-  // Apply styles to iframe
-  const applyStyles = () => {
-    if (iframeRef.current) {
-      const iframeDoc =
-        iframeRef.current.contentDocument ||
-        iframeRef.current.contentWindow.document;
-      if (iframeDoc) {
-        const targetDiv = iframeDoc.querySelector(
-          "#MusesRadioPlayer-HTML5-player-0"
-        );
-        if (targetDiv) {
-          if (playerPosition === "center") {
-            targetDiv.style.margin = "auto";
-            targetDiv.style.display = "block";
-          } else if (playerPosition === "left") {
-            targetDiv.style.marginLeft = "0";
-            targetDiv.style.marginRight = "auto";
-          } else if (playerPosition === "right") {
-            targetDiv.style.marginLeft = "auto";
-            targetDiv.style.marginRight = "0";
-          }
-        }
-      }
-    }
-  };
-
-  useEffect(() => {
-    applyStyles();
-    const iframe = iframeRef.current;
-    if (iframe) {
-      iframe.onload = () => {
-        applyStyles();
-      };
-    }
-  }, [playerPosition]);
 
   // Handle .pls file parsing
   useEffect(() => {
@@ -177,15 +233,13 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
           ></audio>
         </div>
       ) : (
-        <iframe
-          ref={iframeRef}
-          src={`${window?.streamcastData?.iframePath}?id=${id}&${skin.name}`}
-          width="100%"
-          height={skin.height}
-          title={`Radio player for ${
-            stationName
-          }`}
-        ></iframe>
+        <Classic
+          src={finalStreamURL}
+          stationName={stationName}
+          welcomeMessage={welcomeMessage}
+          width={skin?.width}
+          playerPosition={playerPosition}
+        />
       )}
     </section>
   );

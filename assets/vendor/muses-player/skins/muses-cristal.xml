@@ -1,8 +1,0 @@
-<ffmp3-skin folder="ffmp3-cristal">
-  <bg image="cristal_bg.jpg" x="0" y="0" />
-  <play image="play-a.png" x="53" y="17" clickimage="playclick.png" bgimage="play.png" />
-  <stop image="stop-a.png" x="53" y="78" clickimage="stopclick.png" bgimage="stop.png" />
-  <text x="118" y="16" width="155" height="20" color="#ffffff" font="Arial Black" size="11" />
-  <volume x="162" y="43" width="115" height="55" color1="#bbff33" color2="#ffb928" barwidth="4" barStep="6" mode="bars" />
-  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="43" y="13" />
-</ffmp3-skin>

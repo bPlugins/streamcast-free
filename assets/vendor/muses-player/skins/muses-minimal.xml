@@ -1,7 +1,0 @@
-﻿<muses-skin folder="ffmp3-minimal" togglePlayStop="true">
-  <bg image="bg.png" x="0" y="20" ></bg>
-  <play image="play.png" x="180" y="0" clickimage="stop.png" bgimage="play.png"/>
-  <stop image="stop.png" x="180" y="0" clickimage="play.png" bgimage="stop.png"/>
-  <text x="0" y="5" width="220" height="30" color="#000000" font="arial" size="24" align="left" weight="bold"/>
-  <volume x="0" y="55" width="220" height="30" holderImage="holder.png" mode="holder"/>
-</muses-skin>

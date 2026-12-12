@@ -31,7 +31,7 @@
 - **Responsive Radio Player**: Works on desktop, tablet and mobile.
 - **Major Stream Providers**: IceCast, Shoutcast, RadioJar, Radionomy, RadioCo and more.
 - **No-Code Setup**: Add a player with the Gutenberg block or a shortcode.
-- **Player Types**: Minimal, Standard (Muses skins, including B Circle), Advanced, Ultimate, EchoStream, AuroraPlay and Wooden.
+- **Player Types**: Minimal, Standard (Classic and B Circle skins), Advanced, Ultimate, EchoStream, AuroraPlay and Wooden.
 - **Now-Playing Metadata**: Station name and current song fetched from Shoutcast (`/currentsong`) and Icecast (`/status-json.xsl`) servers, including streams on ports like 8000.
 - **Customizable Skins & Colors**: Background colors and player styles, also via shortcode attributes.
 - **Cross-Browser Compatible**: Chrome, Firefox, Safari and Edge.

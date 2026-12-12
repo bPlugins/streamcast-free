@@ -1,6 +1,5 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { gutenbergTabIcon, shortcodeTabIcon } from './icons';
-import standardSkinsImg from '../images/standard-skins.png';
 import logoImg from '../images/icon-128x128.png';
 import bannerImg from '../images/banner-772x250.png';
 
@@ -9,13 +8,13 @@ const slug = 'streamcast';
 export const dashboardInfo = ( info ) => {
 	const {
 		version,
-		isPremium,
-		hasPro,
 		adminUrl = '',
 		pluginUrl = '',
 	} = info;
 
-	const proSuffix = isPremium ? ' Pro' : '';
+	const isPremium = false;
+	const hasPro = false;
+	const proSuffix = '';
 
 	return {
 		name: `StreamCast${ proSuffix }`,
@@ -108,7 +107,7 @@ export const welcomeInfo = ( adminUrl ) => {
 				version: '2.4.10 - 12 December 2026',
 				type: 'Fix',
 				list: [
-					'<strong>Security:</strong> The player no longer loads anything from muses.org: the Standard player skins are bundled with the plugin and the statistics reporting is turned off.',
+					'<strong>Removed:</strong> The Muses Radio Player and its skins (their license does not allow them in a GPL plugin). A Standard player that used a Muses skin now uses the new Classic skin at about the same width; B Circle is unchanged and saved settings are kept.',
 					'<strong>Security:</strong> [radio_player] shows only published players, and colour and size values are checked before they are used in CSS.',
 					'<strong>Security:</strong> Added permission checks to the Codestar options framework.',
 					'<strong>Privacy:</strong> The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin; the dashboard makes no request to api.bplugins.com. Default artwork, icon and banner are local files.',
@@ -117,9 +116,10 @@ export const welcomeInfo = ( adminUrl ) => {
 					'<strong>Fix:</strong> The [radio_player] shortcode now uses the "Fetch From URL" setting of the Advanced, Ultimate, EchoStream, AuroraPlay and Wooden players. Turn it on in the player settings; it is off for existing players, so they look the same.',
 					'<strong>Tweak:</strong> Removed the Auto Play and Initial Volume code, which only Pro could set, from the free player. Players start at 65% volume and do not autoplay, as before.',
 					'<strong>Tweak:</strong> The Standard player shows the station name you enter; reading the name from the stream is part of Pro for this player.',
-					'<strong>Tweak:</strong> The "Standard Player Skins" picture on the dashboard page is now part of the plugin instead of loading from an image host.',
+					'<strong>Removed:</strong> The "Standard Player Skins" picture from the Demos page.',
 					'<strong>Tweak:</strong> The readme lists the live demos on the dashboard page as an external service, and no longer lists AniView, which the plugin never calls.',
 					'<strong>Tweak:</strong> The plugin dashboard no longer loads Google Fonts.',
+					'<strong>Performance:</strong> The player scripts and styles load only on pages that show a player, not on every page.',
 					'<strong>Tweak:</strong> Added "Requires PHP: 7.1" to the plugin header.',
 				],
 			},
@@ -186,12 +186,6 @@ export const demoInfo = {
 			title: 'Minimal Player (Default)',
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-6-minimal-default/',
-		},
-		{
-			icon: '',
-			title: 'Standard Player Skins (80+ Skins)',
-			type: 'image',
-			url: standardSkinsImg,
 		},
 		{
 			icon: '',
@@ -297,7 +291,7 @@ export const productInfo = {
                     "title": "Minimal Player"
                 },
                 {
-                    "title": "Standard Player (80+ Radio Skins)"
+                    "title": "Standard Player (Classic and B Circle skins)"
                 },
                 {
                     "title": "Advanced Player"

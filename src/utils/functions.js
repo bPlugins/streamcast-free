@@ -71,7 +71,7 @@ export const renderPlayer = (
   }
 };
 
-export const skinSwitch = (skinName = "mcclean", attributes) =>
+export const skinSwitch = (skinName = "classic", attributes) =>
   produce(attributes, (draft) => {
     draft["radioPlayer"]["skin"]["name"] = skinName;
     if (skinName === "b_circle") {

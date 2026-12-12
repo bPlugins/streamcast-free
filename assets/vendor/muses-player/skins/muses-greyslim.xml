@@ -1,8 +1,0 @@
-﻿<ffmp3-skin folder="ffmp3-greyslim">
-  <bg image="grey-slim.png" x="0" y="0" ></bg>
-  <play image="Play.png" x="6" y="7" clickimage="Playclick.png" />
-  <stop image="Stop.png" x="80" y="7" clickimage="Stopclick.png" />
-  <text x="270" y="9" width="120" height="18" color="#00FF00" font="Verdana" size="11" />
-  <volume x="155" y="14" width="80" height="10" color1="#00FF00" color2="#3E3E3E" barwidth="3" barStep="5" holderImage="holder.jpg" mode="bars" />
-  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="415" y="7" />
-</ffmp3-skin>

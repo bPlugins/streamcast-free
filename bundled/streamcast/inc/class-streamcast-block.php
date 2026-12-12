@@ -11,21 +11,82 @@ if (!class_exists('STREAMCAST_Block')) {
 		}
 		public static function onInit() {
 			register_block_type(STREAMCAST_PLUGIN_PATH . '/build');
-
-			// Register external Muses player script.
-			wp_register_script('muses-player', STREAMCAST_PLUGIN_DIR . 'assets/vendor/muses-player/mrp.js', [], STREAMCAST_PLUGIN_VERSION, false);
 		}
 
+		/**
+		 * Editor: always. Front end: only when the page shows a player.
+		 * A player found in the queried posts loads its files with the page; a player
+		 * placed elsewhere (widget, template, page builder) loads them from
+		 * ensure_assets() when it renders.
+		 */
 		public static function scb_enqueue_block_assets() {
+			if ( is_admin() || self::page_has_player() ) {
+				self::enqueue_assets();
+			}
+		}
+
+		public static function page_has_player() {
+			global $wp_query;
+			if ( empty( $wp_query ) || empty( $wp_query->posts ) ) {
+				return false;
+			}
+			foreach ( $wp_query->posts as $post ) {
+				if ( ! $post instanceof \WP_Post ) {
+					continue;
+				}
+				if ( has_block( 'scb/streamcast-block', $post ) || has_shortcode( $post->post_content, 'radio_player' ) || has_shortcode( $post->post_content, 'stream' ) ) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		// Called by the block render and the shortcodes.
+		public static function ensure_assets() {
+			if ( ! wp_script_is( 'scb-script', 'enqueued' ) ) {
+				self::enqueue_assets();
+			}
+		}
+
+		/**
+		 * Add CSS through wp_add_inline_style() instead of printing a <style> tag.
+		 * Added after the head, WordPress prints it with the late styles in the footer.
+		 */
+		public static function add_inline_style( $css ) {
+			static $count = 0;
+			$css = trim( wp_strip_all_tags( (string) $css ) );
+			if ( '' === $css ) {
+				return;
+			}
+			$handle = 'streamcast-inline' . ( $count ? '-' . $count : '' );
+			if ( wp_style_is( $handle, 'done' ) ) {
+				$count++;
+				$handle = 'streamcast-inline-' . $count;
+			}
+			if ( ! wp_style_is( $handle, 'registered' ) ) {
+				wp_register_style( $handle, false, array(), STREAMCAST_PLUGIN_VERSION );
+			}
+			wp_add_inline_style( $handle, $css );
+			wp_enqueue_style( $handle );
+		}
+
+		/**
+		 * Add JavaScript that runs after the player script, through the enqueue API.
+		 */
+		public static function add_inline_script( $js ) {
+			if ( wp_script_is( 'scb-script', 'done' ) ) {
+				wp_print_inline_script_tag( $js );
+				return;
+			}
+			wp_add_inline_script( 'scb-script', $js );
+		}
+
+		public static function enqueue_assets() {
 			wp_enqueue_style('scb-style', STREAMCAST_PLUGIN_DIR . 'public/css/radio.css', array(), STREAMCAST_PLUGIN_VERSION, 'all');
 			wp_enqueue_style('scb-player-style', STREAMCAST_PLUGIN_DIR . 'public/css/styles.css', array(), STREAMCAST_PLUGIN_VERSION, 'all');
 			wp_enqueue_script('scb-script', STREAMCAST_PLUGIN_DIR . 'public/js/streamcast-final.js', array('jquery'), STREAMCAST_PLUGIN_VERSION, true);
 
-			// Enqueue Muses player script.
-			wp_enqueue_script('muses-player');
-
 			$data = array(
-				'iframePath' => STREAMCAST_PLUGIN_DIR . 'iframe.html',
 				'ajaxUrl' => admin_url('admin-ajax.php'),
 				'plyrSvg' => STREAMCAST_PLUGIN_DIR . 'assets/vendor/plyr/plyr.svg',
 				'plyrBlankVideo' => STREAMCAST_PLUGIN_DIR . 'assets/vendor/plyr/blank.mp4',

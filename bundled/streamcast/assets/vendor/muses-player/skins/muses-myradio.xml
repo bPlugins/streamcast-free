@@ -1,8 +1,0 @@
-<ffmp3-skin folder="ffmp3-myradio">
-  <bg image="myradio_bg.png" x="0" y="0" />
-  <play image="play-a.png" x="86" y="112" clickimage="playclick.png" bgimage="play.png" />
-  <stop image="stop-a.png" x="143" y="117" clickimage="stopclick.png" bgimage="stop.png" />
-  <text x="40" y="51" width="128" height="20" color="#ffffff" font="Small Fonts" size="9" />
-  <volume x="48" y="93" width="122" height="5" holderImage="holder.png" mode="holder" />
-  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="18" y="123" />
-</ffmp3-skin>

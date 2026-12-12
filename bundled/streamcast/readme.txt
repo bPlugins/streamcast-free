@@ -250,9 +250,9 @@ When a visitor plays a stream, the player connects to the radio stream address t
 Apart from the stream you enter, this plugin connects to the following services:
 
 1. **Live demos on the dashboard page** (wpradioplayer.com)
-   - Used for: Showing the live player demos on the admin-only dashboard page in a frame
-   - Data sent: Your IP address and browser details, as with any web page
-   - Loaded on: Only when an administrator opens the dashboard page and views a demo
+   - Used for: The Demos page of the admin-only dashboard links to live player demos; nothing is loaded from the demo site inside WordPress
+   - Data sent: Your IP address and browser details, as with any web page, only when you click a demo link (it opens in a new tab)
+   - Loaded on: Never automatically; only after you click a demo link
    - wpradioplayer.com is run by bPlugins. Terms: https://bplugins.com/terms-of-service/ | Privacy Policy: https://bplugins.com/privacy-policy/
 
 2. **Freemius** (freemius.com / wp.freemius.com)
@@ -267,7 +267,7 @@ Apart from the stream you enter, this plugin connects to the following services:
    - Loaded on: Pages where such a source is configured
    - Terms: https://policies.google.com/terms | Privacy: https://policies.google.com/privacy | Vimeo: https://vimeo.com/terms and https://vimeo.com/privacy
 
-The player skins and images that the Standard player and the dashboard page use (including the Muses Radio Player skins, the plugin icon and banner) are bundled with the plugin and are not loaded from other sites. The Muses Radio Player's own statistics reporting is turned off.
+The player images and the dashboard page images (including the plugin icon and banner) are bundled with the plugin and are not loaded from other sites.
 
 Share buttons in the player (Facebook, Twitter/X) only open the network's share page when a visitor clicks them.
 
@@ -289,17 +289,15 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **License:** GPLv3 – [https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt](https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt)
 * **Purpose:** Provides opt-in usage tracking and analytics to help improve the plugin.
 
-= Muses Radio Player =
-
-* **Source:** https://www.muses.org/ (bundled in `assets/vendor/muses-player/`, version 2.4.4; the same player code with a local patch is in `public/js/streamcast-final.js`, version 2.4.5)
-* **Purpose:** The "Standard" radio player and its skins. The skins are stored in `assets/vendor/muses-player/skins/`.
-* **Local changes:** Skins are loaded from the plugin folder instead of muses.org, and the player's statistics reporting is disabled.
-
-= Plyr =
+= Plyr 3.8.5 =
 
 * **Source / GitHub:** https://github.com/sampotts/plyr
 * **License:** MIT – https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* **Purpose:** Media player for the Advanced, Ultimate, Aurora and Wooden players.
+* **Purpose:** Audio controls for the Standard player's "B Circle" skin. Bundled unmodified inside `public/js/streamcast-final.js`; its icons and blank video load from `assets/vendor/plyr/`.
+
+= musicPlayer =
+
+* **Purpose:** Small audio helper bundled at the top of `public/js/streamcast-final.js` (the "musicplayer-min.js" part).
 
 = Font Awesome =
 
@@ -326,26 +324,32 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 3. Wooden and AuroraPlay Radio Type
 4. 3 Different Customizable Radio Type
 5. EchoStream Radio Type
-6. Standard Radio Type(80+ Radio Skins) 
-7. Gutenberg Block Support
+6. Standard Radio Type (Classic and B Circle skins)
+7. Gutenberg Block Settings
 
 ---
 
 == Changelog ==
 
 = 2.4.10 - 12 December 2026 =
-* **Security:** The player no longer loads anything from muses.org: the Standard player skins are now bundled with the plugin and the player's statistics reporting is turned off.
+* **Removed:** The Muses Radio Player and its skins. Its license does not allow it to be shipped in a GPL plugin, and part of its code was obfuscated. A Standard player that used a Muses skin now uses the new Classic skin (play/stop, volume, station name and welcome message) at about the same width. The B Circle skin is unchanged, and saved player settings are kept. Nothing is loaded from muses.org.
 * **Security:** [radio_player] now shows only published players (editors can still preview drafts). Colour and size values saved with a player are checked before they are used in CSS.
+* **Security:** The background colour of the [radio_player] AuroraPlay and Wooden players is checked before it is used in CSS.
 * **Security:** Added permission checks to the Codestar options framework (saving player settings and loading the icon list).
 * **Privacy:** The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin and the dashboard makes no request to api.bplugins.com. Default station artwork, the plugin icon and the banner are local files.
 * **Removed:** The sale banner, the admin promo notice and their notice-dismiss AJAX action.
 * **Fix:** Text domain is "streamcast" for every string, including the ones from the shared library and the Codestar framework.
 * **Tweak:** The Codestar framework no longer ships unused views, samples, the link field, language files or its Google Fonts loader. The admin menu moved to position 81.
+* **Update:** Updated the bundled Plyr to 3.8.5 (used by the Standard player's B Circle skin).
+* **Performance:** The player scripts and styles load only on pages that show a player (block, [radio_player] or [stream]), not on every page. A player placed in a widget or page builder still loads them. The [stream] shortcode player now starts after the page loads, and the console error that appeared on every page is gone.
 * **Tweak:** Plugin header says GPLv2 or later; readme lists all bundled libraries and external services.
 * **Fix:** The [radio_player] shortcode now uses the "Fetch From URL" setting of the Advanced, Ultimate, EchoStream, AuroraPlay and Wooden players. Turn it on in the player settings; it is off for existing players, so they look the same.
 * **Tweak:** Removed the Auto Play and Initial Volume code, which only Pro could set, from the free player. Players start at 65% volume and do not autoplay, as before.
 * **Tweak:** The Standard player shows the station name you enter; reading the name from the stream is part of Pro for this player.
-* **Tweak:** The "Standard Player Skins" picture on the dashboard page is now part of the plugin instead of loading from an image host.
+* **Removed:** The "Standard Player Skins" picture from the dashboard's Demos page.
+* **Tweak:** The [stream] shortcode style, the Plyr start-up script and the editor screen style are added with wp_add_inline_style() and wp_add_inline_script() instead of printed <style> and <script> tags. Shortcode code no longer uses extract().
+* **Tweak:** The copy-shortcode field on the players list works from the admin script instead of an inline onclick attribute.
+* **Tweak:** Screenshots 6 and 7 now show the Classic and B Circle skins and the current block settings.
 * **Tweak:** The readme lists the live demos on the dashboard page as an external service, and no longer lists AniView, which the plugin never calls.
 * **Tweak:** The plugin dashboard no longer loads Google Fonts.
 * **Tweak:** Added "Requires PHP: 7.1" to the plugin header.

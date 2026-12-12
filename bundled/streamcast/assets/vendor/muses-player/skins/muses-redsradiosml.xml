@@ -1,9 +1,0 @@
-<?xml version="1.0"?>
-<muses-skin folder="ffmp3-redsradiosml" togglePlayStop="true"> 
-<bg y="0" x="0" image="bg.png"/> 
-<play y="40" x="425" image="play-a.png" bgimage="play.png" clickimage="play-click.png"/> 
-<stop y="40" x="425" image="stop-a.png" bgimage="stop.png" clickimage="stop-click.png"/> 
-<text y="10" x="10" size="20" font="Tahoma" color="#F90101" height="26" align="center" width="480"/> 
-<volume y="44" x="114" height="58" width="300" You-can-try-with-mode="bars" mode="bars" holderImage="holder.png" barStep="10" barwidth="8" color2="#666666" color1="#F90101"/> 
-<status y="120" x="190" imageStop="statusoff.png" imagePlay="statuson.png"/> 
-</muses-skin>

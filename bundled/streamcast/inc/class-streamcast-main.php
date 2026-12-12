@@ -87,8 +87,6 @@ class STREAMCAST_Main {
 		?>
 		<div id="streamcastAdminDashboardWrapper" data-info='<?php echo esc_attr(wp_json_encode([
 			'version' => STREAMCAST_PLUGIN_VERSION,
-			'isPremium' => false,
-			'hasPro' => false,
 			'adminUrl' => admin_url(),
 			'pluginUrl' => STREAMCAST_PLUGIN_DIR
 		])); ?>'></div>
@@ -107,6 +105,24 @@ class STREAMCAST_Main {
 		$url = esc_url($atts['url']);
 		$background = sanitize_hex_color($atts['background']) ?: 'transparent';
 
+		if ( class_exists( '\StreamCast\STREAMCAST_Block' ) ) {
+			\StreamCast\STREAMCAST_Block::ensure_assets();
+
+			// The style and the Plyr start-up go through the enqueue API, not <style>/<script> tags.
+			\StreamCast\STREAMCAST_Block::add_inline_style(
+				'.plyr__control{margin-right:0 !important;}'
+				. '.plyr--audio .plyr__controls{background:' . $background . ' !important;border-radius:3px !important;}'
+			);
+
+			static $streamcast_stream_script = false;
+			if ( ! $streamcast_stream_script ) {
+				$streamcast_stream_script = true;
+				\StreamCast\STREAMCAST_Block::add_inline_script(
+					"if (typeof Plyr !== 'undefined' && document.querySelector('#player')) { new Plyr('#player', { controls: ['play', 'mute', 'volume'] }); }"
+				);
+			}
+		}
+
 		ob_start();
 		?>
 		<div style="width:200px;">
@@ -114,25 +130,6 @@ class STREAMCAST_Main {
 				<source src="<?php echo esc_url($url); ?>" type="audio/mp3" />
 			</audio>
 		</div>
-
-		<style>
-			.plyr__control {
-				margin-right: 0 !important;
-			}
-
-			.plyr--audio .plyr__controls {
-				background:
-					<?php echo esc_attr($background); ?>
-					!important;
-				border-radius: 3px !important;
-			}
-		</style>
-
-		<script>
-			const player = new Plyr('#player', {
-				controls: ['play', 'mute', 'volume']
-			});
-		</script>
 		<?php
 		return ob_get_clean();
 	}

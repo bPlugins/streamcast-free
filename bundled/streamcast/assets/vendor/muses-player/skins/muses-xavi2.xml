@@ -1,5 +1,0 @@
-<muses-skin folder="ffmp3-xavi2" togglePlayStop="true">
-<bg y="0" x="0" image="bg.png"/>
-<play y="0" x="0" image="play.png" clickimage="playclick.png"/>
-<stop y="0" x="0" image="pause.png" clickimage="pauseclick.png" bgimage="pause.png"/>
-  </muses-skin>

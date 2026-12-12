@@ -11,8 +11,7 @@ if (!class_exists('STREAMCAST_Admin')) {
 			add_filter('gettext', [$this, 'change_publish_button_text'], 10, 2);
 			add_filter('post_updated_messages', [$this, 'custom_updated_message']);
 			add_filter('post_row_actions', [$this, 'remove_row_actions'], 10, 2);
-			add_action('admin_head-post.php', [$this, 'hide_publishing_actions']);
-			add_action('admin_head-post-new.php', [$this, 'hide_publishing_actions']);
+			add_action('admin_enqueue_scripts', [$this, 'hide_publishing_actions']);
 			add_filter('manage_streamcast_posts_columns', [$this, 'manage_columns'], 10);
 			add_action('manage_streamcast_posts_custom_column', [$this, 'manage_custom_columns'], 10, 2);
 			add_action('edit_form_after_title', [$this, 'shortcode_area']);
@@ -78,11 +77,18 @@ if (!class_exists('STREAMCAST_Admin')) {
 			return $actions;
 		}
 
-		public function hide_publishing_actions() {
-			global $post;
-			if ($post && $post->post_type === 'streamcast') {
-				echo '<style>#misc-publishing-actions,#minor-publishing-actions{display:none;}</style>';
+		// Player edit screen: hide the publish box extras (added through the enqueue API).
+		public function hide_publishing_actions($hook) {
+			if ('post.php' !== $hook && 'post-new.php' !== $hook) {
+				return;
 			}
+			$screen = function_exists('get_current_screen') ? get_current_screen() : null;
+			if (!$screen || 'streamcast' !== $screen->post_type) {
+				return;
+			}
+			wp_register_style('streamcast-edit-screen', false, [], STREAMCAST_PLUGIN_VERSION);
+			wp_enqueue_style('streamcast-edit-screen');
+			wp_add_inline_style('streamcast-edit-screen', '#misc-publishing-actions,#minor-publishing-actions{display:none;}');
 		}
 
 		public function manage_columns($columns)
@@ -97,7 +103,7 @@ if (!class_exists('STREAMCAST_Admin')) {
 		{
 			if ($column_name === 'shortcode') {
 				echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-                <input value="[radio_player id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
+                <input value="[radio_player id=' . esc_attr($post_ID) . ']" readonly>
                 <span class="tooltip">Copy To Clipboard</span>
             </div>';
 			}

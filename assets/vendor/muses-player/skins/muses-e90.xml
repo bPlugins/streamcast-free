@@ -1,7 +1,0 @@
-<muses-skin folder="ffmp3-e90" togglePlayStop="true">
-  <bg image="bground.png" x="70" y="0" ></bg>
-  <play image="playpause.png" x="70" y="0" clickimage="playpause_pressed.png" />
-  <stop image="playpause.png" x="70" y="0" clickimage="playpause_pressed.png" bgimage="playpause.png"/>
-  <volume x="71" y="35" width="118" height="23" holderImage="slider.png" mode="holder" />
-  <status imagePlay="play.png" imageStop="pause.png" x="1" y="4" />
-</muses-skin>

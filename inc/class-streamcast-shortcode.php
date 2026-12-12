@@ -20,17 +20,44 @@ if (!class_exists('STREAMCAST_Shortcode')) {
 			return $value;
 		}
 
+		/**
+		 * Width of the Classic player for a player saved with one of the removed Muses skins,
+		 * so the player keeps about the size it had. 180 when the skin is unknown.
+		 */
+		public static function classic_width($skin) {
+			$widths = [
+				'mcclean' => 180, 'radiovoz' => 220, 'faredirfare' => 269, 'tweety' => 189, 'compact' => 191,
+				'cassette' => 200, 'repvku-100' => 100, 'darkconsole' => 190, 'tiny' => 130, 'universelle' => 155,
+				'uuskin' => 166, 'e76' => 130, 'original' => 329, 'arvyskin' => 560, 'eastanbul' => 467, 'substream' => 180,
+				'banita' => 110, 'listen-live' => 250, 'easyplay' => 231, 'stockblue' => 476, 'largebayfm' => 451,
+				'simple-blue' => 300, 'simple-gray' => 300, 'simple-green' => 300, 'simple-orange' => 300,
+				'simple-red' => 300, 'simple-violet' => 300, 'scradio' => 160, 'repvku-115' => 115, 'rb1' => 250,
+				'tandem-115' => 115, 'simcha-232-toggle' => 232, 'simcha-232' => 232, 'simcha-320' => 320, 'kplayer' => 220,
+				'appy' => 250, 'blueberry' => 338, 'oldradio' => 205, 'oldradio-christmas' => 205, 'oldstereo' => 318,
+				'xm' => 234, 'abrahadabra' => 100, 'abrahadabra2' => 100, 'wmp' => 386, 'radioport' => 700, 'alberto' => 250,
+				'ff' => 288, 'neon' => 240, 'player-stm' => 128, 'neonslim' => 501, 'greyslim' => 494, 'demon' => 468,
+				'xavi' => 250, 'xavi2' => 95, 'xavi3' => 250, 'minimal' => 220, 'grind' => 400, 'cpr-180' => 180,
+				'ammascota' => 290, 'miniradio' => 275, 'myradio' => 262, 'terawhite' => 255, 'kelabu-yellow' => 253,
+				'cristal' => 300, 'bintang' => 300, 'tatarradiosi' => 418, 'redsradiosml' => 500, 'bogusblue' => 660,
+				'bones' => 341, 'combat' => 675, 'dragonblues' => 400, 'lemon' => 410, 'limed' => 397, 'longtail' => 498,
+				'pinhead' => 421, 'retro' => 669, 'silvertune' => 200, 'testskin' => 189, 'retromatic' => 700,
+				'retromaticsmall' => 298, 'e90' => 190, 'shmusic' => 300, 'brujulalatina' => 330, 'adn' => 700,
+			];
+			return isset($widths[$skin]) ? $widths[$skin] : 180;
+		}
+
 		public static function radio_player_callback($atts) {
-			extract(
-				shortcode_atts(
-					[
-						'id' => null,
-						'url' => null,
-						'background' => null,
-					],
-					$atts
-				)
+			$atts = shortcode_atts(
+				[
+					'id' => null,
+					'url' => null,
+					'background' => null,
+				],
+				$atts
 			);
+			$id = $atts['id'];
+			$url = $atts['url'];
+			$background = $atts['background'];
 
 			$post_type = get_post_type($id);
 			if ($id && 'streamcast' !== $post_type) {
@@ -43,6 +70,7 @@ if (!class_exists('STREAMCAST_Shortcode')) {
 			}
 
 			$player_type = streamcast_get_meta($id, 'opt-radio', 'minimal');
+			$skin_name = (string) streamcast_get_meta($id, 'player_skin', 'classic');
 
 			// 1. Determine dynamic values based on player type and metabox.
 			$streamURL = $url ? esc_url($url) : esc_url(streamcast_get_meta($id, 'stream_url', 'https://media-ssl.musicradio.com/HeartLondon'));
@@ -63,10 +91,10 @@ if (!class_exists('STREAMCAST_Shortcode')) {
 				if ('auroraPlay' === $player_type) {
 					$artWork = STREAMCAST_PLUGIN_DIR . 'public/images/radio-bg.jpg';
 					$playerWidth = self::safe_css(streamcast_get_meta($id, 'widthXaurora', '100%'), '100%');
-					$backgroundColor = $background ? esc_attr($background) : self::safe_css(streamcast_get_meta($id, 'bgXaurora', '#000000'), '#000000');
+					$backgroundColor = $background ? self::safe_css($background, '#000000') : self::safe_css(streamcast_get_meta($id, 'bgXaurora', '#000000'), '#000000');
 				} elseif ('wooden' === $player_type) {
 					$playerWidth = self::safe_css(streamcast_get_meta($id, 'widthXaurora', '100%'), '100%');
-					$backgroundColor = $background ? esc_attr($background) : self::safe_css(streamcast_get_meta($id, 'bgXwooden', '#693328'), '#693328');
+					$backgroundColor = $background ? self::safe_css($background, '#693328') : self::safe_css(streamcast_get_meta($id, 'bgXwooden', '#693328'), '#693328');
 				} else {
 					$playerWidth = self::safe_css(streamcast_get_meta($id, 'widthXecho', '450px'), '450px');
 				}
@@ -90,8 +118,8 @@ if (!class_exists('STREAMCAST_Shortcode')) {
 						'showTime' => true,
 						'playerPosition' => 'center',
 						'skin' => [
-							'name' => esc_attr(streamcast_get_meta($id, 'player_skin', 'mcclean')),
-							'width' => 180,
+							'name' => esc_attr($skin_name),
+							'width' => self::classic_width($skin_name),
 							'height' => 60,
 						],
 					],

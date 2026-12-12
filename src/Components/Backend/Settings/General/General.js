@@ -68,7 +68,7 @@ const General = ({ attributes, setAttributes }) => {
                         className="mt20"
                         label={__("Skins:", "streamcast")}
                         labelPosition='left'
-                        value={skin.name}
+                        value={skin.name === "b_circle" ? "b_circle" : "classic"}
                         options={skins}
                         onChange={(val) => setAttributes(skinSwitch(val, attributes))}
                     />

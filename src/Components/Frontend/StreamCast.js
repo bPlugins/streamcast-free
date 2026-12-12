@@ -13,7 +13,6 @@ const StreamCast = ({ attributes, id }) => {
   const { radioPlayer } = attributes;
   const {
     playerType,
-    skin,
     streamURL,
     streamPort,
     stationName,
@@ -157,7 +156,7 @@ const StreamCast = ({ attributes, id }) => {
     <>
       <Style attributes={attributes} id={id} />
       <div className="streamcast-container" id={id}>
-        {playerType === "standard" && skin.name === "b_circle" && (
+        {playerType === "standard" && (
           <Standard
             attributes={attributes}
             id={id}

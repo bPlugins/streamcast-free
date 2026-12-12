@@ -1,8 +1,0 @@
-﻿<ffmp3-skin folder="ffmp3-demon">
-  <bg image="bg.png" x="0" y="0" />
-  <play image="play.png" x="141" y="40" clickimage="playclick.png" />
-  <stop image="stop.png" x="297" y="40" clickimage="stopclick.png" />
-  <text x="141" y="61" width="154" height="17" color="#5E0202" font="Arial" size="11" />
-  <volume mode="holder" x="135" y="91" width="200" height="17" holderImage="holder.png" />
-  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="226" y="40" />
-</ffmp3-skin>

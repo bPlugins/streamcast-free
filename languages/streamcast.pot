@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T02:37:54+00:00\n"
+"POT-Creation-Date: 2026-12-12T07:07:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: streamcast\n"
@@ -39,58 +39,58 @@ msgstr ""
 msgid "http://bPlugins.com"
 msgstr ""
 
+#: inc/class-streamcast-admin.php:23
 #: inc/class-streamcast-admin.php:24
-#: inc/class-streamcast-admin.php:25
 msgid "StreamCast"
 msgstr ""
 
+#: inc/class-streamcast-admin.php:25
 #: inc/class-streamcast-admin.php:26
-#: inc/class-streamcast-admin.php:27
 msgid "Add New Radio Player"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:28
+#: inc/class-streamcast-admin.php:27
 msgid "Edit Radio"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:29
+#: inc/class-streamcast-admin.php:28
 msgid "New Radio"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:30
+#: inc/class-streamcast-admin.php:29
 msgid "View Radio"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:31
+#: inc/class-streamcast-admin.php:30
 msgid "All Player"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:32
+#: inc/class-streamcast-admin.php:31
 msgid "Search Radio"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:33
+#: inc/class-streamcast-admin.php:32
 msgid "Sorry, we couldn't find the Radio you are looking for."
 msgstr ""
 
-#: inc/class-streamcast-admin.php:67
+#: inc/class-streamcast-admin.php:66
 msgid "Updated"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:126
+#: inc/class-streamcast-admin.php:132
 msgid "Shortcode"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:134
+#: inc/class-streamcast-admin.php:140
 #: inc/class-streamcast-sidebox.php:159
 msgid "Copy shortcode"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:136
+#: inc/class-streamcast-admin.php:142
 msgid "Copy"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:140
+#: inc/class-streamcast-admin.php:146
 msgid "Paste it into any post, page, or widget."
 msgstr ""
 
@@ -117,7 +117,7 @@ msgstr ""
 msgid "14-day refund"
 msgstr ""
 
-#: inc/class-streamcast-main.php:141
+#: inc/class-streamcast-main.php:138
 msgid "Help & Demo's"
 msgstr ""
 
@@ -215,7 +215,7 @@ msgstr ""
 
 #: inc/class-streamcast-metabox.php:99
 #: inc/class-streamcast-metabox.php:107
-#: inc/class-streamcast-metabox.php:256
+#: inc/class-streamcast-metabox.php:174
 #: src/Components/Backend/Settings/General/General.js:78
 #: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:17
 #: src/Components/Backend/Settings/Style/StyleXUltimate.js:15
@@ -227,181 +227,195 @@ msgstr ""
 msgid "Skin"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:210
+#: inc/class-streamcast-metabox.php:117
+msgid "Players saved with an older skin use the Classic skin."
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:119
+#: src/utils/options.js:28
+msgid "Classic"
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:120
+#: src/utils/options.js:29
+msgid "B Circle"
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:128
 msgid "Stream Provider*"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:212
+#: inc/class-streamcast-metabox.php:130
 msgid "SHOUT cast"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:213
+#: inc/class-streamcast-metabox.php:131
 msgid "Ice cast"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:214
+#: inc/class-streamcast-metabox.php:132
 msgid "Other"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:223
+#: inc/class-streamcast-metabox.php:141
 msgid "Stream URL *"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:231
+#: inc/class-streamcast-metabox.php:149
 msgid "Stream Port *"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:239
+#: inc/class-streamcast-metabox.php:157
 msgid "Stream Mount Point *"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:247
-#: inc/class-streamcast-shortcode.php:49
-#: inc/class-streamcast-shortcode.php:56
+#: inc/class-streamcast-metabox.php:165
+#: inc/class-streamcast-shortcode.php:77
+#: inc/class-streamcast-shortcode.php:84
 msgid "Station Name"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:264
-#: inc/class-streamcast-metabox.php:300
+#: inc/class-streamcast-metabox.php:182
+#: inc/class-streamcast-metabox.php:218
 #: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:36
 #: src/Components/Backend/Settings/Style/StyleXWooden.js:32
 msgid "Content Color"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:273
+#: inc/class-streamcast-metabox.php:191
 msgid "Blur Effect"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:284
-#: inc/class-streamcast-metabox.php:292
+#: inc/class-streamcast-metabox.php:202
+#: inc/class-streamcast-metabox.php:210
 #: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:28
 #: src/Components/Backend/Settings/Style/StyleXWooden.js:25
 msgid "Background Color"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:307
+#: inc/class-streamcast-metabox.php:225
 msgid "Fetch From URL"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:308
+#: inc/class-streamcast-metabox.php:226
 msgid "Show the station name that the stream sends instead of the name above. The welcome message is not shown then."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:324
-#: inc/class-streamcast-metabox.php:348
+#: inc/class-streamcast-metabox.php:242
+#: inc/class-streamcast-metabox.php:266
 msgid "Custom CSS"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:325
-#: inc/class-streamcast-metabox.php:349
+#: inc/class-streamcast-metabox.php:243
+#: inc/class-streamcast-metabox.php:267
 msgid "Add your own styles to match your site."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:328
-#: inc/class-streamcast-metabox.php:352
+#: inc/class-streamcast-metabox.php:246
+#: inc/class-streamcast-metabox.php:270
 msgid "Player Position"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:329
-#: inc/class-streamcast-metabox.php:353
+#: inc/class-streamcast-metabox.php:247
+#: inc/class-streamcast-metabox.php:271
 msgid "Align the player left, center, or right."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:340
-#: inc/class-streamcast-metabox.php:372
+#: inc/class-streamcast-metabox.php:258
+#: inc/class-streamcast-metabox.php:290
 msgid "Auto play & volume"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:341
-#: inc/class-streamcast-metabox.php:373
+#: inc/class-streamcast-metabox.php:259
+#: inc/class-streamcast-metabox.php:291
 msgid "Start playing automatically at a preset volume."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:344
+#: inc/class-streamcast-metabox.php:262
 msgid "Fetch name from URL"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:345
+#: inc/class-streamcast-metabox.php:263
 msgid "Read the station name from the stream itself."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:364
+#: inc/class-streamcast-metabox.php:282
 msgid "Custom artwork"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:365
+#: inc/class-streamcast-metabox.php:283
 msgid "Show a station image at 94x94 px."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:368
+#: inc/class-streamcast-metabox.php:286
 msgid "Timestamp & background"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:369
+#: inc/class-streamcast-metabox.php:287
 msgid "Display duration and recolor the layout."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:384
+#: inc/class-streamcast-metabox.php:302
 msgid "Visualizer"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:385
+#: inc/class-streamcast-metabox.php:303
 msgid "Live audio waves while the stream plays."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:388
+#: inc/class-streamcast-metabox.php:306
 msgid "Advanced themes"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:389
+#: inc/class-streamcast-metabox.php:307
 msgid "Dodger Blue, Bittersweet, and more."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:392
+#: inc/class-streamcast-metabox.php:310
 msgid "Custom branding"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:393
+#: inc/class-streamcast-metabox.php:311
 msgid "Poster art, background image, and color overlays."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:396
+#: inc/class-streamcast-metabox.php:314
 msgid "Full metadata fetching"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:397
+#: inc/class-streamcast-metabox.php:315
 msgid "More details from the stream in the player."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:408
+#: inc/class-streamcast-metabox.php:326
 msgid "Background & blur"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:409
+#: inc/class-streamcast-metabox.php:327
 msgid "Set a background image with a blur treatment."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:412
+#: inc/class-streamcast-metabox.php:330
 msgid "Detailed styling"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:413
+#: inc/class-streamcast-metabox.php:331
 msgid "Recolor station name, artist name, and hover states."
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:416
+#: inc/class-streamcast-metabox.php:334
 msgid "Timestamp styling"
 msgstr ""
 
-#: inc/class-streamcast-metabox.php:417
+#: inc/class-streamcast-metabox.php:335
 msgid "Wooden only -- timestamp and hover backgrounds."
 msgstr ""
 
-#: inc/class-streamcast-shortcode.php:50
+#: inc/class-streamcast-shortcode.php:78
 msgid "Welcome Message"
 msgstr ""
 
-#: inc/class-streamcast-shortcode.php:60
+#: inc/class-streamcast-shortcode.php:88
 msgid "Hello London"
 msgstr ""
 
@@ -531,14 +545,6 @@ msgstr ""
 msgid "14-day refund policy"
 msgstr ""
 
-#: src/admin-dashboard/post.js:9
-msgid "Copied Successfully!"
-msgstr ""
-
-#: src/admin-dashboard/post.js:11
-msgid "Copy To Clipboard"
-msgstr ""
-
 #: src/admin-dashboard/utils/data.js:148
 msgid "Customize You Player with some awesome options"
 msgstr ""
@@ -651,6 +657,38 @@ msgstr ""
 
 #: src/Components/Backend/Settings/Style/StyleXWooden.js:39
 msgid "Station Name Typography (Font Control), Timestamp Typography & Color, Custom Premium Textures are available in Premium Version."
+msgstr ""
+
+#: src/Components/Common/Players/Standard.js:65
+msgid "The stream could not be played."
+msgstr ""
+
+#: src/Components/Common/Players/Standard.js:67
+msgid "Connecting…"
+msgstr ""
+
+#: src/Components/Common/Players/Standard.js:84
+msgid "Stop"
+msgstr ""
+
+#: src/Components/Common/Players/Standard.js:84
+msgid "Play"
+msgstr ""
+
+#: src/Components/Common/Players/Standard.js:96
+msgid "Live"
+msgstr ""
+
+#: src/Components/Common/Players/Standard.js:102
+msgid "Unmute"
+msgstr ""
+
+#: src/Components/Common/Players/Standard.js:102
+msgid "Mute"
+msgstr ""
+
+#: src/Components/Common/Players/Standard.js:116
+msgid "Volume"
 msgstr ""
 
 #: src/utils/options.js:6

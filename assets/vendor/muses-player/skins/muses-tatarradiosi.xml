@@ -1,7 +1,0 @@
-<muses-skin folder="ffmp3-tatarradiosi" togglePlayStop="true">
-  <bg image="bg.png" x="0" y="0" />
-  <play image="play.png" x="113" y="23" clickimage="play.png" />
-  <stop image="stop.png" x="113" y="23" clickimage="stop.png" bgimage="stop.png" />
-  <volume x="235" y="122" width="185" height="27" holderImage="holder.png" mode="holder" />
-  <status imagePlay="statusplay.png" imageStop="statusstop.png" x="186" y="0" />
-</muses-skin>
