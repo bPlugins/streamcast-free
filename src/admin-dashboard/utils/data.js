@@ -104,6 +104,7 @@ export const welcomeInfo = ( adminUrl ) => {
 				list: [
 					'<strong>Removed:</strong> The Pro-only player looks (the Bittersweet and Lightsea Green Ultimate themes, custom artwork, background images, per-element colours, typography and player position) are no longer in the free player code. A player saved with Pro settings shows the free look; its saved settings are kept.',
 					'<strong>Changed:</strong> New players no longer come with a demo stream from another site. Until you enter your stream URL, visitors see nothing and editors see a short notice.',
+					'<strong>Update:</strong> React Router 7.18.7 and Immer 11.2.14 in the dashboard and block editor scripts.',
 					'<strong>Security:</strong> The stream title lookup (Fetch From URL) only contacts stream hosts saved in a published player, uses wp_safe_remote_get(), and caches each answer for 20 seconds.',
 					'<strong>Security:</strong> .pls and .m3u8 uploads are accepted only when the file really is a playlist.',
 					'<strong>Security:</strong> Codestar framework: the search in select fields only allows its built-in option types, and backup export, import and reset only work for this plugin\'s own settings panels.',

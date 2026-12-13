@@ -296,8 +296,8 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 = Other JavaScript libraries (compiled into build/) =
 
-* **Immer 10.1.1** (MIT) – https://github.com/immerjs/immer
-* **React Router 7.2.0** (MIT) – https://github.com/remix-run/react-router
+* **Immer 11.2.14** (MIT) – https://github.com/immerjs/immer
+* **React Router 7.18.7** (MIT) – https://github.com/remix-run/react-router
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools (version 2.3.0)
@@ -330,6 +330,7 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **Tweak:** The radio player post type has no front-end pages. Save, Updated and list column texts can be translated.
 * **Tweak:** Removed unused files: an old stylesheet, PNG icons, the promo icon, the musicPlayer helper and old Advanced player code. Generated build files are no longer kept in the GitHub repository.
 * **Tweak:** The readme lists library versions, explains when the title lookup runs, and links to StreamCast's own Patchstack disclosure page. Requires WordPress 6.3 or later.
+* **Update:** React Router 7.18.7 and Immer 11.2.14 in the dashboard and block editor scripts.
 * **Removed:** The Muses Radio Player and its skins. Its license does not allow it to be shipped in a GPL plugin, and part of its code was obfuscated. A Standard player that used a Muses skin now uses the new Classic skin (play/stop, volume, station name and welcome message) at about the same width. The B Circle skin is unchanged, and saved player settings are kept. Nothing is loaded from muses.org.
 * **Security:** [radio_player] now shows only published players (editors can still preview drafts). Colour and size values saved with a player are checked before they are used in CSS.
 * **Security:** [radio_player] also hides password-protected players.

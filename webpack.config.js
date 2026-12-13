@@ -67,6 +67,15 @@ module.exports = {
 		'admin-post': './src/admin-dashboard/post.js',
 		'admin-dashboard': './src/admin-dashboard/admin.js',
 	},
+	// The shared bpl-tools code has its own older copies of these libraries; use this plugin's versions everywhere.
+	resolve: {
+		...defaultConfig.resolve,
+		alias: {
+			...( defaultConfig.resolve && defaultConfig.resolve.alias ),
+			immer: require( 'path' ).resolve( __dirname, 'node_modules/immer' ),
+			'react-router-dom': require( 'path' ).resolve( __dirname, 'node_modules/react-router-dom' ),
+		},
+	},
 	plugins: [ ...plugins, new StripRemoteFontImports(), new GuardAssetPhp() ],
 	optimization: {},
 };
