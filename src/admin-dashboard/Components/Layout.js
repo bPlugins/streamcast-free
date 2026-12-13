@@ -1,6 +1,15 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { __ } from '@wordpress/i18n';
 
-import Header from '../../../../bpl-tools/Admin/Header';
+import HeaderBase from '../../../../bpl-tools/Admin/Header/Base';
+import Button from '../../../../bpl-tools/Components/Button/Button';
+
+// The free header without the padlock icon: a plain link to the Pricing tab.
+const Header = (props) => <HeaderBase {...props} buttons={<>
+  {props.displayOurPlugins && <a className='linkButton' href='#our-plugins'>{__('Our Plugins', 'streamcast')}</a>}
+
+  <Button className='upgrade' href='#pricing'>{__('See Pro plans', 'streamcast')}</Button>
+</>} />;
 
 const navigation = [
   { name: 'Welcome', href: '/welcome' },

@@ -1,5 +1,4 @@
 import { produce } from "immer";
-import Advanced from "../Components/Common/Players/Advanced";
 import Minimal from "../Components/Common/Players/Minimal";
 import Standard from "../Components/Common/Players/Standard";
 import Ultimate from "../Components/Common/Players/Ultimate";
@@ -92,10 +91,6 @@ export const playerTypeSwitch = (playerType = "ultimate", attributes) =>
     draft["radioPlayer"]["playerType"] = playerType;
 
     switch (playerType) {
-      case "minimal":
-        draft["radioPlayer"]["streamURL"] =
-          "https://media-ssl.musicradio.com/HeartLondon";
-        break;
       case "advanced":
         draft["radioStyles"]["backgroundColor"] = "#f09f8b";
         draft["radioPlayer"]["artWork"] = "";
@@ -113,13 +108,9 @@ export const playerTypeSwitch = (playerType = "ultimate", attributes) =>
         break;
       case "ultimate":
         draft["radioStyles"]["playerWidth"] = "100%";
-        draft["radioPlayer"]["streamURL"] =
-          "http://s5-webradio.antenne.de/antenne?icy=https";
         break;
       case "wooden":
         draft["radioStyles"]["backgroundColor"] = "#693328";
-        draft["radioPlayer"]["streamURL"] =
-          "https://media-ssl.musicradio.com/HeartLondon";
         break;
     }
   });

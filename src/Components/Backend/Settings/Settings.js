@@ -4,7 +4,7 @@ import { TabPanel } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 
 import { tabController } from "../../../../../bpl-tools/utils/functions";
-import AdvertiseCard from "../../../../../bpl-tools/ProControls/AdvertiseCard";
+import ProCard from "./ProCard";
 import { generalStyleTabs } from "../../../utils/options";
 import General from "./General/General"; 
 import GeneralTab from "./General/GeneralTab";
@@ -57,7 +57,7 @@ const Settings = ({ attributes, setAttributes }) => {
           )}
 
 
-        <AdvertiseCard planLink="/wp-admin/edit.php?post_type=streamcast&page=streamcast#/pricing"/>
+        <ProCard />
       </InspectorControls> 
     </>
   );

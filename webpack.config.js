@@ -31,13 +31,42 @@ class StripRemoteFontImports {
   }
 }
 
+// Removes the Google Fonts address and "Unlock" wording from this plugin's copy of the bpl-tools code (see the loader).
+const freeTextRule = {
+	test: /\.js$/,
+	include: require( 'path' ).resolve( __dirname, '../bpl-tools' ),
+	enforce: 'pre',
+	use: [ require.resolve( './bin/free-text-loader.js' ) ],
+};
+
+// Every *.asset.php file starts with an ABSPATH check, like the plugin's other PHP files.
+class GuardAssetPhp {
+	apply( compiler ) {
+		compiler.hooks.thisCompilation.tap( 'GuardAssetPhp', ( compilation ) => {
+			const { Compilation, sources } = compiler.webpack;
+			compilation.hooks.processAssets.tap( { name: 'GuardAssetPhp', stage: Compilation.PROCESS_ASSETS_STAGE_REPORT }, ( assets ) => {
+				Object.keys( assets ).filter( ( name ) => name.endsWith( '.asset.php' ) ).forEach( ( name ) => {
+					const php = assets[ name ].source().toString();
+					if ( php.startsWith( '<?php return' ) ) {
+						compilation.updateAsset( name, new sources.RawSource( php.replace( '<?php return', "<?php if ( ! defined( 'ABSPATH' ) ) { exit; } return" ) ) );
+					}
+				} );
+			} );
+		} );
+	}
+}
+
 module.exports = {
 	...defaultConfig,
+	module: {
+		...defaultConfig.module,
+		rules: [ freeTextRule, ...defaultConfig.module.rules ],
+	},
 	entry: {
 		...defaultConfig.entry(),
 		'admin-post': './src/admin-dashboard/post.js',
 		'admin-dashboard': './src/admin-dashboard/admin.js',
 	},
-	plugins: [ ...plugins, new StripRemoteFontImports() ],
+	plugins: [ ...plugins, new StripRemoteFontImports(), new GuardAssetPhp() ],
 	optimization: {},
 };

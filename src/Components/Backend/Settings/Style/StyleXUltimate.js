@@ -23,7 +23,7 @@ const StyleXUltimate = ({ attributes, setAttributes }) => {
         />
 
         <Notice status='premium' isIcon={true}>
-            {__('Custom Branding (Poster Image, Background Image), Custom Color Overlays for visualizer and buttons are available in Premium Version.', 'streamcast')}
+            {__('Custom Branding (Poster Image, Background Image), Custom Color Overlays for visualizer and buttons are available in StreamCast Pro.', 'streamcast')}
         </Notice>
     </>;
 }

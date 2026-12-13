@@ -2,10 +2,10 @@
 
 ![StreamCast Banner](https://ps.w.org/streamcast/assets/banner-772x250.png)
 
-[![WordPress Support](https://img.shields.io/badge/WordPress-6.2+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/streamcast/)
+[![WordPress Support](https://img.shields.io/badge/WordPress-6.3+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/streamcast/)
 [![PHP Support](https://img.shields.io/badge/PHP-7.1+-777bb4.svg?style=flat-square&logo=php)](./readme.txt)
 [![GPLv2 License](https://img.shields.io/badge/License-GPLv2-green.svg?style=flat-square)](./readme.txt)
-[![Stable Version](https://img.shields.io/badge/Version-2.4.10-blue.svg?style=flat-square)](./readme.txt)
+[![Stable Version](https://img.shields.io/badge/Version-2.4.11-blue.svg?style=flat-square)](./readme.txt)
 
 **StreamCast** puts a live radio stream on any WordPress page in minutes. Play **IceCast**, **Shoutcast**, **RadioCo**, **RadioJar**, **Radionomy** and other streams with a responsive player, using a Gutenberg block or a shortcode, no code required.
 
@@ -93,7 +93,7 @@ Browsers (Chrome 80+) block an **HTTP** stream on an **HTTPS** website. Use the 
 
 ### Requirements
 - Node.js 18+ and npm
-- PHP 7.1+ and WordPress 6.2+
+- PHP 7.1+ and WordPress 6.3+
 - [bpl-tools](https://github.com/bPlugins/bpl-tools) cloned into the same `plugins` directory (shared dashboard components)
 - WP-CLI (for `npm run i18n`) and Composer (only when classes change)
 

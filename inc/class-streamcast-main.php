@@ -55,7 +55,8 @@ class STREAMCAST_Main {
 	public static function enqueue_admin_assets($hook) {
 		global $typenow;
 		if ('streamcast' === $typenow) {
-			wp_enqueue_script('streamcast-admin-post-js', STREAMCAST_PLUGIN_DIR . 'build/admin-post.js', [], STREAMCAST_PLUGIN_VERSION, true);
+			$post_asset = include STREAMCAST_PLUGIN_PATH . 'build/admin-post.asset.php';
+			wp_enqueue_script('streamcast-admin-post-js', STREAMCAST_PLUGIN_DIR . 'build/admin-post.js', $post_asset['dependencies'], STREAMCAST_PLUGIN_VERSION, true);
 			wp_set_script_translations('streamcast-admin-post-js', 'streamcast');
 			wp_enqueue_style('streamcast-admin-post-css', STREAMCAST_PLUGIN_DIR . 'build/admin-post.css', [], STREAMCAST_PLUGIN_VERSION);
 			wp_enqueue_style('streamcast-admin-css', STREAMCAST_PLUGIN_DIR . 'assets/admin.css', [], STREAMCAST_PLUGIN_VERSION); 
@@ -66,8 +67,8 @@ class STREAMCAST_Main {
 			wp_enqueue_style('streamcast-dashboard-css', STREAMCAST_PLUGIN_DIR . 'build/admin-dashboard.css', [], STREAMCAST_PLUGIN_VERSION);
 
 			$asset_file = include STREAMCAST_PLUGIN_PATH . 'build/admin-dashboard.asset.php';
-			wp_enqueue_script('apb-admin-dashboard', STREAMCAST_PLUGIN_DIR . 'build/admin-dashboard.js', array_merge($asset_file['dependencies'], ['wp-util']), STREAMCAST_PLUGIN_VERSION, true);
-			wp_set_script_translations('apb-admin-dashboard', 'streamcast');
+			wp_enqueue_script('streamcast-admin-dashboard', STREAMCAST_PLUGIN_DIR . 'build/admin-dashboard.js', array_merge($asset_file['dependencies'], ['wp-util']), STREAMCAST_PLUGIN_VERSION, true);
+			wp_set_script_translations('streamcast-admin-dashboard', 'streamcast');
 		}
 	}
 
@@ -96,37 +97,42 @@ class STREAMCAST_Main {
 	public static function stream_shortcode($atts) {
 		$atts = shortcode_atts(
 			[
-				'url' => null,
-				'background' => null,
+				'url' => '',
+				'background' => '',
 			],
 			$atts
 		);
 
-		$url = esc_url($atts['url']);
+		$url = esc_url((string) $atts['url']);
+		if ('' === $url) {
+			return '';
+		}
 		$background = sanitize_hex_color((string) $atts['background']) ?: 'transparent';
+		// Each player has its own id, so several [stream] players can be on one page, each with its own background.
+		$player_id = wp_unique_id('streamcast-stream-');
 
 		if ( class_exists( '\StreamCast\STREAMCAST_Block' ) ) {
 			\StreamCast\STREAMCAST_Block::ensure_assets();
 
 			// The style and the Plyr start-up go through the enqueue API, not <style>/<script> tags.
 			\StreamCast\STREAMCAST_Block::add_inline_style(
-				'.plyr__control{margin-right:0 !important;}'
-				. '.plyr--audio .plyr__controls{background:' . $background . ' !important;border-radius:3px !important;}'
+				'#' . $player_id . ' .plyr__control{margin-right:0 !important;}'
+				. '#' . $player_id . ' .plyr--audio .plyr__controls{background:' . $background . ' !important;border-radius:3px !important;}'
 			);
 
 			static $streamcast_stream_script = false;
 			if ( ! $streamcast_stream_script ) {
 				$streamcast_stream_script = true;
 				\StreamCast\STREAMCAST_Block::add_inline_script(
-					"if (typeof Plyr !== 'undefined' && document.querySelector('#player')) { new Plyr('#player', { controls: ['play', 'mute', 'volume'] }); }"
+					"if (typeof Plyr !== 'undefined') { document.querySelectorAll('audio.streamcast-stream-audio').forEach(function (el) { new Plyr(el, { controls: ['play', 'mute', 'volume'] }); }); }"
 				);
 			}
 		}
 
 		ob_start();
 		?>
-		<div style="width:200px;">
-			<audio id="player" controls>
+		<div id="<?php echo esc_attr($player_id); ?>" class="streamcast-stream" style="width:200px;">
+			<audio class="streamcast-stream-audio" controls>
 				<source src="<?php echo esc_url($url); ?>" type="audio/mp3" />
 			</audio>
 		</div>
@@ -135,7 +141,7 @@ class STREAMCAST_Main {
 	}
 
 	public function add_action_links($links) {
-		$help_link = '<a href="' . admin_url('edit.php?post_type=streamcast&page=streamcast') . '"><span style="color: #f18500; font-weight: 600;">' . __('Help & Demo\'s', 'streamcast') . '</span></a>';
+		$help_link = '<a href="' . esc_url(admin_url('edit.php?post_type=streamcast&page=streamcast')) . '"><span style="color: #f18500; font-weight: 600;">' . esc_html__('Help & Demos', 'streamcast') . '</span></a>';
 		$links['help_demos'] = $help_link;
 		return $links;
 	}

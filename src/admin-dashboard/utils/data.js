@@ -12,19 +12,13 @@ export const dashboardInfo = ( info ) => {
 		pluginUrl = '',
 	} = info;
 
-	const isPremium = false;
-	const hasPro = false;
-	const proSuffix = '';
-
 	return {
-		name: `StreamCast${ proSuffix }`,
-		displayName: `StreamCast${ proSuffix } - Live Radio Streaming Player`,
+		name: 'StreamCast',
+		displayName: 'StreamCast - Live Radio Streaming Player',
 		description:
 			'A simple, accessible, user-friendly and fully customizable radio player for WordPress. You can play iceCast, Shoutcast, Radionomy, Radiojar, RadioCo Live stream in WordPress website using shortcode.',
 		slug,
 		version,
-		isPremium,
-		hasPro,
 		adminUrl,
 		displayOurPlugins: true,
 		media: {
@@ -105,6 +99,23 @@ export const welcomeInfo = ( adminUrl ) => {
 		},
 		changelogs: [
 			{
+				version: '2.4.11 - 13 December 2026',
+				type: 'Fix',
+				list: [
+					'<strong>Removed:</strong> The Pro-only player looks (the Bittersweet and Lightsea Green Ultimate themes, custom artwork, background images, per-element colours, typography and player position) are no longer in the free player code. A player saved with Pro settings shows the free look; its saved settings are kept.',
+					'<strong>Changed:</strong> New players no longer come with a demo stream from another site. Until you enter your stream URL, visitors see nothing and editors see a short notice.',
+					'<strong>Security:</strong> The stream title lookup (Fetch From URL) only contacts stream hosts saved in a published player, uses wp_safe_remote_get(), and caches each answer for 20 seconds.',
+					'<strong>Security:</strong> .pls and .m3u8 uploads are accepted only when the file really is a playlist.',
+					'<strong>Security:</strong> Codestar framework: the search in select fields only allows its built-in option types, and backup export, import and reset only work for this plugin\'s own settings panels.',
+					'<strong>Security:</strong> Escaped the Help & Demos link in the admin menu.',
+					'<strong>Fix:</strong> Several [stream] players on one page each get their own player and background colour.',
+					'<strong>Tweak:</strong> The Pro notes, the side column and the readme name exactly what StreamCast Pro adds. The dashboard\'s Free plan lists the features the free plugin has.',
+					'<strong>Tweak:</strong> The radio player post type has no front-end pages. Save, Updated and list column texts can be translated.',
+					'<strong>Tweak:</strong> Removed unused files: an old stylesheet, PNG icons, the promo icon, the musicPlayer helper and old Advanced player code. Generated build files are no longer kept in the GitHub repository.',
+					'<strong>Tweak:</strong> The readme lists library versions, explains when the title lookup runs, and links to StreamCast\'s own Patchstack disclosure page. Requires WordPress 6.3 or later.',
+				],
+			},
+			{
 				version: '2.4.10 - 12 December 2026',
 				type: 'Fix',
 				list: [
@@ -130,36 +141,29 @@ export const welcomeInfo = ( adminUrl ) => {
 		changelogsLimit: 1,
 		changelogsReadMoreLabel: 'View More Changelogs',
 		proFeatures: [
-			__(
-				'Customize You Player with some awesome options',
-				'streamcast'
-			),
-			__(
-				'Enhance your player using 85+ radio player skins.',
-				'streamcast'
-			),
-			__(
-				'Works great with Shoutcast, Icecast, and other compatible streaming servers.',
-				'streamcast'
-			),
-			__(
-				'This plugin creates ShortCode for Each radio. So that you can play radio anywhere without coding.',
-				'streamcast'
-			),
-			__(
-				'Collect Stream Name or Title or Artist Name from you streaming name.',
-				'streamcast'
-			),
-			__(
-				'Alignment your player like left, center, right.',
-				'streamcast'
-			),
-			__(
-				'Set image for player background, player poster or art image.',
-				'streamcast'
-			),
+			__( 'More Ultimate player themes: Bittersweet and Lightsea Green.', 'streamcast' ),
+			__( 'Background images for the Ultimate and EchoStream players, and your own Ultimate poster.', 'streamcast' ),
+			__( 'Your own artwork image for the Advanced and AuroraPlay players.', 'streamcast' ),
+			__( 'Colours for each part of the player, hover colours and custom Ultimate colours.', 'streamcast' ),
+			__( 'Typography for the station name, artist name and time.', 'streamcast' ),
+			__( 'Player position (left, center, right) and show or hide the play time.', 'streamcast' ),
+			__( 'Autoplay and initial volume.', 'streamcast' ),
+			__( 'Standard player with 80+ radio skins.', 'streamcast' ),
 		],
 	};
+};
+
+// Texts of the Feature Compare page: everything in the Free column works in the free plugin.
+export const compareHero = {
+	eyebrow: __( 'Compare', 'streamcast' ),
+	title: __( 'Free vs Pro at a glance', 'streamcast' ),
+	description: __( 'Everything in the Free column works in this plugin. The Pro column shows what StreamCast Pro adds.', 'streamcast' ),
+};
+
+export const compareCta = {
+	title: __( 'Need the Pro features?', 'streamcast' ),
+	description: __( 'StreamCast Pro adds more player themes, images, colours, typography and skins, with updates and support.', 'streamcast' ),
+	ctaLabel: __( 'See Pro plans', 'streamcast' ),
 };
 
 export const demoInfo = {
@@ -174,25 +178,25 @@ export const demoInfo = {
 		},
 		{
 			icon: '',
-			title: 'Ultimate Player (Customized)',
+			title: 'Ultimate Player',
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-1-ultimate-default/',
 		},
 		{
 			icon: '',
-			title: 'Ultimate Bittersweet Theme',
+			title: 'Ultimate Bittersweet Theme (Pro)',
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-2-ultimate-bittersweet-theme/',
 		},
 		{
 			icon: '',
-			title: 'Ultimate Lightsea Green Theme',
+			title: 'Ultimate Lightsea Green Theme (Pro)',
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-3-ultimate-lightsea-green-theme/',
 		},
 		{
 			icon: '',
-			title: 'Ultimate Custom Color',
+			title: 'Ultimate Custom Color (Pro)',
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-4-ultimate-custom-color/',
 		},
@@ -210,7 +214,7 @@ export const demoInfo = {
 		},
 		{
 			icon: '',
-			title: 'Advanced Custom Color & Align Right',
+			title: 'Advanced Custom Color & Align Right (Pro)',
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-8-advanced-custom-color-and-align-right/',
 		},
@@ -292,6 +296,18 @@ export const productInfo = {
                 },
                 {
                     "title": "Wooden Player"
+                },
+                {
+                    "title": "Fetch Station Name from URL"
+                },
+                {
+                    "title": "Full Metadata Fetching (Artist &amp; Track Name)"
+                },
+                {
+                    "title": "Audio Visualizer"
+                },
+                {
+                    "title": "Background Color Styling"
                 },
                 {
                     "title": "Responsive Player Layouts"
@@ -394,7 +410,7 @@ export const productInfo = {
                     "title": "Audio Visualizer"
                 },
                 {
-                    "title": "Advanced Themes (Dodger Blue, Bittersweet)"
+                    "title": "More Ultimate Themes (Bittersweet, Lightsea Green)"
                 },
                 {
                     "title": "Custom Color Overlays (Visualizer &amp; Buttons)"
@@ -506,7 +522,7 @@ export const productInfo = {
                     "title": "Audio Visualizer"
                 },
                 {
-                    "title": "Advanced Themes (Dodger Blue, Bittersweet)"
+                    "title": "More Ultimate Themes (Bittersweet, Lightsea Green)"
                 },
                 {
                     "title": "Custom Color Overlays (Visualizer &amp; Buttons)"

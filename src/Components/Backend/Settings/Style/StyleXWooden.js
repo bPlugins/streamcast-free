@@ -36,7 +36,7 @@ const StyleXWooden = ({ attributes, setAttributes }) => {
         />
 
         <Notice status='premium' isIcon={true}>
-            {__('Station Name Typography (Font Control), Timestamp Typography & Color, Custom Premium Textures are available in Premium Version.', 'streamcast')}
+            {__('Station Name Typography (Font Control), Timestamp Typography & Color, Custom Textures are available in StreamCast Pro.', 'streamcast')}
         </Notice>
 
     </>

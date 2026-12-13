@@ -74,7 +74,7 @@ const GeneralXUltimate = ({ attributes, setAttributes }) => {
         /> 
 
         <Notice status='premium' isIcon={true}>
-            {__('Audio Visualizer, Advanced Themes (Dodger Blue, Bittersweet), Full Metadata Fetching are available in Premium Version.', 'streamcast')}
+            {__('More themes (Bittersweet, Lightsea Green), your own poster and background image, and custom colours are available in StreamCast Pro.', 'streamcast')}
         </Notice>
 
         

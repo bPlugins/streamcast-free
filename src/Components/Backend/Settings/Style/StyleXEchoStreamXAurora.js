@@ -41,13 +41,13 @@ const StyleXEchoStreamXAurora = ({ attributes, setAttributes }) => {
 
         {
             playerType === "auroraPlay" && <Notice status='premium' isIcon={true}>
-                {__('Advanced Color control for every UI element, Hover Background Colors, Typography control (Station Name & Artist Name) are available in Premium Version.', 'streamcast')}
+                {__('Advanced Color control for every UI element, Hover Background Colors, Typography control (Station Name & Artist Name) are available in StreamCast Pro.', 'streamcast')}
             </Notice>
         }
 
         {
             playerType === "echoStream" && <Notice status='premium' isIcon={true}>
-                {__('Advanced Color control for small elements, Hover Background Styles, Typography control (Station Name & Artist Name) are available in Premium Version.', 'streamcast')}
+                {__('Advanced Color control for small elements, Hover Background Styles, Typography control (Station Name & Artist Name) are available in StreamCast Pro.', 'streamcast')}
             </Notice>
         } 
     </>;

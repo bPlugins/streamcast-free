@@ -57,7 +57,7 @@ const SettingsXEchoStream = ({ setAttributes, attributes }) => {
             />
 
             <Notice status='premium' isIcon={true}>
-                {__('Background Image, Dynamic Audio Visualizer, Full Player Customization are available in Premium Version.', 'streamcast')}
+                {__('Your own background image, colours for each part of the player and typography are available in StreamCast Pro.', 'streamcast')}
             </Notice>
 
              

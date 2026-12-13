@@ -7,7 +7,7 @@ import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Welcome from './Welcome';
 
 import Layout from './Layout';
-import { demoInfo, pricingInfo, productInfo, welcomeInfo } from '../utils/data';
+import { compareCta, compareHero, demoInfo, pricingInfo, productInfo, welcomeInfo } from '../utils/data';
 
 const App = (props) => {
   const { adminUrl } = props;
@@ -23,7 +23,7 @@ const App = (props) => {
 
         <Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} product={productInfo} {...props} />} />
 
-        <Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} product={productInfo} {...props} />} />
+        <Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} product={productInfo} hero={compareHero} ctaBanner={compareCta} {...props} />} />
 
         <Route path='our-plugins' element={<OurPlugins {...props} />} />
 

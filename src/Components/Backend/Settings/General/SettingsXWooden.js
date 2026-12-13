@@ -38,7 +38,7 @@ const SettingsXWooden = ({ setAttributes, attributes }) => {
             />
 
             <Notice status='premium' isIcon={true}>
-                {__('Vintage Textures, Hover Effects, Player Metadata, Timestamp Styling are available in Premium Version.', 'streamcast')}
+                {__('Vintage textures, hover effects and time styling are available in StreamCast Pro.', 'streamcast')}
             </Notice>
         </>
     )

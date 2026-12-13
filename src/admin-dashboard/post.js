@@ -1,8 +1,8 @@
+import { __ } from '@wordpress/i18n';
+
 import './post.scss';
 
-const __ = (text) => (window.wp && window.wp.i18n ? window.wp.i18n.__(text, 'streamcast') : text);
-
-window.copyBPlAdminShortcode = id => {
+window.streamcastCopyShortcode = id => {
     var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
     var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
     if (!input || !tooltip) {
@@ -11,9 +11,9 @@ window.copyBPlAdminShortcode = id => {
     input.select();
     input.setSelectionRange(0, 30);
     document.execCommand('copy');
-    tooltip.innerHTML = __('Copied Successfully!');
+    tooltip.textContent = __('Copied Successfully!', 'streamcast');
     setTimeout(() => {
-        tooltip.innerHTML = __('Copy To Clipboard');
+        tooltip.textContent = __('Copy To Clipboard', 'streamcast');
     }, 1500);
 }
 
@@ -26,6 +26,6 @@ document.addEventListener('click', (e) => {
     const wrapper = input.closest('.bPlAdminShortcode');
     const id = wrapper && wrapper.id ? wrapper.id.replace('bPlAdminShortcode-', '') : '';
     if (id) {
-        window.copyBPlAdminShortcode(id);
+        window.streamcastCopyShortcode(id);
     }
 });

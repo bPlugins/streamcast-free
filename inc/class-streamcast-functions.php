@@ -75,8 +75,6 @@ class Functions {
 }
 
 // Global wrapper for convenience and backward compatibility
-if ( ! function_exists( 'streamcast_get_meta' ) ) {
-	function streamcast_get_meta( $id, $key, $default = null ) {
-		return \StreamCast\Functions::get_meta( $id, $key, $default );
-	}
+function streamcast_get_meta( $id, $key, $default = null ) {
+	return \StreamCast\Functions::get_meta( $id, $key, $default );
 }

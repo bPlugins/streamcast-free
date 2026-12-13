@@ -34,7 +34,7 @@ const General = ({ attributes, setAttributes }) => {
                     />
 
                     <Notice status='premium' isIcon={true}>
-                        {__('Player Position (Left, Center, Right) are available in Premium Version.', 'streamcast')}
+                        {__('Player position (left, center, right) is available in StreamCast Pro.', 'streamcast')}
                     </Notice>
 
                     
@@ -87,7 +87,7 @@ const General = ({ attributes, setAttributes }) => {
                     }
 
                     <Notice status='premium' isIcon={true}>
-                        {__('Auto Play, Initial Volume Control, Fetch Station Name from URL, Player Position (Left, Center, Right) are available in Premium Version.', 'streamcast')}
+                        {__('Auto Play, Initial Volume Control, Fetch Station Name from URL and player position (left, center, right) are available in StreamCast Pro.', 'streamcast')}
                     </Notice>     
                 </>
             }
@@ -121,7 +121,7 @@ const General = ({ attributes, setAttributes }) => {
                     /> 
 
                     <Notice status='premium' isIcon={true}>
-                        {__('Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, Background Color Styling, Player Position (Left, Center, Right) are available in Premium Version.', 'streamcast')}
+                        {__('Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, Background Color Styling and player position (left, center, right) are available in StreamCast Pro.', 'streamcast')}
                     </Notice>
                 </>
             }

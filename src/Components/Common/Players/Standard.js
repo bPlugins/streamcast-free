@@ -127,8 +127,9 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
     streamURL = "",
     stationName,
     welcomeMessage,
-    playerPosition,
   } = radioPlayer;
+  // The free player is centred; the position is a StreamCast Pro setting.
+  const playerPosition = "center";
   const skin = radioPlayer.skin || {};
 
   const audioRef = useRef(null);

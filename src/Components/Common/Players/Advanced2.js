@@ -20,11 +20,12 @@ const Advanced2 = ({ attributes, fetchedStationName }) => {
     streamURL,
     stationName,
     welcomeMessage,
-    artWork,
-    showTime,
     fetchNameFromUrl,
-    playerPosition,
   } = radioPlayer;
+  // The free player shows the bundled artwork and the time, centred. Custom artwork, hiding the time and
+  // the position are StreamCast Pro settings.
+  const playerPosition = "center";
+  const showTime = true;
 
   // Start at 65% volume.
   useEffect(() => {
@@ -94,7 +95,7 @@ const Advanced2 = ({ attributes, fetchedStationName }) => {
     <div className={`advanced-player align-${playerPosition}`}>
       <div className="advanced-details">
         <div>
-          <img src={(artWork?.url ?? artWork) ? (artWork?.url ?? artWork) : defaultArtWorkImage} alt="" />
+          <img src={defaultArtWorkImage} alt="" />
         </div>
 
         <div className="details">
@@ -151,7 +152,7 @@ const Advanced2 = ({ attributes, fetchedStationName }) => {
         <div className="time-display">{formatTime(currentTime)}</div>
       )}
 
-      <audio ref={audioRef} src={streamURL} />
+      <audio ref={audioRef} src={streamURL} preload="none" />
     </div>
   );
 };

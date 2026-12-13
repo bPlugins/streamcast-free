@@ -25,6 +25,8 @@ function bundle() {
 				'composer.json',
 				'readme.txt',
 				'streamcast.php',
+				// The images in public/images are only inputs of the build: webpack copies the ones the players use to build/images.
+				'!public/images/**',
 			],
 			{ base: '.', encoding: false }
 		)

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useBlockProps } from "@wordpress/block-editor";
+import { Notice } from "@wordpress/components";
+import { __ } from "@wordpress/i18n";
 import {
   tabController,
   updateData,
@@ -109,9 +111,8 @@ const Edit = (props) => {
   const getStreamTitle = async (playerType, streamProvider) => {
     let title = null;
 
-    // For Standard and Advanced players
+    // Players that show the fetched station name
     if (
-      playerType === "standard" ||
       playerType === "advanced" ||
       playerType === "echoStream" ||
       playerType === "auroraPlay" ||
@@ -149,7 +150,7 @@ const Edit = (props) => {
   };
 
   useEffect(() => {
-    if (fetchNameFromUrl) {
+    if (fetchNameFromUrl && streamURL) {
       const fetchTitle = async () => {
         const title = await getStreamTitle(playerType, streamProvider);
         setFetchedStationName(title);
@@ -157,7 +158,7 @@ const Edit = (props) => {
 
       fetchTitle();
     }
-  }, [playerType, streamProvider, streamPort, fetchNameFromUrl, stationName]);
+  }, [playerType, streamURL, streamProvider, streamPort, fetchNameFromUrl, stationName]);
 
   return (
     <>
@@ -165,7 +166,9 @@ const Edit = (props) => {
       <div {...useBlockProps()} id={id} style={{ position: "relative" }}>
         <Style attributes={attributes} id={id} />
 
-        {renderPlayer(playerType, attributes, id, fetchedStationName)}
+        {streamURL?.trim() ? renderPlayer(playerType, attributes, id, fetchedStationName) : <Notice status="warning" isDismissible={false}>
+          {__("Enter your stream URL in the block settings (General tab) to show the player.", "streamcast")}
+        </Notice>}
       </div>
     </>
   );

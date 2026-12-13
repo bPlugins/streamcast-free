@@ -43,7 +43,7 @@ if (!class_exists('STREAMCAST_Block')) {
 
 		// Called by the block render and the shortcodes.
 		public static function ensure_assets() {
-			if ( ! wp_script_is( 'scb-script', 'enqueued' ) ) {
+			if ( ! wp_script_is( 'streamcast-player', 'enqueued' ) ) {
 				self::enqueue_assets();
 			}
 		}
@@ -74,17 +74,16 @@ if (!class_exists('STREAMCAST_Block')) {
 		 * Add JavaScript that runs after the player script, through the enqueue API.
 		 */
 		public static function add_inline_script( $js ) {
-			if ( wp_script_is( 'scb-script', 'done' ) ) {
+			if ( wp_script_is( 'streamcast-player', 'done' ) ) {
 				wp_print_inline_script_tag( $js );
 				return;
 			}
-			wp_add_inline_script( 'scb-script', $js );
+			wp_add_inline_script( 'streamcast-player', $js );
 		}
 
 		public static function enqueue_assets() {
-			wp_enqueue_style('scb-style', STREAMCAST_PLUGIN_DIR . 'public/css/radio.css', array(), STREAMCAST_PLUGIN_VERSION, 'all');
-			wp_enqueue_style('scb-player-style', STREAMCAST_PLUGIN_DIR . 'public/css/styles.css', array(), STREAMCAST_PLUGIN_VERSION, 'all');
-			wp_enqueue_script('scb-script', STREAMCAST_PLUGIN_DIR . 'public/js/streamcast-final.js', array('jquery'), STREAMCAST_PLUGIN_VERSION, true);
+			wp_enqueue_style('streamcast-radio', STREAMCAST_PLUGIN_DIR . 'public/css/radio.css', array(), STREAMCAST_PLUGIN_VERSION, 'all');
+			wp_enqueue_script('streamcast-player', STREAMCAST_PLUGIN_DIR . 'public/js/streamcast-final.js', array(), STREAMCAST_PLUGIN_VERSION, true);
 
 			$data = array(
 				'ajaxUrl' => admin_url('admin-ajax.php'),
@@ -92,11 +91,14 @@ if (!class_exists('STREAMCAST_Block')) {
 				'plyrBlankVideo' => STREAMCAST_PLUGIN_DIR . 'assets/vendor/plyr/blank.mp4',
 				'nonce' => wp_create_nonce('streamcast_fetch_nonce'),
 			);
+			if ( is_admin() ) {
+				$data['pricingUrl'] = admin_url('edit.php?post_type=streamcast&page=streamcast#/pricing');
+			}
 
 			// Pass data to JavaScript.
 			wp_localize_script('scb-streamcast-block-editor-script', 'streamcastData', $data);
 			wp_localize_script('scb-streamcast-block-view-script', 'streamcastData', $data);
-			wp_localize_script('scb-script', 'streamcastData', $data);
+			wp_localize_script('streamcast-player', 'streamcastData', $data);
 		}
 
 	}

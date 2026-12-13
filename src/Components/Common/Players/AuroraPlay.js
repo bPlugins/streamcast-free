@@ -20,7 +20,8 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
   const audioRef = useRef();
   const volumeTimeout = useRef();
   const { radioPlayer } = attributes;
-  const { artWork, fetchNameFromUrl, stationName, welcomeMessage, streamURL } =
+  // The free player shows the bundled artwork; custom artwork is a StreamCast Pro setting.
+  const { fetchNameFromUrl, stationName, welcomeMessage, streamURL } =
     radioPlayer;
 
   const shareLinks = {
@@ -103,7 +104,7 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
         {/* Artwork */}
         <div className="posterImg">
           <img
-            src={artWork?.url || (typeof artWork === "string" && artWork) || defaultArtwork}
+            src={defaultArtwork}
             alt={`Artwork for ${
               fetchNameFromUrl ? fetchedStationName : stationName
             }`}

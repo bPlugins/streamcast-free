@@ -80,6 +80,12 @@ if ( ! function_exists( 'streamcast_csf_export' ) ) {
       die( esc_html__( 'Error: Invalid key.', 'streamcast' ) );
     }
 
+    // bPlugins change: only the options of a settings page registered with this framework can be used here,
+    // not any option of the site.
+    if ( ! isset( STREAMCAST_STREAMCAST_CSF::$args['admin_options'][ $unique ] ) ) {
+      die( esc_html__( 'Error: Invalid key.', 'streamcast' ) );
+    }
+
     // Export
     header('Content-Type: application/json');
     header('Content-disposition: attachment; filename=backup-'. gmdate( 'd-m-Y' ) .'.json');
@@ -123,6 +129,12 @@ if ( ! function_exists( 'streamcast_csf_import_ajax' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'streamcast' ) ) );
     }
 
+    // bPlugins change: only the options of a settings page registered with this framework can be used here,
+    // not any option of the site.
+    if ( ! isset( STREAMCAST_STREAMCAST_CSF::$args['admin_options'][ $unique ] ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'streamcast' ) ) );
+    }
+
     if ( empty( $data ) || ! is_array( $data ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: The response is not a valid JSON response.', 'streamcast' ) ) );
     }
@@ -156,6 +168,12 @@ if ( ! function_exists( 'streamcast_csf_reset_ajax' ) ) {
 
     if ( ! current_user_can( 'manage_options' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'streamcast' ) ) );
+    }
+
+    // bPlugins change: only the options of a settings page registered with this framework can be used here,
+    // not any option of the site.
+    if ( ! isset( STREAMCAST_STREAMCAST_CSF::$args['admin_options'][ $unique ] ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'streamcast' ) ) );
     }
 
     // Success
@@ -196,6 +214,14 @@ if ( ! function_exists( 'streamcast_csf_chosen_ajax' ) ) {
 
     if ( ! current_user_can( $capability ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'streamcast' ) ) );
+    }
+
+    // bPlugins change: only the built-in option types are looked up here. Any other value of "type" would be
+    // called as a PHP function by the field_data() method, so it is refused.
+    $allowed_types = array( 'page', 'pages', 'post', 'posts', 'category', 'categories', 'tag', 'tags', 'menu', 'menus', 'user', 'users', 'sidebar', 'sidebars', 'role', 'roles', 'post_type', 'post_types', 'location', 'locations' );
+
+    if ( ! in_array( $type, $allowed_types, true ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid term ID.', 'streamcast' ) ) );
     }
 
     // Success

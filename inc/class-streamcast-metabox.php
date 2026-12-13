@@ -5,7 +5,8 @@ if (!defined('ABSPATH')) {
 }
 
 if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
-	$streamcast_prefix = 'sc_';
+	// The settings are saved as separate post meta keys (data_type "unserialize"), so this id is not stored.
+	$streamcast_prefix = 'streamcast_player';
 	$streamcast_post_type = 'streamcast';
 
 
@@ -46,7 +47,8 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 				'title' => __('Stream URL*', 'streamcast'),
 				'button_title' => __('Add or Upload File', 'streamcast'),
 				'remove_title' => __('Remove Mp3', 'streamcast'),
-				'default' => 'https://media-ssl.musicradio.com/HeartLondon'
+				'placeholder' => 'https://',
+				'default' => ''
 			),
 
 			array(
@@ -57,7 +59,8 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 				'desc' => 'Enter a stream url. <br/><i>Important</i><li>If your site is secured ( https://) then the stream url must be secure (https://)</li> ',
 				'button_title' => __('Select a .pls file', 'streamcast'),
 				'remove_title' => __('Remove pls', 'streamcast'),
-				'default' => "https://media-ssl.musicradio.com/HeartLondon"
+				'placeholder' => 'https://',
+				'default' => ''
 			),
 
 			array(
@@ -139,7 +142,8 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 				'id' => 'streamURL',
 				'type' => 'text',
 				'title' => __('Stream URL *', 'streamcast'),
-				'default' => 'http://s5-webradio.antenne.de/antenne?icy=https',
+				'placeholder' => 'https://',
+				'default' => '',
 				'dependency' => array('opt-radio', '==', 'ultimate'),
 			),
 
@@ -174,14 +178,6 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 				'title' => __('Player Width', 'streamcast'),
 				'default' => '100%',
 				'dependency' => array('opt-radio', '==', 'ultimate'),
-			),
-
-			array(
-				'id' => 'contentColor',
-				'type' => 'color',
-				'title' => __('Content Color', 'streamcast'),
-				'dependency' => array('playerColors|opt-radio', '==|==', 'custom|ultimate'),
-				'default' => '#fff',
 			),
 
 			array(
@@ -282,8 +278,8 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 						'desc' => __('Show a station image at 94x94 px.', 'streamcast'),
 					),
 					array(
-						'name' => __('Timestamp & background', 'streamcast'),
-						'desc' => __('Display duration and recolor the layout.', 'streamcast'),
+						'name' => __('Time & background', 'streamcast'),
+						'desc' => __('Hide the play time and set your own background colour.', 'streamcast'),
 					),
 					array(
 						'name' => __('Auto play & volume', 'streamcast'),
@@ -298,20 +294,12 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 				'type' => 'content',
 				'content' => \StreamCast\Functions::pro_note(array(
 					array(
-						'name' => __('Visualizer', 'streamcast'),
-						'desc' => __('Live audio waves while the stream plays.', 'streamcast'),
-					),
-					array(
-						'name' => __('Advanced themes', 'streamcast'),
-						'desc' => __('Dodger Blue, Bittersweet, and more.', 'streamcast'),
+						'name' => __('More themes', 'streamcast'),
+						'desc' => __('Bittersweet and Lightsea Green, next to the free Dodger Blue theme.', 'streamcast'),
 					),
 					array(
 						'name' => __('Custom branding', 'streamcast'),
-						'desc' => __('Poster art, background image, and color overlays.', 'streamcast'),
-					),
-					array(
-						'name' => __('Full metadata fetching', 'streamcast'),
-						'desc' => __('More details from the stream in the player.', 'streamcast'),
+						'desc' => __('Your own poster, background image and colours.', 'streamcast'),
 					),
 				)),
 				'dependency' => array('opt-radio', '==', 'ultimate'),
@@ -322,8 +310,8 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 				'type' => 'content',
 				'content' => \StreamCast\Functions::pro_note(array(
 					array(
-						'name' => __('Background & blur', 'streamcast'),
-						'desc' => __('Set a background image with a blur treatment.', 'streamcast'),
+						'name' => __('Images', 'streamcast'),
+						'desc' => __('Your own EchoStream background image and AuroraPlay artwork.', 'streamcast'),
 					),
 					array(
 						'name' => __('Detailed styling', 'streamcast'),

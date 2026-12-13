@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		createRoot(streamCastBlockEl).render(<>
 			<Style attributes={attributes} id={streamCastBlockEl.id} />
 
-			<StreamCast attributes={attributes} id={streamCastBlockEl.id} />
+			<StreamCast attributes={attributes} id={streamCastBlockEl.id} postId={Number(streamCastBlockEl.dataset.postId) || 0} />
 		</>);
 
 		streamCastBlockEl?.removeAttribute('data-attributes');

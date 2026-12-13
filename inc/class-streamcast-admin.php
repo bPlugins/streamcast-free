@@ -33,14 +33,15 @@ if (!class_exists('STREAMCAST_Admin')) {
 				],
 				'public' => false,
 				'show_ui' => true,
-				'publicly_queryable' => true,
+				// Players are shown with the [radio_player] shortcode only; they have no page of their own.
+				'publicly_queryable' => false,
 				'exclude_from_search' => true,
 				'menu_position' => 81,
 				'menu_icon' => 'dashicons-microphone',
 				'has_archive' => false,
 				'hierarchical' => false,
 				'capability_type' => 'page',
-				'rewrite' => ['slug' => 'behance'],
+				'rewrite' => false,
 				'supports' => ['title'],
 			]);
 		}
@@ -50,10 +51,10 @@ if (!class_exists('STREAMCAST_Admin')) {
 			global $post;
 			if (is_admin() && $post && $post->post_type === 'streamcast') {
 				if ($original === 'Publish') {
-					return 'Save';
+					return __('Save', 'streamcast');
 				}
 				if ($original === 'Update') {
-					return 'Updated';
+					return __('Updated', 'streamcast');
 				}
 			}
 			return $translation;
@@ -94,8 +95,8 @@ if (!class_exists('STREAMCAST_Admin')) {
 		public function manage_columns($columns)
 		{
 			unset($columns['date']);
-			$columns['shortcode'] = 'Shortcode';
-			$columns['date'] = 'Date';
+			$columns['shortcode'] = __('Shortcode', 'streamcast');
+			$columns['date'] = __('Date', 'streamcast');
 			return $columns;
 		}
 
@@ -104,7 +105,7 @@ if (!class_exists('STREAMCAST_Admin')) {
 			if ($column_name === 'shortcode') {
 				echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
                 <input value="[radio_player id=' . esc_attr($post_ID) . ']" readonly>
-                <span class="tooltip">Copy To Clipboard</span>
+                <span class="tooltip">' . esc_html__('Copy To Clipboard', 'streamcast') . '</span>
             </div>';
 			}
 		}

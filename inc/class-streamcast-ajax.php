@@ -7,9 +7,23 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Handle AJAX requests for StreamCast
  */
 class AJAX {
+	/**
+	 * Transient that caches the stream hosts of the published StreamCast players.
+	 */
+	const PLAYER_HOSTS_CACHE = 'streamcast_player_stream_hosts';
+
 	public function __construct() {
 		add_action( 'wp_ajax_streamcast_fetch_stream', array( $this, 'fetch_stream_data' ) );
 		add_action( 'wp_ajax_nopriv_streamcast_fetch_stream', array( $this, 'fetch_stream_data' ) );
+
+		// The cached stream hosts of the players change when a player is saved, trashed or deleted.
+		add_action( 'save_post_streamcast', array( __CLASS__, 'clear_player_hosts_cache' ) );
+		add_action( 'trashed_post', array( __CLASS__, 'clear_player_hosts_cache' ) );
+		add_action( 'deleted_post', array( __CLASS__, 'clear_player_hosts_cache' ) );
+	}
+
+	public static function clear_player_hosts_cache() {
+		delete_transient( self::PLAYER_HOSTS_CACHE );
 	}
 
 	/**
@@ -33,6 +47,20 @@ class AJAX {
 			wp_send_json_error( 'Invalid URL', 400 );
 		}
 
+		// Visitors may only ask for the metadata of a stream that is saved on this site: in the post that shows
+		// the player, or in a published StreamCast player. People who can edit posts may preview any stream.
+		$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
+		if ( ! current_user_can( 'edit_posts' ) && ! $this->is_saved_stream_host( $url, $post_id ) ) {
+			wp_send_json_error( 'Invalid URL', 400 );
+		}
+
+		// The same metadata is shared by every visitor for a few seconds, so the stream server is not asked on each page view.
+		$cache_key = 'streamcast_meta_' . md5( $url );
+		$cached    = get_transient( $cache_key );
+		if ( false !== $cached ) {
+			wp_send_json_success( $cached );
+		}
+
 		// Fetch the data (every redirect target is validated again before it is followed)
 		$response = self::remote_get_public( $url, array(
 			'timeout'             => 5,
@@ -46,7 +74,146 @@ class AJAX {
 		$body = wp_remote_retrieve_body( $response );
 
 		// Return only the title fields the player shows, without markup (stored XSS)
-		wp_send_json_success( $this->sanitize_stream_metadata( $url, $body ) );
+		$metadata = $this->sanitize_stream_metadata( $url, $body );
+		set_transient( $cache_key, $metadata, 20 );
+
+		wp_send_json_success( $metadata );
+	}
+
+	/**
+	 * Whether the host and port of a metadata URL belong to a stream saved on this site
+	 *
+	 * @param string $url     Metadata URL.
+	 * @param int    $post_id Post that shows the player.
+	 * @return bool
+	 */
+	private function is_saved_stream_host( $url, $post_id ) {
+		$target = self::host_keys( $url );
+		if ( empty( $target ) ) {
+			return false;
+		}
+
+		$allowed = array_merge( $this->post_stream_hosts( $post_id ), self::player_stream_hosts() );
+
+		return (bool) array_intersect( $target, $allowed );
+	}
+
+	/**
+	 * "host:port" of a URL (the scheme's port when none is given), plus "host:$extra_port" if a port is passed
+	 *
+	 * @param string   $url        Stream or metadata URL.
+	 * @param int|null $extra_port Port of an Ultimate player, which adds it to the stream URL.
+	 * @return string[]
+	 */
+	private static function host_keys( $url, $extra_port = null ) {
+		$parts = wp_parse_url( trim( (string) $url ) );
+		if ( empty( $parts['host'] ) ) {
+			return array();
+		}
+
+		$host   = strtolower( trim( $parts['host'], '[]' ) );
+		$scheme = isset( $parts['scheme'] ) ? strtolower( $parts['scheme'] ) : 'http';
+		$port   = isset( $parts['port'] ) ? (int) $parts['port'] : ( 'https' === $scheme ? 443 : 80 );
+		$keys   = array( $host . ':' . $port );
+
+		if ( $extra_port && (int) $extra_port > 0 ) {
+			$keys[] = $host . ':' . (int) $extra_port;
+		}
+
+		return $keys;
+	}
+
+	/**
+	 * Stream hosts of the StreamCast blocks and [radio_player] shortcodes in a published post
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string[]
+	 */
+	private function post_stream_hosts( $post_id ) {
+		$post = $post_id ? get_post( $post_id ) : null;
+		if ( ! $post || 'publish' !== $post->post_status || post_password_required( $post ) || ! is_post_publicly_viewable( $post ) ) {
+			return array();
+		}
+
+		$hosts = array();
+		$this->collect_block_hosts( parse_blocks( $post->post_content ), $hosts, 0 );
+
+		// [radio_player id="…" url="…"]
+		if ( has_shortcode( $post->post_content, 'radio_player' ) && preg_match_all( '/' . get_shortcode_regex( array( 'radio_player' ) ) . '/', $post->post_content, $matches, PREG_SET_ORDER ) ) {
+			foreach ( $matches as $match ) {
+				$atts = shortcode_parse_atts( $match[3] );
+				if ( ! empty( $atts['url'] ) ) {
+					$hosts = array_merge( $hosts, self::host_keys( $atts['url'] ) );
+				}
+			}
+		}
+
+		return $hosts;
+	}
+
+	/**
+	 * Add the stream hosts of StreamCast blocks (also inside other blocks and synced patterns)
+	 *
+	 * @param array    $blocks Parsed blocks.
+	 * @param string[] $hosts  Hosts found so far.
+	 * @param int      $depth  Synced pattern depth.
+	 */
+	private function collect_block_hosts( $blocks, &$hosts, $depth ) {
+		foreach ( $blocks as $block ) {
+			if ( 'scb/streamcast-block' === $block['blockName'] ) {
+				$player = isset( $block['attrs']['radioPlayer'] ) && is_array( $block['attrs']['radioPlayer'] ) ? $block['attrs']['radioPlayer'] : array();
+				$url    = isset( $player['streamURL'] ) && is_string( $player['streamURL'] ) ? $player['streamURL'] : '';
+				$port   = isset( $player['playerType'], $player['streamPort'] ) && 'ultimate' === $player['playerType'] ? (int) $player['streamPort'] : null;
+				$hosts  = array_merge( $hosts, self::host_keys( $url, $port ) );
+			} elseif ( 'core/block' === $block['blockName'] && ! empty( $block['attrs']['ref'] ) && $depth < 2 ) {
+				$pattern = get_post( (int) $block['attrs']['ref'] );
+				if ( $pattern && 'wp_block' === $pattern->post_type && 'publish' === $pattern->post_status ) {
+					$this->collect_block_hosts( parse_blocks( $pattern->post_content ), $hosts, $depth + 1 );
+				}
+			}
+
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$this->collect_block_hosts( $block['innerBlocks'], $hosts, $depth );
+			}
+		}
+	}
+
+	/**
+	 * Stream hosts of every published StreamCast player (used by [radio_player id="…"] anywhere on the site)
+	 *
+	 * @return string[]
+	 */
+	private static function player_stream_hosts() {
+		$hosts = get_transient( self::PLAYER_HOSTS_CACHE );
+		if ( is_array( $hosts ) ) {
+			return $hosts;
+		}
+
+		$hosts   = array();
+		$players = get_posts( array(
+			'post_type'      => 'streamcast',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		) );
+
+		foreach ( $players as $player_id ) {
+			if ( post_password_required( $player_id ) ) {
+				continue;
+			}
+			$hosts = array_merge(
+				$hosts,
+				self::host_keys( streamcast_get_meta( $player_id, 'stream_url', '' ) ),
+				self::host_keys( streamcast_get_meta( $player_id, 'stream_url_echoXaurora', '' ) ),
+				self::host_keys( streamcast_get_meta( $player_id, 'streamURL', '' ), streamcast_get_meta( $player_id, 'streamPort', null ) )
+			);
+		}
+
+		$hosts = array_values( array_unique( $hosts ) );
+		set_transient( self::PLAYER_HOSTS_CACHE, $hosts, DAY_IN_SECONDS );
+
+		return $hosts;
 	}
 
 	/**
@@ -143,7 +310,15 @@ class AJAX {
 				return new \WP_Error( 'streamcast_unsafe_url', 'Insecure or invalid URL detected' );
 			}
 
-			$response = wp_remote_get( $url, $args );
+			// wp_safe_remote_get() checks the address again just before connecting; the stream's own port is allowed for it.
+			$allow_stream_port = static function ( $ports ) use ( $url ) {
+				$port = wp_parse_url( $url, PHP_URL_PORT );
+
+				return $port ? array_merge( (array) $ports, array( (int) $port ) ) : $ports;
+			};
+			add_filter( 'http_allowed_safe_ports', $allow_stream_port );
+			$response = wp_safe_remote_get( $url, $args );
+			remove_filter( 'http_allowed_safe_ports', $allow_stream_port );
 			if ( is_wp_error( $response ) ) {
 				return $response;
 			}

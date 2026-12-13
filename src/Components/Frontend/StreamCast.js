@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Advanced from "../Common/Players/Advanced";
 import Minimal from "../Common/Players/Minimal";
 import Standard from "../Common/Players/Standard";
 import Ultimate from "../Common/Players/Ultimate";
@@ -9,7 +8,7 @@ import AuroraPlay from "../Common/Players/AuroraPlay";
 import Wooden from "../Common/Players/Wooden";
 import Advanced2 from "../Common/Players/Advanced2";
 
-const StreamCast = ({ attributes, id }) => {
+const StreamCast = ({ attributes, id, postId = 0 }) => {
   const { radioPlayer } = attributes;
   const {
     playerType,
@@ -41,6 +40,7 @@ const StreamCast = ({ attributes, id }) => {
       const formData = new FormData();
       formData.append("action", "streamcast_fetch_stream");
       formData.append("url", urlToFetch);
+      formData.append("post_id", postId);
       formData.append("nonce", window.streamcastData.nonce);
 
       // Fetch data from the server
@@ -72,6 +72,7 @@ const StreamCast = ({ attributes, id }) => {
       const formData = new FormData();
       formData.append("action", "streamcast_fetch_stream");
       formData.append("url", urlToFetchIceCast);
+      formData.append("post_id", postId);
       formData.append("nonce", window.streamcastData.nonce);
 
       const response = await fetch(`${window.streamcastData.ajaxUrl}`, {
@@ -105,9 +106,8 @@ const StreamCast = ({ attributes, id }) => {
   const getStreamTitle = async (playerType, streamProvider) => {
     let title = null;
 
-    // For Standard and Advanced players
+    // Players that show the fetched station name
     if (
-      playerType === "standard" ||
       playerType === "advanced" ||
       playerType === "echoStream" ||
       playerType === "auroraPlay" ||
@@ -145,7 +145,7 @@ const StreamCast = ({ attributes, id }) => {
   };
 
   useEffect(() => {
-    if (fetchNameFromUrl) {
+    if (fetchNameFromUrl && streamURL) {
       getStreamTitle(playerType, streamProvider).then((title) => {
         if (title) setFetchedStationName(title);
       });

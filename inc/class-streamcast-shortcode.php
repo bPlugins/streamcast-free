@@ -78,7 +78,7 @@ if (!class_exists('STREAMCAST_Shortcode')) {
 			$skin_name = (string) streamcast_get_meta($id, 'player_skin', 'classic');
 
 			// 1. Determine dynamic values based on player type and metabox.
-			$streamURL = $url ? esc_url($url) : esc_url(streamcast_get_meta($id, 'stream_url', 'https://media-ssl.musicradio.com/HeartLondon'));
+			$streamURL = $url ? esc_url($url) : esc_url(streamcast_get_meta($id, 'stream_url', ''));
 			$stationName = esc_html(streamcast_get_meta($id, 'station_name', __('Station Name', 'streamcast')));
 			$welcomeMsg = esc_html(streamcast_get_meta($id, 'welcome_msgs', __('Welcome Message', 'streamcast')));
 			$artWork = ''; // Default from block.json.
@@ -87,14 +87,12 @@ if (!class_exists('STREAMCAST_Shortcode')) {
 
 			if ('ultimate' === $player_type) {
 				$stationName = esc_html(streamcast_get_meta($id, 'radioName', __('Station Name', 'streamcast')));
-				$streamURL = $url ? esc_url($url) : esc_url(streamcast_get_meta($id, 'streamURL', 'http://s5-webradio.antenne.de/antenne?icy=https'));
-				$artWork = STREAMCAST_PLUGIN_DIR . 'public/images/ultimate-poster.png';
+				$streamURL = $url ? esc_url($url) : esc_url(streamcast_get_meta($id, 'streamURL', ''));
 			} elseif (in_array($player_type, ['auroraPlay', 'echoStream', 'wooden'], true)) {
 				$stationName = esc_html(streamcast_get_meta($id, 'station_name_echoXauroraXwooden', __('Hello London', 'streamcast')));
 				$welcomeMsg = esc_html(streamcast_get_meta($id, 'welcomeMsg_echoXaurora', '106.2'));
-				$streamURL = $url ? esc_url($url) : esc_url(streamcast_get_meta($id, 'stream_url_echoXaurora', 'https://media-ssl.musicradio.com/HeartLondon'));
+				$streamURL = $url ? esc_url($url) : esc_url(streamcast_get_meta($id, 'stream_url_echoXaurora', ''));
 				if ('auroraPlay' === $player_type) {
-					$artWork = STREAMCAST_PLUGIN_DIR . 'public/images/radio-bg.jpg';
 					$playerWidth = self::safe_css(streamcast_get_meta($id, 'widthXaurora', '100%'), '100%');
 					$backgroundColor = $background ? self::safe_css($background, '#000000') : self::safe_css(streamcast_get_meta($id, 'bgXaurora', '#000000'), '#000000');
 				} elseif ('wooden' === $player_type) {
@@ -135,19 +133,15 @@ if (!class_exists('STREAMCAST_Shortcode')) {
 							'playerTheme' => 'dodgerBlue',
 							'playerOverlayColor' => 'rgba(15,17,21,0.5)',
 							'thumbnailBorderColor' => 'rgba(255, 255, 255, 0.2)',
-							'contentColor' => self::safe_css(streamcast_get_meta($id, 'contentColor', '#fff'), '#fff'),
+							'contentColor' => '#fff',
 							'buttonHoverColor' => 'orangered',
 							'progressActiveColor' => 'orangered',
 							'visualizerColor' => 'orangered',
 							'playerBackgroundImg' => '',
-							'posterImg' => [
-								'url' => STREAMCAST_PLUGIN_DIR . 'public/images/ultimate-poster.png',
-							],
+							'posterImg' => [],
 						],
 						'echoStream' => [
-							'bgImg' => [
-								'url' => STREAMCAST_PLUGIN_DIR . 'public/images/radio-bg.jpg',
-							],
+							'bgImg' => [],
 							'blur' => (int) streamcast_get_meta($id, 'blur_effect', 7),
 						],
 						'backgroundColor' => $backgroundColor,
@@ -181,7 +175,6 @@ if (!class_exists('STREAMCAST_Shortcode')) {
 							'hoverBgColor' => '',
 						],
 					],
-					'css' => wp_strip_all_tags((string) streamcast_get_meta($id, 'custom_css', '/* Your Custom CSS here */')),
 				],
 				'innerBlocks' => [],
 				'innerHTML' => '',

@@ -298,22 +298,12 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
     }
 
     // Set directory constants
+    // bPlugins change: the framework always sits in this plugin's vendor folder, so its path and URL are built from
+    // the plugin's own path and URL (also right for renamed, symlinked or moved plugin folders).
     public static function constants() {
 
-      // We need this path-finder code for set URL of framework
-      $dirname        = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
-      $theme_dir      = str_replace( '//', '/', wp_normalize_path( get_parent_theme_file_path() ) );
-      $plugin_dir     = str_replace( '//', '/', wp_normalize_path( dirname( untrailingslashit( STREAMCAST_PLUGIN_PATH ) ) ) );
-      $plugin_dir     = str_replace( '/opt/bitnami', '/bitnami', $plugin_dir );
-      $located_plugin = ( preg_match( '#'. self::sanitize_dirname( $plugin_dir ) .'#', self::sanitize_dirname( $dirname ) ) ) ? true : false;
-      $directory      = ( $located_plugin ) ? $plugin_dir : $theme_dir;
-      $directory_uri  = ( $located_plugin ) ? dirname( untrailingslashit( STREAMCAST_PLUGIN_DIR ) ) : get_parent_theme_file_uri();
-      $foldername     = str_replace( $directory, '', $dirname );
-      $protocol_uri   = ( is_ssl() ) ? 'https' : 'http';
-      $directory_uri  = set_url_scheme( $directory_uri, $protocol_uri );
-
-      self::$dir = $dirname;
-      self::$url = $directory_uri . $foldername;
+      self::$dir = untrailingslashit( STREAMCAST_PLUGIN_PATH ) . '/vendor/codestar-framework';
+      self::$url = STREAMCAST_PLUGIN_DIR . 'vendor/codestar-framework';
 
     }
 

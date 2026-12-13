@@ -45,7 +45,7 @@ const SettingsXAurora = ({ setAttributes, attributes }) => {
             /> 
 
             <Notice status='premium' isIcon={true}>
-                {__('Custom Artwork Image, Player Position (Left, Center, Right) are available in Premium Version.', 'streamcast')}
+                {__('Custom Artwork Image and player position (left, center, right) are available in StreamCast Pro.', 'streamcast')}
             </Notice>
             
         </>
