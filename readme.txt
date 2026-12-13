@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, freemius, shamim10
 Tags: live stream, icecast, shoutcast, radio player, audio player
 Tested up to: 7.2
-Stable tag: 2.4.11
+Stable tag: 2.4.10
 Requires PHP: 7.1
 Requires at least: 6.3
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -231,7 +231,7 @@ Please report security bugs found in the source code of the StreamCast plugin th
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is available on GitHub: https://github.com/bPlugins/streamcast-free (release tag `v2.4.11`: https://github.com/bPlugins/streamcast-free/tree/v2.4.11).
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is available on GitHub: https://github.com/bPlugins/streamcast-free (release tag `v2.4.10`: https://github.com/bPlugins/streamcast-free/tree/v2.4.10).
 
 How to build it:
 
@@ -318,7 +318,7 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 == Changelog ==
 
-= 2.4.11 - 13 December 2026 =
+= 2.4.10 - 13 December 2026 =
 * **Removed:** The Pro-only player looks (the Bittersweet and Lightsea Green Ultimate themes, custom artwork, background images, per-element colours, typography and player position) are no longer in the free player code. A player saved with Pro settings shows the free look; its saved settings are kept.
 * **Changed:** New players no longer come with a demo stream from another site. Until you enter your stream URL, visitors see nothing and editors see a short notice.
 * **Security:** The stream title lookup (Fetch From URL) only contacts stream hosts saved in a published player, uses wp_safe_remote_get(), and caches each answer for 20 seconds.
@@ -330,8 +330,6 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **Tweak:** The radio player post type has no front-end pages. Save, Updated and list column texts can be translated.
 * **Tweak:** Removed unused files: an old stylesheet, PNG icons, the promo icon, the musicPlayer helper and old Advanced player code. Generated build files are no longer kept in the GitHub repository.
 * **Tweak:** The readme lists library versions, explains when the title lookup runs, and links to StreamCast's own Patchstack disclosure page. Requires WordPress 6.3 or later.
-
-= 2.4.10 - 12 December 2026 =
 * **Removed:** The Muses Radio Player and its skins. Its license does not allow it to be shipped in a GPL plugin, and part of its code was obfuscated. A Standard player that used a Muses skin now uses the new Classic skin (play/stop, volume, station name and welcome message) at about the same width. The B Circle skin is unchanged, and saved player settings are kept. Nothing is loaded from muses.org.
 * **Security:** [radio_player] now shows only published players (editors can still preview drafts). Colour and size values saved with a player are checked before they are used in CSS.
 * **Security:** [radio_player] also hides password-protected players.

@@ -99,7 +99,7 @@ export const welcomeInfo = ( adminUrl ) => {
 		},
 		changelogs: [
 			{
-				version: '2.4.11 - 13 December 2026',
+				version: '2.4.10 - 13 December 2026',
 				type: 'Fix',
 				list: [
 					'<strong>Removed:</strong> The Pro-only player looks (the Bittersweet and Lightsea Green Ultimate themes, custom artwork, background images, per-element colours, typography and player position) are no longer in the free player code. A player saved with Pro settings shows the free look; its saved settings are kept.',
@@ -113,12 +113,6 @@ export const welcomeInfo = ( adminUrl ) => {
 					'<strong>Tweak:</strong> The radio player post type has no front-end pages. Save, Updated and list column texts can be translated.',
 					'<strong>Tweak:</strong> Removed unused files: an old stylesheet, PNG icons, the promo icon, the musicPlayer helper and old Advanced player code. Generated build files are no longer kept in the GitHub repository.',
 					'<strong>Tweak:</strong> The readme lists library versions, explains when the title lookup runs, and links to StreamCast\'s own Patchstack disclosure page. Requires WordPress 6.3 or later.',
-				],
-			},
-			{
-				version: '2.4.10 - 12 December 2026',
-				type: 'Fix',
-				list: [
 					'<strong>Removed:</strong> The Muses Radio Player and its skins (their license does not allow them in a GPL plugin). A Standard player that used a Muses skin now uses the new Classic skin at about the same width; B Circle is unchanged and saved settings are kept.',
 					'<strong>Security:</strong> [radio_player] shows only published players, and colour and size values are checked before they are used in CSS.',
 					'<strong>Security:</strong> [radio_player] also hides password-protected players.',
