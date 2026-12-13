@@ -67,7 +67,7 @@ const GeneralXUltimate = ({ attributes, setAttributes }) => {
         />
         <ToggleControl
             className='mt10'
-            label='Fetch From URL'
+            label={__('Fetch From URL', 'streamcast')}
             checked={fetchNameFromUrl}
             onChange={(e) => setAttributes({ radioPlayer: updateData(radioPlayer, e, "fetchNameFromUrl") })}
             help="If the Fetch From URL is checked, use the station name from the stream URL if available; otherwise, use the name set above."

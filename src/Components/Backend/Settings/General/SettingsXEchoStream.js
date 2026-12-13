@@ -21,7 +21,7 @@ const SettingsXEchoStream = ({ setAttributes, attributes }) => {
                 onChange={(val) => setAttributes(playerTypeSwitch(val, attributes))}
             />
             <TextControl
-                help="If your site is secured ( https://) then the stream url must be secure (https://)"
+                help={__("If your site uses https://, the stream URL must use https:// too.", "streamcast")}
                 label={__("Stream URL", "streamcast")}
                 value={streamURL}
                 onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "streamURL") })}
@@ -33,7 +33,7 @@ const SettingsXEchoStream = ({ setAttributes, attributes }) => {
             />
             <ToggleControl
                 className='mt20'
-                label='Fetch From URL'
+                label={__('Fetch From URL', 'streamcast')}
                 checked={fetchNameFromUrl}
                 onChange={(e) => setAttributes({ radioPlayer: updateData(radioPlayer, e, "fetchNameFromUrl") })}
                 help="If name can't access then will use the given station name"

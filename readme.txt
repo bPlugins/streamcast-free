@@ -241,7 +241,7 @@ How to build it:
 
 == External Services ==
 
-When a visitor plays a stream, the player connects to the radio stream address that you enter in the plugin settings (for example your Shoutcast or Icecast server). That server then receives the visitor's IP address and browser details, as with any audio stream. When "Fetch From URL" is on for a player, each page view of that player asks your own site for the current title, and your site's server (not the visitor's browser) requests `/currentsong` or `/status-json.xsl` from the stream host saved in that player. The answer is cached for 20 seconds. Visitors can only ask for stream hosts saved in a published player; public hosts only are contacted, and only the song and station title is kept. With "Fetch From URL" off (the default) no such request is made.
+When a visitor plays a stream, the player connects to the radio stream address that you enter in the plugin settings (for example your Shoutcast or Icecast server). That server then receives the visitor's IP address and browser details, as with any audio stream. When "Fetch From URL" is on for a player, each page view of that player asks your own site for the current title, and your site's server (not the visitor's browser) requests `/currentsong` or `/status-json.xsl` from the stream host saved in that player. The answer is cached for 20 seconds. Visitors can only ask for these two addresses of a stream saved in a published post or player; public hosts only are contacted, and only the song and station title is kept. With "Fetch From URL" off (the default) no such request is made.
 
 Apart from the stream you enter, this plugin connects to the following services:
 
@@ -261,7 +261,7 @@ The bundled Plyr library can play YouTube and Vimeo videos and Google IMA ads, b
 
 The player images and the dashboard page images (including the plugin icon and banner) are bundled with the plugin and are not loaded from other sites.
 
-Share buttons in the player (Facebook, Twitter/X) only open the network's share page when a visitor clicks them.
+Share buttons in the player (Facebook, Twitter/X) only open the network's share page when a visitor clicks them. Facebook: [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/). X: [Terms](https://x.com/en/tos), [Privacy Policy](https://x.com/en/privacy).
 
 == Third-Party Libraries ==
 
@@ -321,7 +321,7 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 = 2.4.10 - 13 December 2026 =
 * **Removed:** The Pro-only player looks (the Bittersweet and Lightsea Green Ultimate themes, custom artwork, background images, per-element colours, typography and player position) are no longer in the free player code. A player saved with Pro settings shows the free look; its saved settings are kept.
 * **Changed:** New players no longer come with a demo stream from another site. Until you enter your stream URL, visitors see nothing and editors see a short notice.
-* **Security:** The stream title lookup (Fetch From URL) only contacts stream hosts saved in a published player, uses wp_safe_remote_get(), and caches each answer for 20 seconds.
+* **Security:** The stream title lookup (Fetch From URL) only asks for the two title addresses of a stream saved in a published post or player, uses wp_safe_remote_get(), and caches each answer for 20 seconds.
 * **Security:** .pls and .m3u8 uploads are accepted only when the file really is a playlist.
 * **Security:** Codestar framework: the search in select fields only allows its built-in option types, and backup export, import and reset only work for this plugin's own settings panels.
 * **Security:** Escaped the Help & Demos link in the admin menu.
@@ -329,7 +329,8 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **Tweak:** The Pro notes, the side column and the readme name exactly what StreamCast Pro adds. The dashboard's Free plan lists the features the free plugin has.
 * **Tweak:** The radio player post type has no front-end pages. Save, Updated and list column texts can be translated.
 * **Tweak:** Removed unused files: an old stylesheet, PNG icons, the promo icon, the musicPlayer helper and old Advanced player code. Generated build files are no longer kept in the GitHub repository.
-* **Tweak:** The readme lists library versions, explains when the title lookup runs, and links to StreamCast's own Patchstack disclosure page. Requires WordPress 6.3 or later.
+* **Tweak:** The Advanced player's Pro note names only what Pro adds (its background colour picker), and the dashboard says where the background colour is free. The "Fetch From URL" label, the https help text and the Demo & Help menu can be translated.
+* **Tweak:** The readme lists library versions, explains when the title lookup runs, links to StreamCast's own Patchstack disclosure page and to the terms of the share-button networks. Requires WordPress 6.3 or later.
 * **Update:** React Router 7.18.7 and Immer 11.2.14 in the dashboard and block editor scripts.
 * **Removed:** The Muses Radio Player and its skins. Its license does not allow it to be shipped in a GPL plugin, and part of its code was obfuscated. A Standard player that used a Muses skin now uses the new Classic skin (play/stop, volume, station name and welcome message) at about the same width. The B Circle skin is unchanged, and saved player settings are kept. Nothing is loaded from muses.org.
 * **Security:** [radio_player] now shows only published players (editors can still preview drafts). Colour and size values saved with a player are checked before they are used in CSS.

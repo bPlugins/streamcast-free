@@ -27,7 +27,7 @@ const General = ({ attributes, setAttributes }) => {
             {
                 playerType === "minimal" && <>
                     <TextControl
-                        help="If your site is secured ( https://) then the stream url must be secure (https://)"
+                        help={__("If your site uses https://, the stream URL must use https:// too.", "streamcast")}
                         label={__("Stream Source", "streamcast")}
                         value={streamURL}
                         onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "streamURL") })}
@@ -46,7 +46,7 @@ const General = ({ attributes, setAttributes }) => {
             {
                 playerType === "standard" && <>
                     <TextControl
-                        help="If your site is secured ( https://) then the stream url must be secure (https://)"
+                        help={__("If your site uses https://, the stream URL must use https:// too.", "streamcast")}
                         label={__("Stream URL*", "streamcast")}
                         value={streamURL}
                         onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "streamURL") })}
@@ -96,7 +96,7 @@ const General = ({ attributes, setAttributes }) => {
             {
                 playerType === "advanced" && <>
                     <TextControl
-                        help="If your site is secured ( https://) then the stream url must be secure (https://)"
+                        help={__("If your site uses https://, the stream URL must use https:// too.", "streamcast")}
                         label={__("Stream Source", "streamcast")}
                         value={streamURL}
                         onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "streamURL") })}
@@ -108,7 +108,7 @@ const General = ({ attributes, setAttributes }) => {
                     />
                     <ToggleControl
                         className='mt20'
-                        label='Fetch From URL'
+                        label={__('Fetch From URL', 'streamcast')}
                         checked={fetchNameFromUrl}
                         onChange={(e) => setAttributes({ radioPlayer: updateData(radioPlayer, e, "fetchNameFromUrl") })}
                         help="The welcome message won't be shown if you fetch the name from the URL."
@@ -121,7 +121,7 @@ const General = ({ attributes, setAttributes }) => {
                     /> 
 
                     <Notice status='premium' isIcon={true}>
-                        {__('Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, Background Color Styling and player position (left, center, right) are available in StreamCast Pro.', 'streamcast')}
+                        {__('Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, a background colour picker for this player and player position (left, center, right) are available in StreamCast Pro.', 'streamcast')}
                     </Notice>
                 </>
             }

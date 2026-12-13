@@ -279,7 +279,7 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 					),
 					array(
 						'name' => __('Time & background', 'streamcast'),
-						'desc' => __('Hide the play time and set your own background colour.', 'streamcast'),
+						'desc' => __('Hide the play time, and pick this player\'s background colour on this screen. In the free plugin the shortcode\'s background attribute sets it.', 'streamcast'),
 					),
 					array(
 						'name' => __('Auto play & volume', 'streamcast'),

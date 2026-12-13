@@ -74,7 +74,7 @@ class Functions {
 
 }
 
-// Global wrapper for convenience and backward compatibility
+// Short helper for this plugin's own code. It is \StreamCast\streamcast_get_meta(), inside the namespace, as in earlier versions.
 function streamcast_get_meta( $id, $key, $default = null ) {
 	return \StreamCast\Functions::get_meta( $id, $key, $default );
 }

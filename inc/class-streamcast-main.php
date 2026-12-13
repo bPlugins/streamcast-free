@@ -76,8 +76,8 @@ class STREAMCAST_Main {
 	{
 		add_submenu_page(
 			'edit.php?post_type=streamcast',
-			'Demo & Help',
-			'Demo & Help',
+			__('Demo & Help', 'streamcast'),
+			esc_html__('Demo & Help', 'streamcast'),
 			'manage_options',
 			'streamcast',
 			[__CLASS__, 'render_dashboard']

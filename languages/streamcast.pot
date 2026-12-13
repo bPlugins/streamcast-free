@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T09:15:07+00:00\n"
+"POT-Creation-Date: 2026-12-13T17:49:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: streamcast\n"
@@ -117,6 +117,11 @@ msgstr ""
 #: inc/class-streamcast-functions.php:60
 #: inc/class-streamcast-sidebox.php:213
 msgid "See Pro features"
+msgstr ""
+
+#: inc/class-streamcast-main.php:79
+#: inc/class-streamcast-main.php:80
+msgid "Demo & Help"
 msgstr ""
 
 #: inc/class-streamcast-main.php:144
@@ -295,6 +300,11 @@ msgid "Content Color"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:221
+#: src/Components/Backend/Settings/General/General.js:111
+#: src/Components/Backend/Settings/General/GeneralXUltimate.js:70
+#: src/Components/Backend/Settings/General/SettingsXAurora.js:34
+#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:36
+#: src/Components/Backend/Settings/General/SettingsXWooden.js:34
 msgid "Fetch From URL"
 msgstr ""
 
@@ -353,7 +363,7 @@ msgid "Time & background"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:282
-msgid "Hide the play time and set your own background colour."
+msgid "Hide the play time, and pick this player's background colour on this screen. In the free plugin the shortcode's background attribute sets it."
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:297
@@ -530,7 +540,7 @@ msgid "Our Plugins"
 msgstr ""
 
 #: src/admin-dashboard/Components/Layout.js:11
-#: src/admin-dashboard/utils/data.js:161
+#: src/admin-dashboard/utils/data.js:162
 #: src/Components/Backend/Settings/ProCard.js:13
 msgid "See Pro plans"
 msgstr ""
@@ -555,55 +565,55 @@ msgstr ""
 msgid "Copied Successfully!"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:139
+#: src/admin-dashboard/utils/data.js:140
 msgid "More Ultimate player themes: Bittersweet and Lightsea Green."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:140
+#: src/admin-dashboard/utils/data.js:141
 msgid "Background images for the Ultimate and EchoStream players, and your own Ultimate poster."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:141
+#: src/admin-dashboard/utils/data.js:142
 msgid "Your own artwork image for the Advanced and AuroraPlay players."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:142
+#: src/admin-dashboard/utils/data.js:143
 msgid "Colours for each part of the player, hover colours and custom Ultimate colours."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:143
+#: src/admin-dashboard/utils/data.js:144
 msgid "Typography for the station name, artist name and time."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:144
+#: src/admin-dashboard/utils/data.js:145
 msgid "Player position (left, center, right) and show or hide the play time."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:145
+#: src/admin-dashboard/utils/data.js:146
 msgid "Autoplay and initial volume."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:146
+#: src/admin-dashboard/utils/data.js:147
 msgid "Standard player with 80+ radio skins."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:153
+#: src/admin-dashboard/utils/data.js:154
 msgid "Compare"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:154
+#: src/admin-dashboard/utils/data.js:155
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:155
+#: src/admin-dashboard/utils/data.js:156
 msgid "Everything in the Free column works in this plugin. The Pro column shows what StreamCast Pro adds."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:159
+#: src/admin-dashboard/utils/data.js:160
 msgid "Need the Pro features?"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:160
+#: src/admin-dashboard/utils/data.js:161
 msgid "StreamCast Pro adds more player themes, images, colours, typography and skins, with updates and support."
 msgstr ""
 
@@ -623,6 +633,15 @@ msgstr ""
 #: src/Components/Backend/Settings/General/SettingsXEchoStream.js:17
 #: src/Components/Backend/Settings/General/SettingsXWooden.js:15
 msgid "Radio Player Type:"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/General.js:30
+#: src/Components/Backend/Settings/General/General.js:49
+#: src/Components/Backend/Settings/General/General.js:99
+#: src/Components/Backend/Settings/General/SettingsXAurora.js:22
+#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:24
+#: src/Components/Backend/Settings/General/SettingsXWooden.js:22
+msgid "If your site uses https://, the stream URL must use https:// too."
 msgstr ""
 
 #: src/Components/Backend/Settings/General/General.js:31
@@ -645,7 +664,7 @@ msgid "Auto Play, Initial Volume Control, Fetch Station Name from URL and player
 msgstr ""
 
 #: src/Components/Backend/Settings/General/General.js:124
-msgid "Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, Background Color Styling and player position (left, center, right) are available in StreamCast Pro."
+msgid "Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, a background colour picker for this player and player position (left, center, right) are available in StreamCast Pro."
 msgstr ""
 
 #: src/Components/Backend/Settings/General/GeneralXUltimate.js:44

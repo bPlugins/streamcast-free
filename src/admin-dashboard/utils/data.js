@@ -105,7 +105,7 @@ export const welcomeInfo = ( adminUrl ) => {
 					'<strong>Removed:</strong> The Pro-only player looks (the Bittersweet and Lightsea Green Ultimate themes, custom artwork, background images, per-element colours, typography and player position) are no longer in the free player code. A player saved with Pro settings shows the free look; its saved settings are kept.',
 					'<strong>Changed:</strong> New players no longer come with a demo stream from another site. Until you enter your stream URL, visitors see nothing and editors see a short notice.',
 					'<strong>Update:</strong> React Router 7.18.7 and Immer 11.2.14 in the dashboard and block editor scripts.',
-					'<strong>Security:</strong> The stream title lookup (Fetch From URL) only contacts stream hosts saved in a published player, uses wp_safe_remote_get(), and caches each answer for 20 seconds.',
+					'<strong>Security:</strong> The stream title lookup (Fetch From URL) only asks for the two title addresses of a stream saved in a published post or player, uses wp_safe_remote_get(), and caches each answer for 20 seconds.',
 					'<strong>Security:</strong> .pls and .m3u8 uploads are accepted only when the file really is a playlist.',
 					'<strong>Security:</strong> Codestar framework: the search in select fields only allows its built-in option types, and backup export, import and reset only work for this plugin\'s own settings panels.',
 					'<strong>Security:</strong> Escaped the Help & Demos link in the admin menu.',
@@ -113,7 +113,8 @@ export const welcomeInfo = ( adminUrl ) => {
 					'<strong>Tweak:</strong> The Pro notes, the side column and the readme name exactly what StreamCast Pro adds. The dashboard\'s Free plan lists the features the free plugin has.',
 					'<strong>Tweak:</strong> The radio player post type has no front-end pages. Save, Updated and list column texts can be translated.',
 					'<strong>Tweak:</strong> Removed unused files: an old stylesheet, PNG icons, the promo icon, the musicPlayer helper and old Advanced player code. Generated build files are no longer kept in the GitHub repository.',
-					'<strong>Tweak:</strong> The readme lists library versions, explains when the title lookup runs, and links to StreamCast\'s own Patchstack disclosure page. Requires WordPress 6.3 or later.',
+					'<strong>Tweak:</strong> The Advanced player\'s Pro note names only what Pro adds (its background colour picker), and the dashboard says where the background colour is free. The "Fetch From URL" label, the https help text and the Demo & Help menu can be translated.',
+					'<strong>Tweak:</strong> The readme lists library versions, explains when the title lookup runs, links to StreamCast\'s own Patchstack disclosure page and to the terms of the share-button networks. Requires WordPress 6.3 or later.',
 					'<strong>Removed:</strong> The Muses Radio Player and its skins (their license does not allow them in a GPL plugin). A Standard player that used a Muses skin now uses the new Classic skin at about the same width; B Circle is unchanged and saved settings are kept.',
 					'<strong>Security:</strong> [radio_player] shows only published players, and colour and size values are checked before they are used in CSS.',
 					'<strong>Security:</strong> [radio_player] also hides password-protected players.',
@@ -302,7 +303,7 @@ export const productInfo = {
                     "title": "Audio Visualizer"
                 },
                 {
-                    "title": "Background Color Styling"
+                    "title": "Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)"
                 },
                 {
                     "title": "Responsive Player Layouts"
@@ -393,7 +394,10 @@ export const productInfo = {
                     "title": "Show/Hide Play Time"
                 },
                 {
-                    "title": "Background Color Styling"
+                    "title": "Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)"
+                },
+                {
+                    "title": "Background Color Picker for the Advanced Player"
                 },
                 {
                     "title": "Background Image Support"
@@ -505,7 +509,10 @@ export const productInfo = {
                     "title": "Show/Hide Play Time"
                 },
                 {
-                    "title": "Background Color Styling"
+                    "title": "Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)"
+                },
+                {
+                    "title": "Background Color Picker for the Advanced Player"
                 },
                 {
                     "title": "Background Image Support"
