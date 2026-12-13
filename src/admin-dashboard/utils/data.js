@@ -6,11 +6,7 @@ import bannerImg from '../images/banner-772x250.png';
 const slug = 'streamcast';
 
 export const dashboardInfo = ( info ) => {
-	const {
-		version,
-		adminUrl = '',
-		pluginUrl = '',
-	} = info;
+	const { version, adminUrl = '', pluginUrl = '' } = info;
 
 	return {
 		name: 'StreamCast',
@@ -31,7 +27,7 @@ export const dashboardInfo = ( info ) => {
 			landing: `https://bplugins.com/products/${ slug }/`,
 			docs: `https://bplugins.com/docs/${ slug }/`,
 			pricing: `https://bplugins.com/products/${ slug }/pricing`,
-			featureRequest: `https://bplugins.com/products/streamcast-radio-player/roadmap-and-ideas/`
+			featureRequest: `https://bplugins.com/products/streamcast-radio-player/roadmap-and-ideas/`,
 		},
 		freemius: {
 			product_id: '6433',
@@ -115,17 +111,35 @@ export const welcomeInfo = ( adminUrl ) => {
 					'<strong>Update:</strong> Plyr 3.8.5, React Router 7.18.7 and Immer 11.2.14.',
 					'<strong>Tweak:</strong> All texts use the "streamcast" text domain. The readme lists the bundled libraries and external services. Requires WordPress 6.3 and PHP 7.1.',
 				],
-			}
+			},
 		],
 		changelogsLimit: 1,
 		changelogsReadMoreLabel: 'View More Changelogs',
 		proFeatures: [
-			__( 'More Ultimate player themes: Bittersweet and Lightsea Green.', 'streamcast' ),
-			__( 'Background images for the Ultimate and EchoStream players, and your own Ultimate poster.', 'streamcast' ),
-			__( 'Your own artwork image for the Advanced and AuroraPlay players.', 'streamcast' ),
-			__( 'Colours for each part of the player, hover colours and custom Ultimate colours.', 'streamcast' ),
-			__( 'Typography for the station name, artist name and time.', 'streamcast' ),
-			__( 'Player position (left, center, right) and show or hide the play time.', 'streamcast' ),
+			__(
+				'More Ultimate player themes: Bittersweet and Lightsea Green.',
+				'streamcast'
+			),
+			__(
+				'Background images for the Ultimate and EchoStream players, and your own Ultimate poster.',
+				'streamcast'
+			),
+			__(
+				'Your own artwork image for the Advanced and AuroraPlay players.',
+				'streamcast'
+			),
+			__(
+				'Colours for each part of the player, hover colours and custom Ultimate colours.',
+				'streamcast'
+			),
+			__(
+				'Typography for the station name, artist name and time.',
+				'streamcast'
+			),
+			__(
+				'Player position (left, center, right) and show or hide the play time.',
+				'streamcast'
+			),
 			__( 'Autoplay and initial volume.', 'streamcast' ),
 			__( 'Standard player with 80+ radio skins.', 'streamcast' ),
 		],
@@ -136,12 +150,18 @@ export const welcomeInfo = ( adminUrl ) => {
 export const compareHero = {
 	eyebrow: __( 'Compare', 'streamcast' ),
 	title: __( 'Free vs Pro at a glance', 'streamcast' ),
-	description: __( 'Everything in the Free column works in this plugin. The Pro column shows what StreamCast Pro adds.', 'streamcast' ),
+	description: __(
+		'Everything in the Free column works in this plugin. The Pro column shows what StreamCast Pro adds.',
+		'streamcast'
+	),
 };
 
 export const compareCta = {
 	title: __( 'Need the Pro features?', 'streamcast' ),
-	description: __( 'StreamCast Pro adds more player themes, images, colours, typography and skins, with updates and support.', 'streamcast' ),
+	description: __(
+		'StreamCast Pro adds more player themes, images, colours, typography and skins, with updates and support.',
+		'streamcast'
+	),
 	ctaLabel: __( 'See Pro plans', 'streamcast' ),
 };
 
@@ -238,345 +258,345 @@ export const pricingInfo = {
  * The checkout always shows the real price.
  */
 export const productInfo = {
-    "id": "6433",
-    "plans": [
-        {
-            "id": "10491",
-            "name": "free",
-            "title": "Free",
-            "description": null,
-            "features": [
-                {
-                    "title": "Standard Stream Support (SHOUTcast, Icecast, Other)"
-                },
-                {
-                    "title": "Gutenberg Block Support"
-                },
-                {
-                    "title": "ShortCode to use StreamCast anywhere"
-                },
-                {
-                    "title": "Minimal Player"
-                },
-                {
-                    "title": "Standard Player (Classic and B Circle skins)"
-                },
-                {
-                    "title": "Advanced Player"
-                },
-                {
-                    "title": "Ultimate Player"
-                },
-                {
-                    "title": "AuroraPlay"
-                },
-                {
-                    "title": "EchoStream Player"
-                },
-                {
-                    "title": "Wooden Player"
-                },
-                {
-                    "title": "Fetch Station Name from URL"
-                },
-                {
-                    "title": "Full Metadata Fetching (Artist &amp; Track Name)"
-                },
-                {
-                    "title": "Audio Visualizer"
-                },
-                {
-                    "title": "Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)"
-                },
-                {
-                    "title": "Responsive Player Layouts"
-                }
-            ]
-        },
-        {
-            "id": "10492",
-            "name": "pro",
-            "title": "Pro",
-            "description": "",
-            "pricing": [
-                {
-                    "licenses": 1,
-                    "monthly": 4.99,
-                    "annual": 49.99,
-                    "lifetime": 99.99
-                },
-                {
-                    "licenses": 3,
-                    "monthly": 8.99,
-                    "annual": 83.88,
-                    "lifetime": 259.99
-                },
-                {
-                    "licenses": 5,
-                    "monthly": 12.99,
-                    "annual": 119.88,
-                    "lifetime": 359.99
-                },
-                {
-                    "licenses": null,
-                    "monthly": 33.99,
-                    "annual": 323.88,
-                    "lifetime": 979.99
-                }
-            ],
-            "features": [
-                {
-                    "title": "Standard Stream Support (SHOUTcast, Icecast, Other)"
-                },
-                {
-                    "title": "Gutenberg Block Support"
-                },
-                {
-                    "title": "ShortCode to use StreamCast anywhere"
-                },
-                {
-                    "title": "Minimal Player"
-                },
-                {
-                    "title": "Standard Player (80+ Radio Skins)"
-                },
-                {
-                    "title": "Advanced Player"
-                },
-                {
-                    "title": "Ultimate Player"
-                },
-                {
-                    "title": "AuroraPlay"
-                },
-                {
-                    "title": "EchoStream Player"
-                },
-                {
-                    "title": "Wooden Player"
-                },
-                {
-                    "title": "Responsive Player Layouts"
-                },
-                {
-                    "title": "Player Position (Left, Center, Right)"
-                },
-                {
-                    "title": "Auto Play &amp; Initial Volume Control"
-                },
-                {
-                    "title": "Fetch Station Name from URL"
-                },
-                {
-                    "title": "Full Metadata Fetching (Artist &amp; Track Name)"
-                },
-                {
-                    "title": "Custom Artwork Image (94x94 px)"
-                },
-                {
-                    "title": "Show/Hide Play Time"
-                },
-                {
-                    "title": "Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)"
-                },
-                {
-                    "title": "Background Color Picker for the Advanced Player"
-                },
-                {
-                    "title": "Background Image Support"
-                },
-                {
-                    "title": "Custom Branding (Poster Image)"
-                },
-                {
-                    "title": "Audio Visualizer"
-                },
-                {
-                    "title": "More Ultimate Themes (Bittersweet, Lightsea Green)"
-                },
-                {
-                    "title": "Custom Color Overlays (Visualizer &amp; Buttons)"
-                },
-                {
-                    "title": "Advanced Color Control for UI Elements"
-                },
-                {
-                    "title": "Hover Background Colors &amp; Styles"
-                },
-                {
-                    "title": "Typography Control (Station Name &amp; Artist Name)"
-                },
-                {
-                    "title": "Station Name Typography (Font Control)"
-                },
-                {
-                    "title": "Timestamp Typography &amp; Color"
-                },
-                {
-                    "title": "Vintage Textures &amp; Custom Premium Textures"
-                },
-                {
-                    "title": "Player Metadata &amp; Timestamp Styling"
-                },
-                {
-                    "title": "Hover Effects"
-                },
-                {
-                    "title": "Priority Expert Support"
-                }
-            ]
-        },
-        {
-            "id": "13418",
-            "name": "proplus",
-            "title": "Pro +",
-            "description": null,
-            "pricing": [
-                {
-                    "licenses": 3,
-                    "monthly": 13.99,
-                    "annual": 131.88,
-                    "lifetime": 399.99
-                }
-            ],
-            "features": [
-                {
-                    "title": "Standard Stream Support (SHOUTcast, Icecast, Other)"
-                },
-                {
-                    "title": "Gutenberg Block Support"
-                },
-                {
-                    "title": "ShortCode to use StreamCast anywhere"
-                },
-                {
-                    "title": "Minimal Player"
-                },
-                {
-                    "title": "Standard Player (80+ Radio Skins)"
-                },
-                {
-                    "title": "Advanced Player"
-                },
-                {
-                    "title": "Ultimate Player"
-                },
-                {
-                    "title": "AuroraPlay"
-                },
-                {
-                    "title": "EchoStream Player"
-                },
-                {
-                    "title": "Wooden Player"
-                },
-                {
-                    "title": "Responsive Player Layouts"
-                },
-                {
-                    "title": "Player Position (Left, Center, Right)"
-                },
-                {
-                    "title": "Auto Play &amp; Initial Volume Control"
-                },
-                {
-                    "title": "Fetch Station Name from URL"
-                },
-                {
-                    "title": "Full Metadata Fetching (Artist &amp; Track Name)"
-                },
-                {
-                    "title": "Custom Artwork Image (94x94 px)"
-                },
-                {
-                    "title": "Show/Hide Play Time"
-                },
-                {
-                    "title": "Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)"
-                },
-                {
-                    "title": "Background Color Picker for the Advanced Player"
-                },
-                {
-                    "title": "Background Image Support"
-                },
-                {
-                    "title": "Custom Branding (Poster Image)"
-                },
-                {
-                    "title": "Audio Visualizer"
-                },
-                {
-                    "title": "More Ultimate Themes (Bittersweet, Lightsea Green)"
-                },
-                {
-                    "title": "Custom Color Overlays (Visualizer &amp; Buttons)"
-                },
-                {
-                    "title": "Advanced Color Control for UI Elements"
-                },
-                {
-                    "title": "Hover Background Colors &amp; Styles"
-                },
-                {
-                    "title": "Typography Control (Station Name &amp; Artist Name)"
-                },
-                {
-                    "title": "Station Name Typography (Font Control)"
-                },
-                {
-                    "title": "Timestamp Typography &amp; Color"
-                },
-                {
-                    "title": "Vintage Textures &amp; Custom Premium Textures"
-                },
-                {
-                    "title": "Player Metadata &amp; Timestamp Styling"
-                },
-                {
-                    "title": "Hover Effects"
-                },
-                {
-                    "title": "Priority Expert Support"
-                }
-            ]
-        },
-        {
-            "id": "13419",
-            "name": "developer",
-            "title": "Developer",
-            "description": "Description text goes here.",
-            "pricing": [
-                {
-                    "licenses": null,
-                    "monthly": 53.99,
-                    "annual": 515.88,
-                    "lifetime": 1549.99
-                }
-            ],
-            "features": [
-                {
-                    "title": "Standard Stream Support (SHOUTcast, Icecast, Other)"
-                },
-                {
-                    "title": "Gutenberg Block Support"
-                },
-                {
-                    "title": "ShortCode to use StreamCast anywhere"
-                },
-                {
-                    "title": "Minimal Player"
-                },
-                {
-                    "title": "Standard Player (80+ Radio Skins)"
-                },
-                {
-                    "title": "Advanced Player"
-                },
-                {
-                    "title": "Ultimate Player"
-                }
-            ]
-        }
-    ]
+	id: '6433',
+	plans: [
+		{
+			id: '10491',
+			name: 'free',
+			title: 'Free',
+			description: null,
+			features: [
+				{
+					title: 'Standard Stream Support (SHOUTcast, Icecast, Other)',
+				},
+				{
+					title: 'Gutenberg Block Support',
+				},
+				{
+					title: 'ShortCode to use StreamCast anywhere',
+				},
+				{
+					title: 'Minimal Player',
+				},
+				{
+					title: 'Standard Player (Classic and B Circle skins)',
+				},
+				{
+					title: 'Advanced Player',
+				},
+				{
+					title: 'Ultimate Player',
+				},
+				{
+					title: 'AuroraPlay',
+				},
+				{
+					title: 'EchoStream Player',
+				},
+				{
+					title: 'Wooden Player',
+				},
+				{
+					title: 'Fetch Station Name from URL',
+				},
+				{
+					title: 'Full Metadata Fetching (Artist &amp; Track Name)',
+				},
+				{
+					title: 'Audio Visualizer',
+				},
+				{
+					title: 'Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)',
+				},
+				{
+					title: 'Responsive Player Layouts',
+				},
+			],
+		},
+		{
+			id: '10492',
+			name: 'pro',
+			title: 'Pro',
+			description: '',
+			pricing: [
+				{
+					licenses: 1,
+					monthly: 4.99,
+					annual: 49.99,
+					lifetime: 99.99,
+				},
+				{
+					licenses: 3,
+					monthly: 8.99,
+					annual: 83.88,
+					lifetime: 259.99,
+				},
+				{
+					licenses: 5,
+					monthly: 12.99,
+					annual: 119.88,
+					lifetime: 359.99,
+				},
+				{
+					licenses: null,
+					monthly: 33.99,
+					annual: 323.88,
+					lifetime: 979.99,
+				},
+			],
+			features: [
+				{
+					title: 'Standard Stream Support (SHOUTcast, Icecast, Other)',
+				},
+				{
+					title: 'Gutenberg Block Support',
+				},
+				{
+					title: 'ShortCode to use StreamCast anywhere',
+				},
+				{
+					title: 'Minimal Player',
+				},
+				{
+					title: 'Standard Player (80+ Radio Skins)',
+				},
+				{
+					title: 'Advanced Player',
+				},
+				{
+					title: 'Ultimate Player',
+				},
+				{
+					title: 'AuroraPlay',
+				},
+				{
+					title: 'EchoStream Player',
+				},
+				{
+					title: 'Wooden Player',
+				},
+				{
+					title: 'Responsive Player Layouts',
+				},
+				{
+					title: 'Player Position (Left, Center, Right)',
+				},
+				{
+					title: 'Auto Play &amp; Initial Volume Control',
+				},
+				{
+					title: 'Fetch Station Name from URL',
+				},
+				{
+					title: 'Full Metadata Fetching (Artist &amp; Track Name)',
+				},
+				{
+					title: 'Custom Artwork Image (94x94 px)',
+				},
+				{
+					title: 'Show/Hide Play Time',
+				},
+				{
+					title: 'Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)',
+				},
+				{
+					title: 'Background Color Picker for the Advanced Player',
+				},
+				{
+					title: 'Background Image Support',
+				},
+				{
+					title: 'Custom Branding (Poster Image)',
+				},
+				{
+					title: 'Audio Visualizer',
+				},
+				{
+					title: 'More Ultimate Themes (Bittersweet, Lightsea Green)',
+				},
+				{
+					title: 'Custom Color Overlays (Visualizer &amp; Buttons)',
+				},
+				{
+					title: 'Advanced Color Control for UI Elements',
+				},
+				{
+					title: 'Hover Background Colors &amp; Styles',
+				},
+				{
+					title: 'Typography Control (Station Name &amp; Artist Name)',
+				},
+				{
+					title: 'Station Name Typography (Font Control)',
+				},
+				{
+					title: 'Timestamp Typography &amp; Color',
+				},
+				{
+					title: 'Vintage Textures &amp; Custom Premium Textures',
+				},
+				{
+					title: 'Player Metadata &amp; Timestamp Styling',
+				},
+				{
+					title: 'Hover Effects',
+				},
+				{
+					title: 'Priority Expert Support',
+				},
+			],
+		},
+		{
+			id: '13418',
+			name: 'proplus',
+			title: 'Pro +',
+			description: null,
+			pricing: [
+				{
+					licenses: 3,
+					monthly: 13.99,
+					annual: 131.88,
+					lifetime: 399.99,
+				},
+			],
+			features: [
+				{
+					title: 'Standard Stream Support (SHOUTcast, Icecast, Other)',
+				},
+				{
+					title: 'Gutenberg Block Support',
+				},
+				{
+					title: 'ShortCode to use StreamCast anywhere',
+				},
+				{
+					title: 'Minimal Player',
+				},
+				{
+					title: 'Standard Player (80+ Radio Skins)',
+				},
+				{
+					title: 'Advanced Player',
+				},
+				{
+					title: 'Ultimate Player',
+				},
+				{
+					title: 'AuroraPlay',
+				},
+				{
+					title: 'EchoStream Player',
+				},
+				{
+					title: 'Wooden Player',
+				},
+				{
+					title: 'Responsive Player Layouts',
+				},
+				{
+					title: 'Player Position (Left, Center, Right)',
+				},
+				{
+					title: 'Auto Play &amp; Initial Volume Control',
+				},
+				{
+					title: 'Fetch Station Name from URL',
+				},
+				{
+					title: 'Full Metadata Fetching (Artist &amp; Track Name)',
+				},
+				{
+					title: 'Custom Artwork Image (94x94 px)',
+				},
+				{
+					title: 'Show/Hide Play Time',
+				},
+				{
+					title: 'Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)',
+				},
+				{
+					title: 'Background Color Picker for the Advanced Player',
+				},
+				{
+					title: 'Background Image Support',
+				},
+				{
+					title: 'Custom Branding (Poster Image)',
+				},
+				{
+					title: 'Audio Visualizer',
+				},
+				{
+					title: 'More Ultimate Themes (Bittersweet, Lightsea Green)',
+				},
+				{
+					title: 'Custom Color Overlays (Visualizer &amp; Buttons)',
+				},
+				{
+					title: 'Advanced Color Control for UI Elements',
+				},
+				{
+					title: 'Hover Background Colors &amp; Styles',
+				},
+				{
+					title: 'Typography Control (Station Name &amp; Artist Name)',
+				},
+				{
+					title: 'Station Name Typography (Font Control)',
+				},
+				{
+					title: 'Timestamp Typography &amp; Color',
+				},
+				{
+					title: 'Vintage Textures &amp; Custom Premium Textures',
+				},
+				{
+					title: 'Player Metadata &amp; Timestamp Styling',
+				},
+				{
+					title: 'Hover Effects',
+				},
+				{
+					title: 'Priority Expert Support',
+				},
+			],
+		},
+		{
+			id: '13419',
+			name: 'developer',
+			title: 'Developer',
+			description: 'Description text goes here.',
+			pricing: [
+				{
+					licenses: null,
+					monthly: 53.99,
+					annual: 515.88,
+					lifetime: 1549.99,
+				},
+			],
+			features: [
+				{
+					title: 'Standard Stream Support (SHOUTcast, Icecast, Other)',
+				},
+				{
+					title: 'Gutenberg Block Support',
+				},
+				{
+					title: 'ShortCode to use StreamCast anywhere',
+				},
+				{
+					title: 'Minimal Player',
+				},
+				{
+					title: 'Standard Player (80+ Radio Skins)',
+				},
+				{
+					title: 'Advanced Player',
+				},
+				{
+					title: 'Ultimate Player',
+				},
+			],
+		},
+	],
 };
