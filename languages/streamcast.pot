@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T17:49:01+00:00\n"
+"POT-Creation-Date: 2026-12-13T18:20:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: streamcast\n"
@@ -540,7 +540,7 @@ msgid "Our Plugins"
 msgstr ""
 
 #: src/admin-dashboard/Components/Layout.js:11
-#: src/admin-dashboard/utils/data.js:162
+#: src/admin-dashboard/utils/data.js:145
 #: src/Components/Backend/Settings/ProCard.js:13
 msgid "See Pro plans"
 msgstr ""
@@ -565,55 +565,55 @@ msgstr ""
 msgid "Copied Successfully!"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:140
+#: src/admin-dashboard/utils/data.js:123
 msgid "More Ultimate player themes: Bittersweet and Lightsea Green."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:141
+#: src/admin-dashboard/utils/data.js:124
 msgid "Background images for the Ultimate and EchoStream players, and your own Ultimate poster."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:142
+#: src/admin-dashboard/utils/data.js:125
 msgid "Your own artwork image for the Advanced and AuroraPlay players."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:143
+#: src/admin-dashboard/utils/data.js:126
 msgid "Colours for each part of the player, hover colours and custom Ultimate colours."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:144
+#: src/admin-dashboard/utils/data.js:127
 msgid "Typography for the station name, artist name and time."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:145
+#: src/admin-dashboard/utils/data.js:128
 msgid "Player position (left, center, right) and show or hide the play time."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:146
+#: src/admin-dashboard/utils/data.js:129
 msgid "Autoplay and initial volume."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:147
+#: src/admin-dashboard/utils/data.js:130
 msgid "Standard player with 80+ radio skins."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:154
+#: src/admin-dashboard/utils/data.js:137
 msgid "Compare"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:155
+#: src/admin-dashboard/utils/data.js:138
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:156
+#: src/admin-dashboard/utils/data.js:139
 msgid "Everything in the Free column works in this plugin. The Pro column shows what StreamCast Pro adds."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:160
+#: src/admin-dashboard/utils/data.js:143
 msgid "Need the Pro features?"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:161
+#: src/admin-dashboard/utils/data.js:144
 msgid "StreamCast Pro adds more player themes, images, colours, typography and skins, with updates and support."
 msgstr ""
 

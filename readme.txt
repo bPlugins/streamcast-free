@@ -318,44 +318,19 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 == Changelog ==
 
-= 2.4.10 - 13 December 2026 =
-* **Removed:** The Pro-only player looks (the Bittersweet and Lightsea Green Ultimate themes, custom artwork, background images, per-element colours, typography and player position) are no longer in the free player code. A player saved with Pro settings shows the free look; its saved settings are kept.
-* **Changed:** New players no longer come with a demo stream from another site. Until you enter your stream URL, visitors see nothing and editors see a short notice.
-* **Security:** The stream title lookup (Fetch From URL) only asks for the two title addresses of a stream saved in a published post or player, uses wp_safe_remote_get(), and caches each answer for 20 seconds.
-* **Security:** .pls and .m3u8 uploads are accepted only when the file really is a playlist.
-* **Security:** Codestar framework: the search in select fields only allows its built-in option types, and backup export, import and reset only work for this plugin's own settings panels.
-* **Security:** Escaped the Help & Demos link in the admin menu.
-* **Fix:** Several [stream] players on one page each get their own player and background colour.
-* **Tweak:** The Pro notes, the side column and the readme name exactly what StreamCast Pro adds. The dashboard's Free plan lists the features the free plugin has.
-* **Tweak:** The radio player post type has no front-end pages. Save, Updated and list column texts can be translated.
-* **Tweak:** Removed unused files: an old stylesheet, PNG icons, the promo icon, the musicPlayer helper and old Advanced player code. Generated build files are no longer kept in the GitHub repository.
-* **Tweak:** The Advanced player's Pro note names only what Pro adds (its background colour picker), and the dashboard says where the background colour is free. The "Fetch From URL" label, the https help text and the Demo & Help menu can be translated.
-* **Tweak:** The readme lists library versions, explains when the title lookup runs, links to StreamCast's own Patchstack disclosure page and to the terms of the share-button networks. Requires WordPress 6.3 or later.
-* **Update:** React Router 7.18.7 and Immer 11.2.14 in the dashboard and block editor scripts.
-* **Removed:** The Muses Radio Player and its skins. Its license does not allow it to be shipped in a GPL plugin, and part of its code was obfuscated. A Standard player that used a Muses skin now uses the new Classic skin (play/stop, volume, station name and welcome message) at about the same width. The B Circle skin is unchanged, and saved player settings are kept. Nothing is loaded from muses.org.
-* **Security:** [radio_player] now shows only published players (editors can still preview drafts). Colour and size values saved with a player are checked before they are used in CSS.
-* **Security:** [radio_player] also hides password-protected players.
-* **Security:** The background colour of the [radio_player] AuroraPlay and Wooden players is checked before it is used in CSS.
-* **Security:** Added permission checks to the Codestar options framework (saving player settings and loading the icon list).
-* **Privacy:** The pricing, feature-compare and "Our Plugins" screens are bundled in the plugin and the dashboard makes no request to api.bplugins.com. Default station artwork, the plugin icon and the banner are local files.
-* **Fix:** Text domain is "streamcast" for every string, including the ones from the shared library and the Codestar framework.
-* **Tweak:** The Codestar framework no longer ships unused views, samples, the link field, language files or its Google Fonts loader (webfontloader). The admin menu moved to position 81.
-* **Update:** Updated the bundled Plyr to 3.8.5 (used by the Standard player's B Circle skin).
-* **Performance:** The player scripts and styles load only on pages that show a player (block, [radio_player] or [stream]), not on every page. A player placed in a widget or page builder still loads them. The [stream] shortcode player now starts after the page loads, and the console error that appeared on every page is gone.
-* **Tweak:** Plugin header says GPLv2 or later; readme lists all bundled libraries and external services.
-* **Fix:** The [radio_player] shortcode now uses the "Fetch From URL" setting of the Advanced, Ultimate, EchoStream, AuroraPlay and Wooden players. Turn it on in the player settings; it is off for existing players, so they look the same.
-* **Tweak:** Removed the Auto Play and Initial Volume code, which only Pro could set, from the free player. Players start at 65% volume and do not autoplay, as before.
-* **Tweak:** The Standard player shows the station name you enter; reading the name from the stream is part of Pro for this player.
-* **Removed:** The "Standard Player Skins" picture from the dashboard's Demos page.
-* **Tweak:** The [stream] shortcode style, the Plyr start-up script and the editor screen style are added with wp_add_inline_style() and wp_add_inline_script() instead of printed <style> and <script> tags. Shortcode code no longer uses extract().
-* **Tweak:** The copy-shortcode field on the players list works from the admin script instead of an inline onclick attribute.
-* **Tweak:** Screenshots 6 and 7 now show the Classic and B Circle skins and the current block settings.
-* **Tweak:** The readme lists the live demos on the dashboard page as an external service, and no longer lists AniView, which the plugin never calls.
-* **Tweak:** The plugin dashboard no longer loads Google Fonts.
-* **Tweak:** Added "Requires PHP: 7.1" to the plugin header.
-* **Fix:** The [stream] shortcode without a background colour no longer shows a PHP 8.1+ deprecation notice.
-* **Removed:** The Freemius "Upgrade" submenu, which opened Freemius's hosted pricing page with remote scripts. Links to Pro now go to the dashboard's own Pricing tab.
-* **Tweak:** The player settings and the side column list what StreamCast Pro adds as plain text ("Available in StreamCast Pro"), without lock icons. The Welcome page box is now "What StreamCast Pro adds".
+= 2.4.10 - 14 December 2026 =
+* **Removed:** The Muses Radio Player and its skins: their licence does not allow them in a GPL plugin, and part of the code was obfuscated. Standard players that used a Muses skin now use the new Classic skin; saved settings are kept.
+* **Removed:** Pro-only code from the free player (extra Ultimate themes, images, per-element colours, typography, position, auto play and volume). A player saved with Pro settings shows the free look and keeps its settings.
+* **Removed:** The Freemius "Upgrade" submenu and the lock icons. The settings list what StreamCast Pro adds as plain text.
+* **Changed:** New players have no demo stream from another site. Until you enter a stream URL, visitors see nothing and editors see a notice.
+* **Security:** [radio_player] shows only published players that are not password-protected. Colour and size values are checked before they are used in CSS.
+* **Security:** The title lookup (Fetch From URL) asks only for the title addresses of a saved stream. .pls and .m3u8 uploads must be real playlists.
+* **Security:** Permission checks in the Codestar framework: settings, icon list, select search and backups.
+* **Privacy:** The dashboard makes no request to bPlugins servers and loads no Google Fonts. Images are local files.
+* **Performance:** Player scripts and styles load only on pages that show a player.
+* **Fix:** [radio_player] uses the "Fetch From URL" setting, several [stream] players work on one page, and [stream] shows no PHP 8.1+ notice.
+* **Update:** Plyr 3.8.5, React Router 7.18.7 and Immer 11.2.14.
+* **Tweak:** All texts use the "streamcast" text domain. The readme lists the bundled libraries and external services. Requires WordPress 6.3 and PHP 7.1.
 
 = 2.4.7 - 27 October 2026 =
 * **Security:** Completed the SSRF fix from 2.4.6 (CVE-2026-62030).
