@@ -43,7 +43,7 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Field_button_set' ) ) {
             $checked = ( in_array( $key, $value ) || ( empty( $value ) && empty( $key ) ) ) ? ' checked' : '';
 
             echo '<div class="streamcast-csf--sibling streamcast-csf--button'. esc_attr( $active ) .'">';
-            echo '<input type="'. esc_attr( $type ) .'" name="'. esc_attr( $this->field_name( $extra ) ) .'" value="'. esc_attr( $key ) .'"'. $this->field_attributes() . esc_attr( $checked ) .'/>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            echo wp_kses( '<input type="'. esc_attr( $type ) .'" name="'. esc_attr( $this->field_name( $extra ) ) .'" value="'. esc_attr( $key ) .'"'. $this->field_attributes() . esc_attr( $checked ) .'/>', self::allowed_html() );
             echo wp_kses_post( $option );
             echo '</div>';
 

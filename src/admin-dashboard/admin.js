@@ -1,3 +1,4 @@
+import '@wordpress/core-data'; // Loads the core data store the Our Plugins tab reads (needed on WordPress 6.3-6.x).
 import { createRoot } from 'react-dom/client';
 
 import './admin.scss';

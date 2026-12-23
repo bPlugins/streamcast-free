@@ -56,7 +56,7 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 				'type' => 'text',
 				'dependency' => array('opt-radio', 'any', 'echoStream,auroraPlay,wooden'),
 				'title' => __('Stream URL', 'streamcast'),
-				'desc' => 'Enter a stream url. <br/><i>Important</i><li>If your site is secured ( https://) then the stream url must be secure (https://)</li> ',
+				'desc' => __('Enter a stream URL.', 'streamcast') . '<br/><i>' . __('Important', 'streamcast') . '</i><li>' . __('If your site is secured (https://), the stream URL must be secure (https://) too.', 'streamcast') . '</li>',
 				'button_title' => __('Select a .pls file', 'streamcast'),
 				'remove_title' => __('Remove pls', 'streamcast'),
 				'placeholder' => 'https://',

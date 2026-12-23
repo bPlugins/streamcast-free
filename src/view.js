@@ -2,7 +2,6 @@
 import { createRoot } from 'react-dom/client';
 
 import './style.scss';
-import Style from './Components/Common/Style';
 import StreamCast from './Components/Frontend/StreamCast';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,13 +10,20 @@ document.addEventListener('DOMContentLoaded', () => {
 		if (!streamCastBlockEl.dataset.attributes) {
 			return;
 		}
-		const attributes = JSON.parse(streamCastBlockEl.dataset.attributes);
+		let attributes;
+		try {
+			attributes = JSON.parse(streamCastBlockEl.dataset.attributes);
+		} catch (error) {
+			return;
+		}
+		if (!attributes || typeof attributes !== 'object') {
+			return;
+		}
 
-		createRoot(streamCastBlockEl).render(<>
-			<Style attributes={attributes} id={streamCastBlockEl.id} />
-
+		// StreamCast prints the player's styles itself.
+		createRoot(streamCastBlockEl).render(
 			<StreamCast attributes={attributes} id={streamCastBlockEl.id} postId={Number(streamCastBlockEl.dataset.postId) || 0} />
-		</>);
+		);
 
 		streamCastBlockEl?.removeAttribute('data-attributes');
 	});

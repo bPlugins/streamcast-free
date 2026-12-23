@@ -23,7 +23,7 @@ const Settings = ({ attributes, setAttributes }) => {
           playerType === "wooden") && (
           <TabPanel
             className="bPlTabPanel"
-            activeClass="activeTab"
+            activeClass="streamcast-active-tab"
             tabs={generalStyleTabs}
             onSelect={tabController}
           >

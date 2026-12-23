@@ -37,13 +37,13 @@ class AJAX {
 	 */
 	public function fetch_stream_data() {
 		// Verify nonce
-		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		$nonce = isset( $_POST['nonce'] ) && is_string( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'streamcast_fetch_nonce' ) ) {
 			wp_send_json_error( 'Invalid nonce', 403 );
 		}
 
 		// Get and validate URL
-		$url = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
+		$url = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
 		if ( empty( $url ) ) {
 			wp_send_json_error( 'Invalid URL', 400 );
 		}
@@ -55,14 +55,15 @@ class AJAX {
 
 		// Visitors may only ask for the exact metadata address of a stream that is saved on this site: in the post
 		// that shows the player, or in a published StreamCast player. People who can edit posts may preview any stream.
-		$post_id  = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
+		$post_id  = isset( $_POST['post_id'] ) && is_scalar( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
 		$is_saved = $this->is_saved_metadata_url( $url, $post_id );
 		if ( ! $is_saved && ! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( 'Invalid URL', 400 );
 		}
 
 		// The metadata of a saved stream is shared by every visitor for a few seconds, so the stream server is not
-		// asked on each page view. There are at most two such addresses per saved stream. Previews are not cached.
+		// asked on each page view; a failed lookup is remembered for a minute. There are at most two such addresses
+		// per saved stream. Previews are not cached.
 		$cache_key = 'streamcast_meta_' . md5( $url );
 		$cached    = $is_saved ? get_transient( $cache_key ) : false;
 		if ( false !== $cached ) {
@@ -75,8 +76,13 @@ class AJAX {
 			'limit_response_size' => 512 * KB_IN_BYTES,
 		) );
 
-		if ( is_wp_error( $response ) ) {
-			wp_send_json_error( 'Unable to fetch stream data', 500 );
+		// Only a 200 answer holds the title; an error page of the stream server is not a station name.
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			if ( $is_saved ) {
+				set_transient( $cache_key, '', MINUTE_IN_SECONDS );
+				wp_send_json_success( '' );
+			}
+			wp_send_json_error( 'Unable to fetch stream data', 502 );
 		}
 
 		$body = wp_remote_retrieve_body( $response );
@@ -149,8 +155,8 @@ class AJAX {
 		$hosts = array();
 		$this->collect_block_bases( parse_blocks( $post->post_content ), $hosts, 0 );
 
-		// [radio_player id="…" url="…"]
-		if ( has_shortcode( $post->post_content, 'radio_player' ) && preg_match_all( '/' . get_shortcode_regex( array( 'radio_player' ) ) . '/', $post->post_content, $matches, PREG_SET_ORDER ) ) {
+		// [radio_player id="…" url="…"] and its prefixed name [streamcast_player]
+		if ( ( has_shortcode( $post->post_content, 'radio_player' ) || has_shortcode( $post->post_content, 'streamcast_player' ) ) && preg_match_all( '/' . get_shortcode_regex( array( 'radio_player', 'streamcast_player' ) ) . '/', $post->post_content, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
 				$atts = shortcode_parse_atts( $match[3] );
 				if ( ! empty( $atts['url'] ) ) {

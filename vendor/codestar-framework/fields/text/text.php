@@ -20,7 +20,7 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Field_text' ) ) {
 
       echo wp_kses_post( $this->field_before() );
 
-      echo '<input type="'. esc_attr( $type ) .'" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .' />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+      echo wp_kses( '<input type="'. esc_attr( $type ) .'" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .' />', self::allowed_html() );
 
       echo wp_kses_post( $this->field_after() );
 

@@ -4,7 +4,7 @@ import './post.scss';
 
 window.streamcastCopyShortcode = id => {
     var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-    var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+    var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .streamcast-tooltip');
     if (!input || !tooltip) {
         return;
     }

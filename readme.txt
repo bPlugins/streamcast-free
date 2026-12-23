@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, freemius, shamim10
 Tags: live stream, icecast, shoutcast, radio player, audio player
 Tested up to: 7.2
-Stable tag: 2.4.10
+Stable tag: 2.4.11
 Requires PHP: 7.1
 Requires at least: 6.3
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -40,7 +40,7 @@ https://www.youtube.com/watch?v=ad_LKLe_YQg
 * **Customizable Skins** – Adjust background colors and styles.  
 * **Cross-Browser Compatible** – Chrome, Firefox, Safari, Edge.  
 * **Lightweight & Fast** – Minimal load, no performance issues.  
-* **Single Station Player** – Designed for one stream per page.  
+* **One Stream per Player** – Each player plays one station; several players can be used on one page.  
 * **Background Color Support** – Personalize using shortcode attributes.
 * **Station Name From the Stream** – The Advanced, Ultimate, EchoStream, AuroraPlay and Wooden players can show the station name the stream sends (Fetch From URL).
 
@@ -66,12 +66,15 @@ Every player type above works in the free plugin. StreamCast Pro is a separate p
 == How to Use ==
 
 ### Add a Simple Player
-Use this shortcode: [stream url="YOUR_STREAM_URL"]
+Use this shortcode: [stream url="YOUR_STREAM_URL"] (or its prefixed name [streamcast_stream url="YOUR_STREAM_URL"])
 
 ### Add a Background Color
 [stream url="YOUR_STREAM_URL" background="#333333"]
 
-Supports color names or hex values.
+Supports hex values (for example #333333).
+
+### Show a Saved Player
+Each player you save under StreamCast has its own shortcode, shown on its edit screen: [streamcast_player id="123"]. The older name [radio_player id="123"] keeps working.
 
 
 Or use the **Gutenberg StreamCast Block** for a visual setup.
@@ -167,8 +170,8 @@ Check the protocols.
 If your website is **HTTPS** and your stream is **HTTP**, the browser will block it.  
 Use matching protocols (HTTPS → HTTPS).
 
-= The second player is not showing like the first one. Why? =  
-Multiple players on a single page are not supported.
+= Can I show more than one player on a page? =
+Yes. Several players (blocks or shortcodes) can be used on the same page; each one plays its own stream.
 
 = Does StreamCast show live track or song information? =
 
@@ -191,7 +194,7 @@ Pro licenses are based on the plan you purchase.
 
 = Does StreamCast affect website performance? =
 
-StreamCast is lightweight. Its scripts and styles load only on pages that show a player. On those pages the visitor's browser connects to the radio stream address you enter and, when "Fetch From URL" is on, to your own site (admin-ajax.php) to get the current title. The plugin makes no requests to bPlugins or other sites on your visitors' pages.
+StreamCast is lightweight. Its scripts and styles load only on pages that show a player. On those pages the visitor's browser connects to the radio stream address you enter when Play is pressed and, when "Fetch From URL" is on, to your own site (admin-ajax.php) to get the current title. The plugin makes no requests to bPlugins or other sites on your visitors' pages.
 
 = What should I do if my stream stops working suddenly? =
 
@@ -231,7 +234,9 @@ Please report security bugs found in the source code of the StreamCast plugin th
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is available on GitHub: https://github.com/bPlugins/streamcast-free (release tag `v2.4.10`: https://github.com/bPlugins/streamcast-free/tree/v2.4.10).
+The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is available on GitHub: https://github.com/bPlugins/streamcast-free (release tag `v2.4.11`: https://github.com/bPlugins/streamcast-free/tree/v2.4.11).
+
+Release 2.4.10 on WordPress.org is built from tag v2.4.10 (8439f35); the GitHub release zip was replaced on 13 December 2026. Earlier releases are tagged v2.4.9 (0e38564), v2.4.8 (4a58ede) and v2.4.7 (5c0be7a; the 2.4.7 readme on WordPress.org lacks one full stop in the description).
 
 How to build it:
 
@@ -241,7 +246,7 @@ How to build it:
 
 == External Services ==
 
-When a visitor plays a stream, the player connects to the radio stream address that you enter in the plugin settings (for example your Shoutcast or Icecast server). That server then receives the visitor's IP address and browser details, as with any audio stream. When "Fetch From URL" is on for a player, each page view of that player asks your own site for the current title, and your site's server (not the visitor's browser) requests `/currentsong` or `/status-json.xsl` from the stream host saved in that player. The answer is cached for 20 seconds. Visitors can only ask for these two addresses of a stream saved in a published post or player; public hosts only are contacted, and only the song and station title is kept. With "Fetch From URL" off (the default) no such request is made.
+When a visitor presses Play, the player connects to the radio stream address that you enter in the plugin settings (for example your Shoutcast or Icecast server); a .pls playlist is also read only then. Nothing is requested from the stream host when the page loads. That server then receives the visitor's IP address and browser details, as with any audio stream. When "Fetch From URL" is on for a player, each page view of that player asks your own site for the current title, and your site's server (not the visitor's browser) requests `/currentsong` or `/status-json.xsl` from the stream host saved in that player. A title is cached for 20 seconds and a failed lookup for one minute; only answers with status 200 are used. Visitors can only ask for these two addresses of a stream saved in a published post or player; public hosts only are contacted, and only the song and station title is kept. People who can edit posts can also preview the title of any public stream from the block editor while they set up a player. With "Fetch From URL" off (the default) no such request is made.
 
 Apart from the stream you enter, this plugin connects to the following services:
 
@@ -269,13 +274,14 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 = Codestar Framework (Premium edition) 2.3.1 =
 
-* **Source:** [http://codestarframework.com/](http://codestarframework.com/)
+* **Source:** [https://codestarframework.com/](https://codestarframework.com/) (the Premium edition, bought and licensed by bPlugins)
 * **GitHub:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
-* **License:** GPLv2 or later – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md). The Premium edition is released under the same GPL license.
-* **Includes:** flatpickr 4.6.9 (MIT, https://github.com/flatpickr/flatpickr) for the date fields, in `vendor/codestar-framework/assets/js/`.
-* **Purpose:** Provides the options framework for the plugin's settings and shortcode generator (version 2.3.1, bundled in `vendor/codestar-framework`; unused views, samples, link field and language files were removed).
+* **License:** GPLv2 – `vendor/codestar-framework/LICENSE.txt` (Codestar allows the Premium edition in free WordPress.org plugins)
+* **Includes:** jQuery serializeObject (MIT) in `vendor/codestar-framework/assets/js/plugins.js`.
+* **Purpose:** The player meta box. Only the Admin Options and Metabox parts are included; the other Premium parts (customizer, menus, profile, taxonomy, widget, comment, shortcode generator) were removed because this plugin does not use them.
+* **Changes made by bPlugins:** capability and option-name checks on its AJAX actions, output escaped where it is printed, form values sanitized as they are read, no fonts or scripts loaded from CDNs or Google, and the plugin's own text domain (streamcast). Font Awesome, the icon picker, the flatpickr date picker and the deprecated Chosen library were removed; the few icons it shows use WordPress's Dashicons.
 
-= Freemius SDK 2.13.4 =
+= Freemius SDK 2.13.5 =
 
 * **Source:** [https://freemius.com/](https://freemius.com/)
 * **GitHub:** [https://github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
@@ -286,18 +292,13 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 * **Source / GitHub:** https://github.com/sampotts/plyr
 * **License:** MIT – https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* **Purpose:** Audio controls for the Standard player's "B Circle" skin and the [stream] shortcode. Bundled unmodified inside `public/js/streamcast-final.js`; its icons and blank video load from `assets/vendor/plyr/` in the plugin, not from cdn.plyr.io.
-
-= Font Awesome =
-
-* **Source / GitHub:** https://github.com/FortAwesome/Font-Awesome
-* **License:** Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT – https://fontawesome.com/license/free
-* **Purpose:** Icons in the admin screens (bundled locally).
+* **Purpose:** Audio controls for the Standard player's "B Circle" skin and the [stream] shortcode. The script is bundled unmodified inside `public/js/streamcast-final.js` and its stylesheet unmodified as `assets/vendor/plyr/plyr.css`; its icons and blank video load from `assets/vendor/plyr/` in the plugin, not from cdn.plyr.io.
+* **Note:** Plyr now receives security updates only. The other player types already use the browser's own audio element; a move away from Plyr is planned.
 
 = Other JavaScript libraries (compiled into build/) =
 
-* **Immer 11.2.14** (MIT) – https://github.com/immerjs/immer
-* **React Router 7.18.7** (MIT) – https://github.com/remix-run/react-router
+* **Immer 11.2.16** (MIT) – https://github.com/immerjs/immer
+* **React Router 7.18.8** (MIT) – https://github.com/remix-run/react-router
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools (version 2.3.0)
@@ -318,6 +319,16 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 == Changelog ==
 
+= 2.4.11 - 23 December 2026 =
+* **Security:** Block and shortcode colours and widths accept only real colour and size values. Player data is encoded safely, so a quote in a station name no longer stops the players. The title lookup rejects malformed requests, uses only 200 answers and remembers failed lookups for a minute.
+* **Security:** The bundled Codestar framework escapes its output and reads form data safely. Its unused parts (Font Awesome, flatpickr, Chosen and unused option types) are removed.
+* **Privacy:** The B Circle skin, [stream] and .pls playlists connect to the stream only when Play is pressed.
+* **Changed:** Freemius opens its opt-in page only on the first activation and shows its notice only on the Plugins and StreamCast screens.
+* **Changed:** New shortcode names [streamcast_player] and [streamcast_stream]. [radio_player] and [stream] keep working.
+* **Removed:** The bundled background image with a radio brand logo, the crown icons, unused code and styles, and a duplicate old Plyr stylesheet.
+* **Fix:** Several Ultimate and B Circle players work on one page, B Circle stops downloading when paused, Ultimate adds the port to the right place, EchoStream text stays readable on the default background, and the Our Plugins tab works on WordPress 6.3.
+* **Update:** Freemius 2.13.5, Immer 11.2.16 and React Router 7.18.8. All texts can be translated.
+
 = 2.4.10 - 14 December 2026 =
 * **Removed:** The Muses Radio Player and its skins: their licence does not allow them in a GPL plugin, and part of the code was obfuscated. Standard players that used a Muses skin now use the new Classic skin; saved settings are kept.
 * **Removed:** Pro-only code from the free player (extra Ultimate themes, images, per-element colours, typography, position, auto play and volume). A player saved with Pro settings shows the free look and keeps its settings.
@@ -331,6 +342,12 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **Fix:** [radio_player] uses the "Fetch From URL" setting, several [stream] players work on one page, and [stream] shows no PHP 8.1+ notice.
 * **Update:** Plyr 3.8.5, React Router 7.18.7 and Immer 11.2.14.
 * **Tweak:** All texts use the "streamcast" text domain. The readme lists the bundled libraries and external services. Requires WordPress 6.3 and PHP 7.1.
+
+= 2.4.9 - 2 December 2026 =
+* **Changed:** The Black Friday promotion banner and the Plugins page link point to the sale page.
+
+= 2.4.8 - 17 November 2026 =
+* **Added:** A Black Friday promotion banner and campaign notices (removed in 2.4.10).
 
 = 2.4.7 - 27 October 2026 =
 * **Security:** Completed the SSRF fix from 2.4.6 (CVE-2026-62030).
@@ -421,8 +438,6 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 = 2.1.6 - 1 May 2023 =
 * Added support for normal stream on ultimate player
-
-= 2.1.6 - 22 Oct 2022 =
 * Minor fixes
 
 = 2.1.4 =

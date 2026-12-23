@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { produce } from "immer";
 import Minimal from "../Components/Common/Players/Minimal";
 import Standard from "../Components/Common/Players/Standard";
@@ -41,6 +42,7 @@ export const renderPlayer = (
       return (
         <Ultimate
           attributes={attributes}
+          id={id}
           fetchedStationName={fetchedStationName}
         />
       );
@@ -66,7 +68,7 @@ export const renderPlayer = (
         />
       );
     default:
-      return <p>Please select a player type in settings!</p>;
+      return <p>{__("Please select a player type in settings!", "streamcast")}</p>;
   }
 };
 

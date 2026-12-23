@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { playerTypeOptions } from '../../../../utils/options';
 import { playerTypeSwitch } from '../../../../utils/functions'; 
-import Notice from '../../../../../../bpl-tools/Components/Notice';
+import ProNotice from '../ProNotice';
 
 const SettingsXEchoStream = ({ setAttributes, attributes }) => {
     const { radioPlayer, radioStyles } = attributes;
@@ -32,22 +32,19 @@ const SettingsXEchoStream = ({ setAttributes, attributes }) => {
                 onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "stationName") })}
             />
             <ToggleControl
-                className='mt20'
                 label={__('Fetch From URL', 'streamcast')}
                 checked={fetchNameFromUrl}
                 onChange={(e) => setAttributes({ radioPlayer: updateData(radioPlayer, e, "fetchNameFromUrl") })}
-                help="If name can't access then will use the given station name"
+                help={__("If the station name cannot be read from the URL, the station name above is used.", "streamcast")}
             />
 
             <TextControl
-                className="mt10"
                 label={__("Artist/FM Name*", "streamcast")}
                 value={welcomeMessage}
                 onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "welcomeMessage") })}
             />
 
             <RangeControl
-                className='mt10'
                 label={__("Blur", "streamcast")}
                 value={blur}
                 onChange={(value) => setAttributes({ radioStyles: updateData(radioStyles, value, "echoStream", "blur") })}
@@ -56,9 +53,9 @@ const SettingsXEchoStream = ({ setAttributes, attributes }) => {
                 step={1}
             />
 
-            <Notice status='premium' isIcon={true}>
+            <ProNotice>
                 {__('Your own background image, colours for each part of the player and typography are available in StreamCast Pro.', 'streamcast')}
-            </Notice>
+            </ProNotice>
 
              
         </>

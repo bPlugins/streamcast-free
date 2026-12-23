@@ -10,9 +10,8 @@ export const dashboardInfo = ( info ) => {
 
 	return {
 		name: 'StreamCast',
-		displayName: 'StreamCast - Live Radio Streaming Player',
-		description:
-			'A simple, accessible, user-friendly and fully customizable radio player for WordPress. You can play iceCast, Shoutcast, Radionomy, Radiojar, RadioCo Live stream in WordPress website using shortcode.',
+		displayName: __( 'StreamCast - Live Radio Streaming Player', 'streamcast' ),
+		description: __( 'A simple, accessible, user-friendly and fully customizable radio player for WordPress. You can play iceCast, Shoutcast, Radionomy, Radiojar, RadioCo Live stream in WordPress website using shortcode.', 'streamcast' ),
 		slug,
 		version,
 		adminUrl,
@@ -35,7 +34,7 @@ export const dashboardInfo = ( info ) => {
 			public_key: 'pk_a19d159db561c020210345da466f1',
 		},
 		startButton: {
-			label: 'Start Now',
+			label: __( 'Start Now', 'streamcast' ),
 			url: `post-new.php?post_type=streamcast`,
 		},
 	};
@@ -44,56 +43,70 @@ export const dashboardInfo = ( info ) => {
 export const welcomeInfo = ( adminUrl ) => {
 	const base = adminUrl ? adminUrl.replace( /\/+$/, '' ) : '';
 	return {
-		keywords: [ 'Radio', 'Live', 'Stream', 'Shoutcast', 'Icecast' ],
-		keywordsLabel: 'Features',
+		keywords: [ __( 'Radio', 'streamcast' ), __( 'Live', 'streamcast' ), __( 'Stream', 'streamcast' ), 'Shoutcast', 'Icecast' ],
+		keywordsLabel: __( 'Features', 'streamcast' ),
 		gettingStarted: {
 			tabs: [
 				{
 					key: 'gutenberg',
-					label: 'Gutenberg',
+					label: __( 'Gutenberg', 'streamcast' ),
 					icon: gutenbergTabIcon,
 					steps: [
 						{
 							num: 1,
-							title: 'Add the StreamCast Block',
-							body: 'Open the block editor on any page or post. Click the <strong>+</strong> icon in the top-left corner or type <strong>/StreamCast</strong> to find and insert the StreamCast Block.',
+							title: __( 'Add the StreamCast Block', 'streamcast' ),
+							body: __( 'Open the block editor on any page or post. Click the <strong>+</strong> icon in the top-left corner or type <strong>/StreamCast</strong> to find and insert the StreamCast Block.', 'streamcast' ),
 							link: {
 								url: `${ base }/post-new.php?post_type=page`,
-								label: 'Open Editor',
+								label: __( 'Open Editor', 'streamcast' ),
 							},
 						},
 						{
 							num: 2,
-							title: 'Configure Block Settings',
-							body: 'Select the block to open settings in the sidebar. Enter your live stream URL, select stream provider, skin, custom colors, and artwork.',
+							title: __( 'Configure Block Settings', 'streamcast' ),
+							body: __( 'Select the block to open settings in the sidebar. Enter your live stream URL, then choose the stream provider, skin, width and colours.', 'streamcast' ),
 						},
 						{
 							num: 3,
-							title: 'Publish Page',
-							body: 'Publish the page when ready. Your visitors can now play your live radio stream directly from your site.',
+							title: __( 'Publish Page', 'streamcast' ),
+							body: __( 'Publish the page when ready. Your visitors can now play your live radio stream directly from your site.', 'streamcast' ),
 						},
 					],
 				},
 				{
 					key: 'shortcode',
-					label: 'ShortCode',
+					label: __( 'ShortCode', 'streamcast' ),
 					icon: shortcodeTabIcon,
 					steps: [
 						{
 							num: 1,
-							title: 'Copy StreamCast Shortcode',
-							body: 'You can use the shortcode anywhere on your site: <code>[stream url="YOUR_STREAM_URL"]</code>. Customize options like background color by adding attributes.',
+							title: __( 'Copy StreamCast Shortcode', 'streamcast' ),
+							body: __( 'You can use the shortcode anywhere on your site: <code>[stream url="YOUR_STREAM_URL"]</code>. Customize options like background color by adding attributes.', 'streamcast' ),
 						},
 						{
 							num: 2,
-							title: 'Paste Shortcode',
-							body: 'Paste the shortcode into any post, page, widget, or page builder template.',
+							title: __( 'Paste Shortcode', 'streamcast' ),
+							body: __( 'Paste the shortcode into any post, page, widget, or page builder template.', 'streamcast' ),
 						},
 					],
 				},
 			],
 		},
 		changelogs: [
+			{
+				version: '2.4.11 - 23 December 2026',
+				type: 'Fix',
+				list: [
+					'<strong>Security:</strong> Block and shortcode colours and widths accept only real colour and size values. Player data is encoded safely, so a quote in a station name no longer stops the players. The title lookup rejects malformed requests, uses only 200 answers and remembers failed lookups for a minute.',
+					'<strong>Security:</strong> The bundled Codestar framework escapes its output and reads form data safely. Its unused parts (Font Awesome, flatpickr, Chosen and unused option types) are removed.',
+					'<strong>Privacy:</strong> The B Circle skin, [stream] and .pls playlists connect to the stream only when Play is pressed.',
+					'<strong>Changed:</strong> Freemius opens its opt-in page only on the first activation and shows its notice only on the Plugins and StreamCast screens.',
+					'<strong>Changed:</strong> New shortcode names [streamcast_player] and [streamcast_stream]. [radio_player] and [stream] keep working.',
+					'<strong>Removed:</strong> The bundled background image with a radio brand logo, the crown icons, unused code and styles, and a duplicate old Plyr stylesheet.',
+					'<strong>Fix:</strong> Several Ultimate and B Circle players work on one page, B Circle stops downloading when paused, Ultimate adds the port to the right place, EchoStream text stays readable on the default background, and the Our Plugins tab works on WordPress 6.3.',
+					'<strong>Update:</strong> Freemius 2.13.5, Immer 11.2.16 and React Router 7.18.8. All texts can be translated.',
+				],
+			},
 			{
 				version: '2.4.10 - 14 December 2026',
 				type: 'Fix',
@@ -114,7 +127,7 @@ export const welcomeInfo = ( adminUrl ) => {
 			},
 		],
 		changelogsLimit: 1,
-		changelogsReadMoreLabel: 'View More Changelogs',
+		changelogsReadMoreLabel: __( 'View More Changelogs', 'streamcast' ),
 		proFeatures: [
 			__(
 				'More Ultimate player themes: Bittersweet and Lightsea Green.',
@@ -166,73 +179,73 @@ export const compareCta = {
 };
 
 export const demoInfo = {
-	allInOneLabel: 'See All Demos',
+	allInOneLabel: __( 'See All Demos', 'streamcast' ),
 	allInOneLink: 'https://wpradioplayer.com/demo/all-radio-player/',
 	demos: [
 		{
 			icon: '',
-			title: 'Minimal Player (Default)',
+			title: __( 'Minimal Player (Default)', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-6-minimal-default/',
 		},
 		{
 			icon: '',
-			title: 'Ultimate Player',
+			title: __( 'Ultimate Player', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-1-ultimate-default/',
 		},
 		{
 			icon: '',
-			title: 'Ultimate Bittersweet Theme (Pro)',
+			title: __( 'Ultimate Bittersweet Theme (Pro)', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-2-ultimate-bittersweet-theme/',
 		},
 		{
 			icon: '',
-			title: 'Ultimate Lightsea Green Theme (Pro)',
+			title: __( 'Ultimate Lightsea Green Theme (Pro)', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-3-ultimate-lightsea-green-theme/',
 		},
 		{
 			icon: '',
-			title: 'Ultimate Custom Color (Pro)',
+			title: __( 'Ultimate Custom Color (Pro)', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-4-ultimate-custom-color/',
 		},
 		{
 			icon: '',
-			title: 'Ultimate Icecast Station',
+			title: __( 'Ultimate Icecast Station', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-5-ultimate-icecast-station/',
 		},
 		{
 			icon: '',
-			title: 'Advanced Default',
+			title: __( 'Advanced Default', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-7-advanced-default/',
 		},
 		{
 			icon: '',
-			title: 'Advanced Custom Color & Align Right (Pro)',
+			title: __( 'Advanced Custom Color & Align Right (Pro)', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-8-advanced-custom-color-and-align-right/',
 		},
 		{
 			icon: '',
-			title: 'EchoPlayer',
+			title: __( 'EchoPlayer', 'streamcast' ),
 			description: '',
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-13/',
 		},
 		{
 			icon: '',
-			title: 'AuroraPlay',
+			title: __( 'AuroraPlay', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-14-aurora-play/',
 		},
 		{
 			icon: '',
-			title: 'Wooden Player',
+			title: __( 'Wooden Player', 'streamcast' ),
 			type: 'iframe',
 			url: 'https://wpradioplayer.com/demo/demo-15-wooden-player/',
 		},
@@ -245,7 +258,7 @@ export const pricingInfo = {
 	planId: 10492,
 	licenses: [ 1, 3, null ],
 	button: {
-		label: 'Buy Now ➜',
+		label: __( 'Buy Now ➜', 'streamcast' ),
 	},
 	featured: {
 		selected: 3, // choose from licenses item
@@ -263,60 +276,60 @@ export const productInfo = {
 		{
 			id: '10491',
 			name: 'free',
-			title: 'Free',
+			title: __( 'Free', 'streamcast' ),
 			description: null,
 			features: [
 				{
-					title: 'Standard Stream Support (SHOUTcast, Icecast, Other)',
+					title: __( 'Standard Stream Support (SHOUTcast, Icecast, Other)', 'streamcast' ),
 				},
 				{
-					title: 'Gutenberg Block Support',
+					title: __( 'Gutenberg Block Support', 'streamcast' ),
 				},
 				{
-					title: 'ShortCode to use StreamCast anywhere',
+					title: __( 'ShortCode to use StreamCast anywhere', 'streamcast' ),
 				},
 				{
-					title: 'Minimal Player',
+					title: __( 'Minimal Player', 'streamcast' ),
 				},
 				{
-					title: 'Standard Player (Classic and B Circle skins)',
+					title: __( 'Standard Player (Classic and B Circle skins)', 'streamcast' ),
 				},
 				{
-					title: 'Advanced Player',
+					title: __( 'Advanced Player', 'streamcast' ),
 				},
 				{
-					title: 'Ultimate Player',
+					title: __( 'Ultimate Player', 'streamcast' ),
 				},
 				{
-					title: 'AuroraPlay',
+					title: __( 'AuroraPlay', 'streamcast' ),
 				},
 				{
-					title: 'EchoStream Player',
+					title: __( 'EchoStream Player', 'streamcast' ),
 				},
 				{
-					title: 'Wooden Player',
+					title: __( 'Wooden Player', 'streamcast' ),
 				},
 				{
-					title: 'Fetch Station Name from URL',
+					title: __( 'Fetch Station Name from URL', 'streamcast' ),
 				},
 				{
-					title: 'Full Metadata Fetching (Artist &amp; Track Name)',
+					title: __( 'Full Metadata Fetching (Artist &amp; Track Name)', 'streamcast' ),
 				},
 				{
-					title: 'Audio Visualizer',
+					title: __( 'Audio Visualizer', 'streamcast' ),
 				},
 				{
-					title: 'Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)',
+					title: __( 'Background Color (AuroraPlay, Wooden; Advanced via the shortcode background attribute)', 'streamcast' ),
 				},
 				{
-					title: 'Responsive Player Layouts',
+					title: __( 'Responsive Player Layouts', 'streamcast' ),
 				},
 			],
 		},
 		{
 			id: '10492',
 			name: 'pro',
-			title: 'Pro',
+			title: __( 'Pro', 'streamcast' ),
 			description: '',
 			pricing: [
 				{
@@ -346,110 +359,110 @@ export const productInfo = {
 			],
 			features: [
 				{
-					title: 'Standard Stream Support (SHOUTcast, Icecast, Other)',
+					title: __( 'Standard Stream Support (SHOUTcast, Icecast, Other)', 'streamcast' ),
 				},
 				{
-					title: 'Gutenberg Block Support',
+					title: __( 'Gutenberg Block Support', 'streamcast' ),
 				},
 				{
-					title: 'ShortCode to use StreamCast anywhere',
+					title: __( 'ShortCode to use StreamCast anywhere', 'streamcast' ),
 				},
 				{
-					title: 'Minimal Player',
+					title: __( 'Minimal Player', 'streamcast' ),
 				},
 				{
-					title: 'Standard Player (80+ Radio Skins)',
+					title: __( 'Standard Player (80+ Radio Skins)', 'streamcast' ),
 				},
 				{
-					title: 'Advanced Player',
+					title: __( 'Advanced Player', 'streamcast' ),
 				},
 				{
-					title: 'Ultimate Player',
+					title: __( 'Ultimate Player', 'streamcast' ),
 				},
 				{
-					title: 'AuroraPlay',
+					title: __( 'AuroraPlay', 'streamcast' ),
 				},
 				{
-					title: 'EchoStream Player',
+					title: __( 'EchoStream Player', 'streamcast' ),
 				},
 				{
-					title: 'Wooden Player',
+					title: __( 'Wooden Player', 'streamcast' ),
 				},
 				{
-					title: 'Responsive Player Layouts',
+					title: __( 'Responsive Player Layouts', 'streamcast' ),
 				},
 				{
-					title: 'Player Position (Left, Center, Right)',
+					title: __( 'Player Position (Left, Center, Right)', 'streamcast' ),
 				},
 				{
-					title: 'Auto Play &amp; Initial Volume Control',
+					title: __( 'Auto Play &amp; Initial Volume Control', 'streamcast' ),
 				},
 				{
-					title: 'Fetch Station Name from URL',
+					title: __( 'Fetch Station Name from URL', 'streamcast' ),
 				},
 				{
-					title: 'Full Metadata Fetching (Artist &amp; Track Name)',
+					title: __( 'Full Metadata Fetching (Artist &amp; Track Name)', 'streamcast' ),
 				},
 				{
-					title: 'Custom Artwork Image (94x94 px)',
+					title: __( 'Custom Artwork Image (94x94 px)', 'streamcast' ),
 				},
 				{
-					title: 'Show/Hide Play Time',
+					title: __( 'Show/Hide Play Time', 'streamcast' ),
 				},
 				{
-					title: 'Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)',
+					title: __( 'Background Color (AuroraPlay, Wooden; Advanced via the shortcode background attribute)', 'streamcast' ),
 				},
 				{
-					title: 'Background Color Picker for the Advanced Player',
+					title: __( 'Background Color Picker for the Advanced Player', 'streamcast' ),
 				},
 				{
-					title: 'Background Image Support',
+					title: __( 'Background Image Support', 'streamcast' ),
 				},
 				{
-					title: 'Custom Branding (Poster Image)',
+					title: __( 'Custom Branding (Poster Image)', 'streamcast' ),
 				},
 				{
-					title: 'Audio Visualizer',
+					title: __( 'Audio Visualizer', 'streamcast' ),
 				},
 				{
-					title: 'More Ultimate Themes (Bittersweet, Lightsea Green)',
+					title: __( 'More Ultimate Themes (Bittersweet, Lightsea Green)', 'streamcast' ),
 				},
 				{
-					title: 'Custom Color Overlays (Visualizer &amp; Buttons)',
+					title: __( 'Custom Color Overlays (Visualizer &amp; Buttons)', 'streamcast' ),
 				},
 				{
-					title: 'Advanced Color Control for UI Elements',
+					title: __( 'Advanced Color Control for UI Elements', 'streamcast' ),
 				},
 				{
-					title: 'Hover Background Colors &amp; Styles',
+					title: __( 'Hover Background Colors &amp; Styles', 'streamcast' ),
 				},
 				{
-					title: 'Typography Control (Station Name &amp; Artist Name)',
+					title: __( 'Typography Control (Station Name &amp; Artist Name)', 'streamcast' ),
 				},
 				{
-					title: 'Station Name Typography (Font Control)',
+					title: __( 'Station Name Typography (Font Control)', 'streamcast' ),
 				},
 				{
-					title: 'Timestamp Typography &amp; Color',
+					title: __( 'Timestamp Typography &amp; Color', 'streamcast' ),
 				},
 				{
-					title: 'Vintage Textures &amp; Custom Premium Textures',
+					title: __( 'Vintage Textures &amp; Custom Premium Textures', 'streamcast' ),
 				},
 				{
-					title: 'Player Metadata &amp; Timestamp Styling',
+					title: __( 'Player Metadata &amp; Timestamp Styling', 'streamcast' ),
 				},
 				{
-					title: 'Hover Effects',
+					title: __( 'Hover Effects', 'streamcast' ),
 				},
 				{
-					title: 'Priority Expert Support',
+					title: __( 'Priority Expert Support', 'streamcast' ),
 				},
 			],
 		},
 		{
 			id: '13418',
 			name: 'proplus',
-			title: 'Pro +',
+			title: __( 'Pro +', 'streamcast' ),
 			description: null,
 			pricing: [
 				{
@@ -461,111 +474,111 @@ export const productInfo = {
 			],
 			features: [
 				{
-					title: 'Standard Stream Support (SHOUTcast, Icecast, Other)',
+					title: __( 'Standard Stream Support (SHOUTcast, Icecast, Other)', 'streamcast' ),
 				},
 				{
-					title: 'Gutenberg Block Support',
+					title: __( 'Gutenberg Block Support', 'streamcast' ),
 				},
 				{
-					title: 'ShortCode to use StreamCast anywhere',
+					title: __( 'ShortCode to use StreamCast anywhere', 'streamcast' ),
 				},
 				{
-					title: 'Minimal Player',
+					title: __( 'Minimal Player', 'streamcast' ),
 				},
 				{
-					title: 'Standard Player (80+ Radio Skins)',
+					title: __( 'Standard Player (80+ Radio Skins)', 'streamcast' ),
 				},
 				{
-					title: 'Advanced Player',
+					title: __( 'Advanced Player', 'streamcast' ),
 				},
 				{
-					title: 'Ultimate Player',
+					title: __( 'Ultimate Player', 'streamcast' ),
 				},
 				{
-					title: 'AuroraPlay',
+					title: __( 'AuroraPlay', 'streamcast' ),
 				},
 				{
-					title: 'EchoStream Player',
+					title: __( 'EchoStream Player', 'streamcast' ),
 				},
 				{
-					title: 'Wooden Player',
+					title: __( 'Wooden Player', 'streamcast' ),
 				},
 				{
-					title: 'Responsive Player Layouts',
+					title: __( 'Responsive Player Layouts', 'streamcast' ),
 				},
 				{
-					title: 'Player Position (Left, Center, Right)',
+					title: __( 'Player Position (Left, Center, Right)', 'streamcast' ),
 				},
 				{
-					title: 'Auto Play &amp; Initial Volume Control',
+					title: __( 'Auto Play &amp; Initial Volume Control', 'streamcast' ),
 				},
 				{
-					title: 'Fetch Station Name from URL',
+					title: __( 'Fetch Station Name from URL', 'streamcast' ),
 				},
 				{
-					title: 'Full Metadata Fetching (Artist &amp; Track Name)',
+					title: __( 'Full Metadata Fetching (Artist &amp; Track Name)', 'streamcast' ),
 				},
 				{
-					title: 'Custom Artwork Image (94x94 px)',
+					title: __( 'Custom Artwork Image (94x94 px)', 'streamcast' ),
 				},
 				{
-					title: 'Show/Hide Play Time',
+					title: __( 'Show/Hide Play Time', 'streamcast' ),
 				},
 				{
-					title: 'Background Color (EchoStream, AuroraPlay, Wooden and the shortcode background attribute)',
+					title: __( 'Background Color (AuroraPlay, Wooden; Advanced via the shortcode background attribute)', 'streamcast' ),
 				},
 				{
-					title: 'Background Color Picker for the Advanced Player',
+					title: __( 'Background Color Picker for the Advanced Player', 'streamcast' ),
 				},
 				{
-					title: 'Background Image Support',
+					title: __( 'Background Image Support', 'streamcast' ),
 				},
 				{
-					title: 'Custom Branding (Poster Image)',
+					title: __( 'Custom Branding (Poster Image)', 'streamcast' ),
 				},
 				{
-					title: 'Audio Visualizer',
+					title: __( 'Audio Visualizer', 'streamcast' ),
 				},
 				{
-					title: 'More Ultimate Themes (Bittersweet, Lightsea Green)',
+					title: __( 'More Ultimate Themes (Bittersweet, Lightsea Green)', 'streamcast' ),
 				},
 				{
-					title: 'Custom Color Overlays (Visualizer &amp; Buttons)',
+					title: __( 'Custom Color Overlays (Visualizer &amp; Buttons)', 'streamcast' ),
 				},
 				{
-					title: 'Advanced Color Control for UI Elements',
+					title: __( 'Advanced Color Control for UI Elements', 'streamcast' ),
 				},
 				{
-					title: 'Hover Background Colors &amp; Styles',
+					title: __( 'Hover Background Colors &amp; Styles', 'streamcast' ),
 				},
 				{
-					title: 'Typography Control (Station Name &amp; Artist Name)',
+					title: __( 'Typography Control (Station Name &amp; Artist Name)', 'streamcast' ),
 				},
 				{
-					title: 'Station Name Typography (Font Control)',
+					title: __( 'Station Name Typography (Font Control)', 'streamcast' ),
 				},
 				{
-					title: 'Timestamp Typography &amp; Color',
+					title: __( 'Timestamp Typography &amp; Color', 'streamcast' ),
 				},
 				{
-					title: 'Vintage Textures &amp; Custom Premium Textures',
+					title: __( 'Vintage Textures &amp; Custom Premium Textures', 'streamcast' ),
 				},
 				{
-					title: 'Player Metadata &amp; Timestamp Styling',
+					title: __( 'Player Metadata &amp; Timestamp Styling', 'streamcast' ),
 				},
 				{
-					title: 'Hover Effects',
+					title: __( 'Hover Effects', 'streamcast' ),
 				},
 				{
-					title: 'Priority Expert Support',
+					title: __( 'Priority Expert Support', 'streamcast' ),
 				},
 			],
 		},
 		{
 			id: '13419',
 			name: 'developer',
-			title: 'Developer',
-			description: 'Description text goes here.',
+			title: __( 'Developer', 'streamcast' ),
+			description: __( 'Description text goes here.', 'streamcast' ),
 			pricing: [
 				{
 					licenses: null,
@@ -576,25 +589,25 @@ export const productInfo = {
 			],
 			features: [
 				{
-					title: 'Standard Stream Support (SHOUTcast, Icecast, Other)',
+					title: __( 'Standard Stream Support (SHOUTcast, Icecast, Other)', 'streamcast' ),
 				},
 				{
-					title: 'Gutenberg Block Support',
+					title: __( 'Gutenberg Block Support', 'streamcast' ),
 				},
 				{
-					title: 'ShortCode to use StreamCast anywhere',
+					title: __( 'ShortCode to use StreamCast anywhere', 'streamcast' ),
 				},
 				{
-					title: 'Minimal Player',
+					title: __( 'Minimal Player', 'streamcast' ),
 				},
 				{
-					title: 'Standard Player (80+ Radio Skins)',
+					title: __( 'Standard Player (80+ Radio Skins)', 'streamcast' ),
 				},
 				{
-					title: 'Advanced Player',
+					title: __( 'Advanced Player', 'streamcast' ),
 				},
 				{
-					title: 'Ultimate Player',
+					title: __( 'Ultimate Player', 'streamcast' ),
 				},
 			],
 		},

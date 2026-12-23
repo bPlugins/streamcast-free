@@ -10,10 +10,12 @@
 
       if (!text) return;
 
-      const performFeedback = () => {
-        $btn.addClass("copied");
+      const i18n = window.streamcastAdmin || {};
+
+      const performFeedback = (copied = true) => {
+        $btn.toggleClass("copied", copied);
         if ($textSpan.length) {
-          $textSpan.text("Copied!");
+          $textSpan.text(copied ? i18n.copied || "Copied!" : i18n.copyFailed || "Press Ctrl+C to copy");
           setTimeout(() => {
             $btn.removeClass("copied");
             $textSpan.text(originalText);
@@ -26,16 +28,25 @@
         }
       };
 
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(performFeedback);
-      } else {
+      const copyWithInput = () => {
         const tempInput = document.createElement("input");
         tempInput.value = text;
         document.body.appendChild(tempInput);
         tempInput.select();
-        document.execCommand("copy");
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (error) {
+          copied = false;
+        }
         document.body.removeChild(tempInput);
-        performFeedback();
+        performFeedback(copied);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => performFeedback(true), copyWithInput);
+      } else {
+        copyWithInput();
       }
     });
   });

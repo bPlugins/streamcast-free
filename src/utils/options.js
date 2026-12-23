@@ -13,13 +13,13 @@ export const generalStyleTabs = [
 ];
 
 export const playerTypeOptions = [
-    { label: 'Minimal', value: "minimal" },
-    { label: 'Standard', value: "standard" },
-    { label: 'Advanced', value: "advanced" },
-    { label: 'Ultimate', value: "ultimate" },
-    { label: 'EchoStream', value: "echoStream" },
-    { label: 'AuroraPlay', value: "auroraPlay" },
-    { label: 'Wooden', value: "wooden" }
+    { label: __('Minimal', 'streamcast'), value: "minimal" },
+    { label: __('Standard', 'streamcast'), value: "standard" },
+    { label: __('Advanced', 'streamcast'), value: "advanced" },
+    { label: __('Ultimate', 'streamcast'), value: "ultimate" },
+    { label: __('EchoStream', 'streamcast'), value: "echoStream" },
+    { label: __('AuroraPlay', 'streamcast'), value: "auroraPlay" },
+    { label: __('Wooden', 'streamcast'), value: "wooden" }
 ]
 
 // The Muses skins were removed in 2.4.10 (their license does not allow them in a GPL plugin).

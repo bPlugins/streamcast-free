@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 
 import Button from "../../../../../bpl-tools/Components/Button/Button";
-import "../../../../../bpl-tools/ProControls/AdvertiseCard/style.scss";
+import "./ProCard.scss";
 
 // The Pro card at the bottom of the block settings. It names only what StreamCast Pro adds.
 const ProCard = () => (

@@ -4,7 +4,7 @@ import { playerTypeOptions } from '../../../../utils/options';
 import { updateData } from '../../../../../../bpl-tools/utils/functions'; 
 import { Tab } from '../../../../Panel/Tab/Tab'; 
 import { playerTypeSwitch } from '../../../../utils/functions'; 
-import Notice from '../../../../../../bpl-tools/Components/Notice';
+import ProNotice from '../ProNotice';
 
 const GeneralXUltimate = ({ attributes, setAttributes }) => {
     const { radioPlayer } = attributes; 
@@ -21,13 +21,13 @@ const GeneralXUltimate = ({ attributes, setAttributes }) => {
             onChange={(val) => setAttributes(playerTypeSwitch(val, attributes))}
         />
 
-        <p className='mt20'>Stream Provider*</p>
+        <p>{__('Stream Provider*', 'streamcast')}</p>
         <Tab
             value={streamProvider}
             options={[
-                { label: "SHOUT cast", value: "shout-cast" },
-                { label: "Ice cast", value: "ice-cast" },
-                { label: "Other", value: "other" }
+                { label: __("SHOUT cast", "streamcast"), value: "shout-cast" },
+                { label: __("Ice cast", "streamcast"), value: "ice-cast" },
+                { label: __("Other", "streamcast"), value: "other" }
             ]}
             onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "streamProvider") })}
         />
@@ -40,7 +40,6 @@ const GeneralXUltimate = ({ attributes, setAttributes }) => {
 
         {
             streamProvider !== "other" && <NumberControl
-                className='mt10'
                 label={__("Stream Port", "streamcast")}
                 labelPosition='left'
                 isShiftStepEnabled={true}
@@ -53,7 +52,6 @@ const GeneralXUltimate = ({ attributes, setAttributes }) => {
         {
             streamProvider === "ice-cast" && <TextControl
                 label={__("Stream Mount Point", "streamcast")}
-                className='mt10'
                 value={streamMountPoint}
                 onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "streamMountPoint") })}
             />
@@ -61,21 +59,19 @@ const GeneralXUltimate = ({ attributes, setAttributes }) => {
 
         <TextControl
             label={__("Station Name*", "streamcast")}
-            className='mt10'
             value={stationName}
             onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "stationName") })}
         />
         <ToggleControl
-            className='mt10'
             label={__('Fetch From URL', 'streamcast')}
             checked={fetchNameFromUrl}
             onChange={(e) => setAttributes({ radioPlayer: updateData(radioPlayer, e, "fetchNameFromUrl") })}
-            help="If the Fetch From URL is checked, use the station name from the stream URL if available; otherwise, use the name set above."
+            help={__("If the Fetch From URL is checked, use the station name from the stream URL if available; otherwise, use the name set above.", "streamcast")}
         /> 
 
-        <Notice status='premium' isIcon={true}>
+        <ProNotice>
             {__('More themes (Bittersweet, Lightsea Green), your own poster and background image, and custom colours are available in StreamCast Pro.', 'streamcast')}
-        </Notice>
+        </ProNotice>
 
         
     </>;

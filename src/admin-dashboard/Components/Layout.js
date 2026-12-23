@@ -12,10 +12,10 @@ const Header = (props) => <HeaderBase {...props} buttons={<>
 </>} />;
 
 const navigation = [
-  { name: 'Welcome', href: '/welcome' },
-  { name: 'Demos', href: '/demos' },
-  { name: 'Pricing', href: '/pricing' },
-  { name: 'Feature Comparison', href: '/feature-comparison' }
+  { name: __('Welcome', 'streamcast'), href: '/welcome' },
+  { name: __('Demos', 'streamcast'), href: '/demos' },
+  { name: __('Pricing', 'streamcast'), href: '/pricing' },
+  { name: __('Feature Comparison', 'streamcast'), href: '/feature-comparison' }
 ];
 
 const Layout = (props) => { 

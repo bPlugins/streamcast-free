@@ -5,7 +5,7 @@ import { playerTypeOptions, skins } from '../../../../utils/options';
 import { updateData } from '../../../../../../bpl-tools/utils/functions'; 
 import { playerTypeSwitch, skinSwitch } from '../../../../utils/functions';
 import { perUnit, pxUnit } from '../../../../../../bpl-tools/utils/options'; 
-import Notice from '../../../../../../bpl-tools/Components/Notice';
+import ProNotice from '../ProNotice';
 
 const General = ({ attributes, setAttributes }) => {
     const { radioPlayer = {}, radioStyles = {} } = attributes;
@@ -33,9 +33,9 @@ const General = ({ attributes, setAttributes }) => {
                         onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "streamURL") })}
                     />
 
-                    <Notice status='premium' isIcon={true}>
+                    <ProNotice>
                         {__('Player position (left, center, right) is available in StreamCast Pro.', 'streamcast')}
-                    </Notice>
+                    </ProNotice>
 
                     
 
@@ -58,14 +58,12 @@ const General = ({ attributes, setAttributes }) => {
                     />
                     
                     <TextControl
-                        className="mt20"
                         label={__("Welcome Message*", "streamcast")}
                         value={welcomeMessage}
                         onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "welcomeMessage") })}
                     />
 
                     <SelectControl
-                        className="mt20"
                         label={__("Skins:", "streamcast")}
                         labelPosition='left'
                         value={skin.name === "b_circle" ? "b_circle" : "classic"}
@@ -86,9 +84,9 @@ const General = ({ attributes, setAttributes }) => {
                         />
                     }
 
-                    <Notice status='premium' isIcon={true}>
+                    <ProNotice>
                         {__('Auto Play, Initial Volume Control, Fetch Station Name from URL and player position (left, center, right) are available in StreamCast Pro.', 'streamcast')}
-                    </Notice>     
+                    </ProNotice>     
                 </>
             }
 
@@ -107,22 +105,20 @@ const General = ({ attributes, setAttributes }) => {
                         onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "stationName") })}
                     />
                     <ToggleControl
-                        className='mt20'
                         label={__('Fetch From URL', 'streamcast')}
                         checked={fetchNameFromUrl}
                         onChange={(e) => setAttributes({ radioPlayer: updateData(radioPlayer, e, "fetchNameFromUrl") })}
-                        help="The welcome message won't be shown if you fetch the name from the URL."
+                        help={__("The welcome message won't be shown if you fetch the name from the URL.", "streamcast")}
                     />
                     <TextControl
-                        className="mt10"
                         label={__("Welcome Message*", "streamcast")}
                         value={welcomeMessage}
                         onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "welcomeMessage") })}
                     /> 
 
-                    <Notice status='premium' isIcon={true}>
+                    <ProNotice>
                         {__('Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, a background colour picker for this player and player position (left, center, right) are available in StreamCast Pro.', 'streamcast')}
-                    </Notice>
+                    </ProNotice>
                 </>
             }
 

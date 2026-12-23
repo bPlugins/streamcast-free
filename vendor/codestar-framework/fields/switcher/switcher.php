@@ -23,11 +23,11 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Field_switcher' ) ) {
 
       echo wp_kses_post( $this->field_before() );
 
-      echo '<div class="streamcast-csf--switcher'. esc_attr( $active ) .'"'. $text_width .'>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+      echo wp_kses( '<div class="streamcast-csf--switcher'. esc_attr( $active ) .'"'. $text_width .'>', self::allowed_html() );
       echo '<span class="streamcast-csf--on">'. esc_attr( $text_on ) .'</span>';
       echo '<span class="streamcast-csf--off">'. esc_attr( $text_off ) .'</span>';
       echo '<span class="streamcast-csf--ball"></span>';
-      echo '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .' />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+      echo wp_kses( '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .' />', self::allowed_html() );
       echo '</div>';
 
       echo ( ! empty( $this->field['label'] ) ) ? '<span class="streamcast-csf--label">'. esc_attr( $this->field['label'] ) . '</span>' : '';

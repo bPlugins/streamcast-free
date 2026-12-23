@@ -149,15 +149,23 @@ const Edit = (props) => {
     return title;
   };
 
+  // The title is looked up once typing in the URL field has stopped for a moment, not on every key press.
   useEffect(() => {
-    if (fetchNameFromUrl && streamURL) {
-      const fetchTitle = async () => {
-        const title = await getStreamTitle(playerType, streamProvider);
-        setFetchedStationName(title);
-      };
-
-      fetchTitle();
+    if (!fetchNameFromUrl || typeof streamURL !== "string" || !streamURL.trim()) {
+      return;
     }
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      const title = await getStreamTitle(playerType, streamProvider);
+      if (!cancelled) {
+        setFetchedStationName(title);
+      }
+    }, 600);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [playerType, streamURL, streamProvider, streamPort, fetchNameFromUrl, stationName]);
 
   return (
@@ -166,7 +174,7 @@ const Edit = (props) => {
       <div {...useBlockProps()} id={id} style={{ position: "relative" }}>
         <Style attributes={attributes} id={id} />
 
-        {streamURL?.trim() ? renderPlayer(playerType, attributes, id, fetchedStationName) : <Notice status="warning" isDismissible={false}>
+        {typeof streamURL === "string" && streamURL.trim() ? renderPlayer(playerType, attributes, id, fetchedStationName) : <Notice status="warning" isDismissible={false}>
           {__("Enter your stream URL in the block settings (General tab) to show the player.", "streamcast")}
         </Notice>}
       </div>

@@ -1,6 +1,6 @@
 import { __experimentalUnitControl as UnitControl } from '@wordpress/components';
 import { ColorControl } from '../../../../../../bpl-tools/Components/ColorControl/ColorControl';
-import Notice from '../../../../../../bpl-tools/Components/Notice';
+import ProNotice from '../ProNotice';
 import { __ } from "@wordpress/i18n";
 import { perUnit, pxUnit } from '../../../../../../bpl-tools/utils/options';
 import { updateData } from '../../../../../../bpl-tools/utils/functions'; 
@@ -40,15 +40,15 @@ const StyleXEchoStreamXAurora = ({ attributes, setAttributes }) => {
         />
 
         {
-            playerType === "auroraPlay" && <Notice status='premium' isIcon={true}>
+            playerType === "auroraPlay" && <ProNotice>
                 {__('Advanced Color control for every UI element, Hover Background Colors, Typography control (Station Name & Artist Name) are available in StreamCast Pro.', 'streamcast')}
-            </Notice>
+            </ProNotice>
         }
 
         {
-            playerType === "echoStream" && <Notice status='premium' isIcon={true}>
+            playerType === "echoStream" && <ProNotice>
                 {__('Advanced Color control for small elements, Hover Background Styles, Typography control (Station Name & Artist Name) are available in StreamCast Pro.', 'streamcast')}
-            </Notice>
+            </ProNotice>
         } 
     </>;
 }

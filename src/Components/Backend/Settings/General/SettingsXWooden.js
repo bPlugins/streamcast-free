@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { updateData } from '../../../../../../bpl-tools/utils/functions'; 
 import { playerTypeOptions } from '../../../../utils/options';
 import { playerTypeSwitch } from '../../../../utils/functions'; 
-import Notice from '../../../../../../bpl-tools/Components/Notice';
+import ProNotice from '../ProNotice';
 
 const SettingsXWooden = ({ setAttributes, attributes }) => {
     const { radioPlayer } = attributes; 
@@ -30,16 +30,15 @@ const SettingsXWooden = ({ setAttributes, attributes }) => {
                 onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "stationName") })}
             />
             <ToggleControl
-                className='mt20'
                 label={__('Fetch From URL', 'streamcast')}
                 checked={fetchNameFromUrl}
                 onChange={(e) => setAttributes({ radioPlayer: updateData(radioPlayer, e, "fetchNameFromUrl") })}
-                help="If name can't access then will use the given station name"
+                help={__("If the station name cannot be read from the URL, the station name above is used.", "streamcast")}
             />
 
-            <Notice status='premium' isIcon={true}>
+            <ProNotice>
                 {__('Vintage textures, hover effects and time styling are available in StreamCast Pro.', 'streamcast')}
-            </Notice>
+            </ProNotice>
         </>
     )
 }

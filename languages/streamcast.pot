@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: StreamCast – bring live radio to your site with a sleek player 2.4.10\n"
+"Project-Id-Version: StreamCast – bring live radio to your site with a sleek player 2.4.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/streamcast\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T18:29:02+00:00\n"
+"POT-Creation-Date: 2026-12-23T10:06:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: streamcast\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: streamcast.php
-msgid "https://wordpress.org/plugins/streamcast"
+msgid "https://bplugins.com/products/streamcast-radio-player/"
 msgstr ""
 
 #. Description of the plugin
@@ -36,95 +36,107 @@ msgstr ""
 
 #. Author URI of the plugin
 #: streamcast.php
-msgid "http://bPlugins.com"
+msgid "https://bplugins.com"
+msgstr ""
+
+#: build/render.php:17
+msgid "StreamCast: enter your stream URL in the player settings."
+msgstr ""
+
+#: inc/class-streamcast-admin.php:21
+#: inc/class-streamcast-admin.php:22
+msgid "StreamCast"
 msgstr ""
 
 #: inc/class-streamcast-admin.php:23
 #: inc/class-streamcast-admin.php:24
-msgid "StreamCast"
-msgstr ""
-
-#: inc/class-streamcast-admin.php:25
-#: inc/class-streamcast-admin.php:26
 msgid "Add New Radio Player"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:27
+#: inc/class-streamcast-admin.php:25
 msgid "Edit Radio"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:28
+#: inc/class-streamcast-admin.php:26
 msgid "New Radio"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:29
+#: inc/class-streamcast-admin.php:27
 msgid "View Radio"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:30
+#: inc/class-streamcast-admin.php:28
 msgid "All Player"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:31
+#: inc/class-streamcast-admin.php:29
 msgid "Search Radio"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:32
+#: inc/class-streamcast-admin.php:30
 msgid "Sorry, we couldn't find the Radio you are looking for."
 msgstr ""
 
-#: inc/class-streamcast-admin.php:54
+#: inc/class-streamcast-admin.php:52
 msgid "Save"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:57
-#: inc/class-streamcast-admin.php:67
+#: inc/class-streamcast-admin.php:55
+#: inc/class-streamcast-admin.php:65
 msgid "Updated"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:98
-#: inc/class-streamcast-admin.php:133
+#: inc/class-streamcast-admin.php:96
+#: inc/class-streamcast-admin.php:132
 msgid "Shortcode"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:99
+#: inc/class-streamcast-admin.php:97
 msgid "Date"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:108
-#: src/admin-dashboard/post.js:16
+#: inc/class-streamcast-admin.php:106
+#: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:141
-#: inc/class-streamcast-sidebox.php:159
+#: inc/class-streamcast-admin.php:140
+#: inc/class-streamcast-sidebox.php:158
 msgid "Copy shortcode"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:143
+#: inc/class-streamcast-admin.php:142
 msgid "Copy"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:147
+#: inc/class-streamcast-admin.php:146
 msgid "Paste it into any post, page, or widget."
 msgstr ""
 
 #: inc/class-streamcast-functions.php:56
-#: inc/class-streamcast-sidebox.php:203
+#: inc/class-streamcast-sidebox.php:202
 msgid "Available in StreamCast Pro"
 msgstr ""
 
 #: inc/class-streamcast-functions.php:60
-#: inc/class-streamcast-sidebox.php:213
+#: inc/class-streamcast-sidebox.php:212
 msgid "See Pro features"
 msgstr ""
 
-#: inc/class-streamcast-main.php:79
-#: inc/class-streamcast-main.php:80
+#: inc/class-streamcast-main.php:72
+msgid "Copied!"
+msgstr ""
+
+#: inc/class-streamcast-main.php:73
+msgid "Press Ctrl+C to copy"
+msgstr ""
+
+#: inc/class-streamcast-main.php:90
+#: inc/class-streamcast-main.php:91
 msgid "Demo & Help"
 msgstr ""
 
-#: inc/class-streamcast-main.php:144
+#: inc/class-streamcast-main.php:155
 msgid "Help & Demos"
 msgstr ""
 
@@ -145,35 +157,43 @@ msgid "You must choose radio player type first to get related settings fields."
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:31
+#: build/index.js:1
 msgid "Minimal"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:32
+#: build/index.js:1
 msgid "Standard"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:33
+#: build/index.js:1
 msgid "Advanced"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:34
+#: build/index.js:1
 msgid "Ultimate"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:35
+#: build/index.js:1
 msgid "EchoStream"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:36
+#: build/admin-dashboard.js:21
+#: build/index.js:1
 msgid "AuroraPlay"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:37
+#: build/index.js:1
 msgid "Wooden"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:47
-#: src/Components/Backend/Settings/General/General.js:50
+#: build/index.js:10
 msgid "Stream URL*"
 msgstr ""
 
@@ -186,9 +206,20 @@ msgid "Remove Mp3"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:58
-#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:25
-#: src/Components/Backend/Settings/General/SettingsXWooden.js:23
+#: build/index.js:10
 msgid "Stream URL"
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:59
+msgid "Enter a stream URL."
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:59
+msgid "Important"
+msgstr ""
+
+#: inc/class-streamcast-metabox.php:59
+msgid "If your site is secured (https://), the stream URL must be secure (https://) too."
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:60
@@ -201,18 +232,12 @@ msgstr ""
 
 #: inc/class-streamcast-metabox.php:71
 #: inc/class-streamcast-metabox.php:78
-#: src/Components/Backend/Settings/General/General.js:55
-#: src/Components/Backend/Settings/General/General.js:105
-#: src/Components/Backend/Settings/General/GeneralXUltimate.js:63
-#: src/Components/Backend/Settings/General/SettingsXAurora.js:28
-#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:30
-#: src/Components/Backend/Settings/General/SettingsXWooden.js:28
+#: build/index.js:10
 msgid "Station Name*"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:87
-#: src/Components/Backend/Settings/General/General.js:62
-#: src/Components/Backend/Settings/General/General.js:118
+#: build/index.js:10
 msgid "Welcome Message*"
 msgstr ""
 
@@ -223,10 +248,7 @@ msgstr ""
 #: inc/class-streamcast-metabox.php:102
 #: inc/class-streamcast-metabox.php:110
 #: inc/class-streamcast-metabox.php:178
-#: src/Components/Backend/Settings/General/General.js:78
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:17
-#: src/Components/Backend/Settings/Style/StyleXUltimate.js:15
-#: src/Components/Backend/Settings/Style/StyleXWooden.js:14
+#: build/index.js:10
 msgid "Player Width"
 msgstr ""
 
@@ -239,28 +261,32 @@ msgid "Players saved with an older skin use the Classic skin."
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:122
-#: src/utils/options.js:28
+#: build/index.js:1
 msgid "Classic"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:123
-#: src/utils/options.js:29
+#: build/index.js:1
 msgid "B Circle"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:131
+#: build/index.js:10
 msgid "Stream Provider*"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:133
+#: build/index.js:10
 msgid "SHOUT cast"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:134
+#: build/index.js:10
 msgid "Ice cast"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:135
+#: build/index.js:10
 msgid "Other"
 msgstr ""
 
@@ -277,8 +303,8 @@ msgid "Stream Mount Point *"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:169
-#: inc/class-streamcast-shortcode.php:82
-#: inc/class-streamcast-shortcode.php:89
+#: inc/class-streamcast-shortcode.php:120
+#: inc/class-streamcast-shortcode.php:127
 msgid "Station Name"
 msgstr ""
 
@@ -288,23 +314,17 @@ msgstr ""
 
 #: inc/class-streamcast-metabox.php:198
 #: inc/class-streamcast-metabox.php:206
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:28
-#: src/Components/Backend/Settings/Style/StyleXWooden.js:25
+#: build/index.js:10
 msgid "Background Color"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:214
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:36
-#: src/Components/Backend/Settings/Style/StyleXWooden.js:32
+#: build/index.js:10
 msgid "Content Color"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:221
-#: src/Components/Backend/Settings/General/General.js:111
-#: src/Components/Backend/Settings/General/GeneralXUltimate.js:70
-#: src/Components/Backend/Settings/General/SettingsXAurora.js:34
-#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:36
-#: src/Components/Backend/Settings/General/SettingsXWooden.js:34
+#: build/index.js:10
 msgid "Fetch From URL"
 msgstr ""
 
@@ -406,399 +426,1658 @@ msgstr ""
 msgid "Wooden only -- timestamp and hover backgrounds."
 msgstr ""
 
-#: inc/class-streamcast-shortcode.php:83
+#: inc/class-streamcast-shortcode.php:121
 msgid "Welcome Message"
 msgstr ""
 
-#: inc/class-streamcast-shortcode.php:92
+#: inc/class-streamcast-shortcode.php:130
 msgid "Hello London"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:45
+#: inc/class-streamcast-sidebox.php:44
 msgid "Where It Plays"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:56
-#: src/Components/Backend/Settings/ProCard.js:9
+#: inc/class-streamcast-sidebox.php:55
+#: build/index.js:1
 msgid "StreamCast Pro"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:103
+#: inc/class-streamcast-sidebox.php:102
 msgid "Elementor"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:104
+#: inc/class-streamcast-sidebox.php:103
 msgid "Divi"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:104
+#: inc/class-streamcast-sidebox.php:103
 msgid "Divi Builder"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:105
+#: inc/class-streamcast-sidebox.php:104
 msgid "Bricks"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:105
+#: inc/class-streamcast-sidebox.php:104
 msgid "Bricks Builder"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:106
+#: inc/class-streamcast-sidebox.php:105
 msgid "WPBakery"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:106
+#: inc/class-streamcast-sidebox.php:105
 msgid "WPBakery Page Builder"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:107
+#: inc/class-streamcast-sidebox.php:106
 msgid "Beaver"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:107
+#: inc/class-streamcast-sidebox.php:106
 msgid "Beaver Builder"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:108
+#: inc/class-streamcast-sidebox.php:107
 msgid "Oxygen"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:108
+#: inc/class-streamcast-sidebox.php:107
 msgid "Oxygen Builder"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:109
+#: inc/class-streamcast-sidebox.php:108
 msgid "Breakdance"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:110
+#: inc/class-streamcast-sidebox.php:109
 msgid "Widgets"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:110
+#: inc/class-streamcast-sidebox.php:109
 msgid "Widget areas & sidebars"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:120
+#: inc/class-streamcast-sidebox.php:119
 msgid "Auto play & initial volume"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:121
+#: inc/class-streamcast-sidebox.php:120
 msgid "Artwork & background image"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:122
+#: inc/class-streamcast-sidebox.php:121
 msgid "More Ultimate themes & custom colours"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:123
+#: inc/class-streamcast-sidebox.php:122
 msgid "Fetch station name from URL (Standard player)"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:124
+#: inc/class-streamcast-sidebox.php:123
 msgid "Player position (left, center, right)"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:125
+#: inc/class-streamcast-sidebox.php:124
 msgid "Visualizer & progress bar colours"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:141
+#: inc/class-streamcast-sidebox.php:140
 msgid "Where it plays"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:150
+#: inc/class-streamcast-sidebox.php:149
 msgid "Block editor"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:151
+#: inc/class-streamcast-sidebox.php:150
 msgid "Native block"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:153
+#: inc/class-streamcast-sidebox.php:152
 msgid "No code"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:175
+#: inc/class-streamcast-sidebox.php:174
 msgid "Drop the shortcode into any of these. Nothing extra to install — no add-on, no per-builder widget."
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:194
+#: inc/class-streamcast-sidebox.php:193
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
 msgid "Free"
 msgstr ""
 
-#: inc/class-streamcast-sidebox.php:197
+#: inc/class-streamcast-sidebox.php:196
 msgid "Pro — 24 settings"
 msgstr ""
 
-#: src/render.php:17
-msgid "StreamCast: enter your stream URL in the player settings."
-msgstr ""
+#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/admin-dashboard/Components/Layout.js:9
-msgid "Our Plugins"
-msgstr ""
+#. translators: 1: Number of demos, 2: Demo category name.
+#: build/admin-dashboard.js:3
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/admin-dashboard/Components/Layout.js:11
-#: src/admin-dashboard/utils/data.js:165
-#: src/Components/Backend/Settings/ProCard.js:13
-msgid "See Pro plans"
+#. translators: %d: Number of demos. <search /> is replaced with the search term.
+#: build/admin-dashboard.js:4
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos.
+#: build/admin-dashboard.js:5
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:5
+msgid "Live Demos"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: src/admin-dashboard/Components/Welcome.js:20
+#: build/admin-dashboard.js:6
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+#: build/admin-dashboard.js:14
+msgid "Clear search"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "All"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "No demos found"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "Open demo"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+#: build/admin-dashboard.js:10
+msgid "Monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+#: build/admin-dashboard.js:10
+msgid "Yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+#: build/admin-dashboard.js:10
+msgid "Lifetime"
+msgstr ""
+
+#. translators: %d: Annual savings percentage.
+#: build/admin-dashboard.js:7
+#: build/admin-dashboard.js:12
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+#: build/admin-dashboard.js:21
+msgid "Pricing"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "14 days money back"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Plugins updates"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "On every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Priority support"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "/yr"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Single Site"
+msgstr ""
+
+#. translators: %d: Number of sites.
+#: build/admin-dashboard.js:8
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:8
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin-dashboard.js:8
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin-dashboard.js:8
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin-dashboard.js:8
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin-dashboard.js:8
+msgid "Most Popular"
+msgstr ""
+
+#. translators: %s: Price per site.
+#: build/admin-dashboard.js:9
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin-dashboard.js:9
+msgid "Use on every site you build."
+msgstr ""
+
+#. translators: %s: Monthly equivalent price.
+#: build/admin-dashboard.js:10
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "No plans available right now."
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "one-time"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:21
+msgid "Compare"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:21
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "The Pro column lists what the Pro version adds."
+msgstr ""
+
+#. translators: %d: Number of Pro-only features.
+#: build/admin-dashboard.js:11
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:12
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "forever"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Clear filter"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Pro only"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Included"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Not included"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Maximize your WordPress site's potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder."
+msgstr ""
+
+#. translators: %s: Plugin rating, e.g. 4.5.
+#: build/admin-dashboard.js:13
+#, js-format
+msgid "%s out of 5"
+msgstr ""
+
+#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:14
+msgid "Active"
+msgstr ""
+
+#: build/admin-dashboard.js:13
+msgid "Activate in Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:13
+msgid "View & Install"
+msgstr ""
+
+#. translators: %s: Number of active installations, e.g. 20k.
+#: build/admin-dashboard.js:14
+#, js-format
+msgid "%s+ active installs"
+msgstr ""
+
+#: build/admin-dashboard.js:14
+msgid "Made by bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:14
+msgid "Discover more plugins from our team"
+msgstr ""
+
+#: build/admin-dashboard.js:14
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
+msgstr ""
+
+#: build/admin-dashboard.js:14
+msgid "Search plugins…"
+msgstr ""
+
+#: build/admin-dashboard.js:14
+msgid "Sort by"
+msgstr ""
+
+#: build/admin-dashboard.js:14
+msgid "Popular"
+msgstr ""
+
+#: build/admin-dashboard.js:14
+msgid "Top Rated"
+msgstr ""
+
+#: build/admin-dashboard.js:14
+msgid "A–Z"
+msgstr ""
+
+#. translators: %d: Number of plugins. <search /> is replaced with the search term.
+#: build/admin-dashboard.js:15
+#, js-format
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of plugins.
+#: build/admin-dashboard.js:16
+#, js-format
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:16
+msgid "No plugins match"
+msgstr ""
+
+#: build/admin-dashboard.js:16
+msgid "Try a different keyword."
+msgstr ""
+
+#: build/admin-dashboard.js:16
+msgid "Plugin active"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin-dashboard.js:17
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#. translators: %s: Current user's first name.
+#: build/admin-dashboard.js:18
+#, js-format
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/admin-dashboard.js:18
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:18
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin-dashboard.js:18
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:18
+msgid "View Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:18
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:18
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:18
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js:18
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#. translators: %s: Getting started tab label.
+#: build/admin-dashboard.js:19
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Request a Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Leave a Review"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin-dashboard.js:20
 #, js-format
 msgid "What %s Pro adds"
 msgstr ""
 
-#: src/admin-dashboard/Components/Welcome.js:31
+#: build/admin-dashboard.js:20
 msgid "View Pricing Plan"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: src/admin-dashboard/Components/Welcome.js:37
+#: build/admin-dashboard.js:21
 #, js-format
 msgid "%s Pro features"
 msgstr ""
 
-#: src/admin-dashboard/post.js:14
-msgid "Copied Successfully!"
+#: build/admin-dashboard.js:21
+msgid "Plugin from bPlugins"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:119
-msgid "More Ultimate player themes: Bittersweet and Lightsea Green."
+#: build/admin-dashboard.js:21
+msgid "Toggle navigation"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:123
-msgid "Background images for the Ultimate and EchoStream players, and your own Ultimate poster."
+#: build/admin-dashboard.js:21
+msgid "Our Plugins"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:127
-msgid "Your own artwork image for the Advanced and AuroraPlay players."
+#: build/admin-dashboard.js:21
+#: build/index.js:1
+msgid "See Pro plans"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:131
-msgid "Colours for each part of the player, hover colours and custom Ultimate colours."
+#: build/admin-dashboard.js:21
+msgid "Welcome"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:135
-msgid "Typography for the station name, artist name and time."
+#: build/admin-dashboard.js:21
+msgid "Demos"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:139
-msgid "Player position (left, center, right) and show or hide the play time."
+#: build/admin-dashboard.js:21
+msgid "Feature Comparison"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:143
-msgid "Autoplay and initial volume."
+#: build/admin-dashboard.js:21
+msgid "StreamCast - Live Radio Streaming Player"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:144
-msgid "Standard player with 80+ radio skins."
+#: build/admin-dashboard.js:21
+msgid "A simple, accessible, user-friendly and fully customizable radio player for WordPress. You can play iceCast, Shoutcast, Radionomy, Radiojar, RadioCo Live stream in WordPress website using shortcode."
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:151
-msgid "Compare"
+#: build/admin-dashboard.js:21
+msgid "Start Now"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:152
-msgid "Free vs Pro at a glance"
+#: build/admin-dashboard.js:21
+msgid "Radio"
 msgstr ""
 
-#: src/admin-dashboard/utils/data.js:153
-msgid "Everything in the Free column works in this plugin. The Pro column shows what StreamCast Pro adds."
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:160
-msgid "Need the Pro features?"
-msgstr ""
-
-#: src/admin-dashboard/utils/data.js:161
-msgid "StreamCast Pro adds more player themes, images, colours, typography and skins, with updates and support."
-msgstr ""
-
-#: src/Components/Backend/Edit.js:170
-msgid "Enter your stream URL in the block settings (General tab) to show the player."
-msgstr ""
-
-#: src/Components/Backend/Settings/General/General.js:17
-#: src/Components/Backend/Settings/General/GeneralTab.js:16
-#: src/Components/Backend/Settings/Style/Style.js:15
-msgid "Player"
-msgstr ""
-
-#: src/Components/Backend/Settings/General/General.js:19
-#: src/Components/Backend/Settings/General/GeneralXUltimate.js:17
-#: src/Components/Backend/Settings/General/SettingsXAurora.js:15
-#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:17
-#: src/Components/Backend/Settings/General/SettingsXWooden.js:15
-msgid "Radio Player Type:"
-msgstr ""
-
-#: src/Components/Backend/Settings/General/General.js:30
-#: src/Components/Backend/Settings/General/General.js:49
-#: src/Components/Backend/Settings/General/General.js:99
-#: src/Components/Backend/Settings/General/SettingsXAurora.js:22
-#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:24
-#: src/Components/Backend/Settings/General/SettingsXWooden.js:22
-msgid "If your site uses https://, the stream URL must use https:// too."
-msgstr ""
-
-#: src/Components/Backend/Settings/General/General.js:31
-#: src/Components/Backend/Settings/General/General.js:100
-#: src/Components/Backend/Settings/General/GeneralXUltimate.js:36
-#: src/Components/Backend/Settings/General/SettingsXAurora.js:23
-msgid "Stream Source"
-msgstr ""
-
-#: src/Components/Backend/Settings/General/General.js:37
-msgid "Player position (left, center, right) is available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/General/General.js:69
-msgid "Skins:"
-msgstr ""
-
-#: src/Components/Backend/Settings/General/General.js:90
-msgid "Auto Play, Initial Volume Control, Fetch Station Name from URL and player position (left, center, right) are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/General/General.js:124
-msgid "Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, a background colour picker for this player and player position (left, center, right) are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/General/GeneralXUltimate.js:44
-msgid "Stream Port"
-msgstr ""
-
-#: src/Components/Backend/Settings/General/GeneralXUltimate.js:55
-msgid "Stream Mount Point"
-msgstr ""
-
-#: src/Components/Backend/Settings/General/GeneralXUltimate.js:77
-msgid "More themes (Bittersweet, Lightsea Green), your own poster and background image, and custom colours are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/General/SettingsXAurora.js:42
-#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:44
-msgid "Artist/FM Name*"
-msgstr ""
-
-#: src/Components/Backend/Settings/General/SettingsXAurora.js:48
-msgid "Custom Artwork Image and player position (left, center, right) are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:51
-msgid "Blur"
-msgstr ""
-
-#: src/Components/Backend/Settings/General/SettingsXEchoStream.js:60
-msgid "Your own background image, colours for each part of the player and typography are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/General/SettingsXWooden.js:41
-msgid "Vintage textures, hover effects and time styling are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/ProCard.js:10
-msgid "Pro adds more Ultimate player themes, background images, custom artwork, per-element colours, typography, player position and autoplay."
-msgstr ""
-
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:44
-msgid "Advanced Color control for every UI element, Hover Background Colors, Typography control (Station Name & Artist Name) are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/Style/StyleXEchoStreamXAurora.js:50
-msgid "Advanced Color control for small elements, Hover Background Styles, Typography control (Station Name & Artist Name) are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/Style/StyleXUltimate.js:26
-msgid "Custom Branding (Poster Image, Background Image), Custom Color Overlays for visualizer and buttons are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Backend/Settings/Style/StyleXWooden.js:39
-msgid "Station Name Typography (Font Control), Timestamp Typography & Color, Custom Textures are available in StreamCast Pro."
-msgstr ""
-
-#: src/Components/Common/Players/Standard.js:65
-msgid "The stream could not be played."
-msgstr ""
-
-#: src/Components/Common/Players/Standard.js:67
-msgid "Connecting…"
-msgstr ""
-
-#: src/Components/Common/Players/Standard.js:84
-msgid "Stop"
-msgstr ""
-
-#: src/Components/Common/Players/Standard.js:84
-msgid "Play"
-msgstr ""
-
-#: src/Components/Common/Players/Standard.js:96
+#: build/admin-dashboard.js:21
+#: build/index.js:1
+#: build/view.js:1
 msgid "Live"
 msgstr ""
 
-#: src/Components/Common/Players/Standard.js:102
-msgid "Unmute"
+#: build/admin-dashboard.js:21
+msgid "Stream"
 msgstr ""
 
-#: src/Components/Common/Players/Standard.js:102
-msgid "Mute"
+#: build/admin-dashboard.js:21
+msgid "Features"
 msgstr ""
 
-#: src/Components/Common/Players/Standard.js:116
-msgid "Volume"
+#: build/admin-dashboard.js:21
+msgid "Gutenberg"
 msgstr ""
 
-#: src/utils/options.js:6
+#: build/admin-dashboard.js:21
+msgid "Add the StreamCast Block"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Open the block editor on any page or post. Click the <strong>+</strong> icon in the top-left corner or type <strong>/StreamCast</strong> to find and insert the StreamCast Block."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Configure Block Settings"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Select the block to open settings in the sidebar. Enter your live stream URL, then choose the stream provider, skin, width and colours."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Publish Page"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Publish the page when ready. Your visitors can now play your live radio stream directly from your site."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "ShortCode"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Copy StreamCast Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "You can use the shortcode anywhere on your site: <code>[stream url=\"YOUR_STREAM_URL\"]</code>. Customize options like background color by adding attributes."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Paste the shortcode into any post, page, widget, or page builder template."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "More Ultimate player themes: Bittersweet and Lightsea Green."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Background images for the Ultimate and EchoStream players, and your own Ultimate poster."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Your own artwork image for the Advanced and AuroraPlay players."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Colours for each part of the player, hover colours and custom Ultimate colours."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Typography for the station name, artist name and time."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Player position (left, center, right) and show or hide the play time."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Autoplay and initial volume."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Standard player with 80+ radio skins."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Everything in the Free column works in this plugin. The Pro column shows what StreamCast Pro adds."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Need the Pro features?"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "StreamCast Pro adds more player themes, images, colours, typography and skins, with updates and support."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Minimal Player (Default)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Ultimate Player"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Ultimate Bittersweet Theme (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Ultimate Lightsea Green Theme (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Ultimate Custom Color (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Ultimate Icecast Station"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Advanced Default"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Advanced Custom Color & Align Right (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "EchoPlayer"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Wooden Player"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Standard Stream Support (SHOUTcast, Icecast, Other)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Gutenberg Block Support"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "ShortCode to use StreamCast anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Minimal Player"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Standard Player (Classic and B Circle skins)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Advanced Player"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "EchoStream Player"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Fetch Station Name from URL"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Full Metadata Fetching (Artist &amp; Track Name)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Audio Visualizer"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Background Color (AuroraPlay, Wooden; Advanced via the shortcode background attribute)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Responsive Player Layouts"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Standard Player (80+ Radio Skins)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Player Position (Left, Center, Right)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Auto Play &amp; Initial Volume Control"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Custom Artwork Image (94x94 px)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Show/Hide Play Time"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Background Color Picker for the Advanced Player"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Background Image Support"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Custom Branding (Poster Image)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "More Ultimate Themes (Bittersweet, Lightsea Green)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Custom Color Overlays (Visualizer &amp; Buttons)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Advanced Color Control for UI Elements"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Hover Background Colors &amp; Styles"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Typography Control (Station Name &amp; Artist Name)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Station Name Typography (Font Control)"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Timestamp Typography &amp; Color"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Vintage Textures &amp; Custom Premium Textures"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Player Metadata &amp; Timestamp Styling"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Hover Effects"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Priority Expert Support"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Pro +"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Developer"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Description text goes here."
+msgstr ""
+
+#: build/admin-post.js:1
+msgid "Copied Successfully!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pro adds more Ultimate player themes, background images, custom artwork, per-element colours, typography, player position and autoplay."
+msgstr ""
+
+#: build/index.js:1
 msgid "Vertical"
 msgstr ""
 
-#: src/utils/options.js:7
+#: build/index.js:1
 msgid "Horizontal"
 msgstr ""
 
-#: src/utils/options.js:11
+#: build/index.js:1
 msgid "General"
 msgstr ""
 
-#: src/utils/options.js:12
+#: build/index.js:1
 msgid "Style"
 msgstr ""
 
-#: src/block.json
+#: build/index.js:1
+#: build/view.js:1
+msgid "The stream could not be played."
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Connecting…"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Stop"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Play"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Unmute"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Mute"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:3
+#: build/view.js:1
+#: build/view.js:3
+msgid "Volume"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Play or pause"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Pause"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Standard audio player"
+msgstr ""
+
+#. translators: %s: station name
+#: build/index.js:2
+#: build/index.js:4
+#: build/view.js:2
+#: build/view.js:4
+#, js-format
+msgid "Audio stream for %s"
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "Ultimate audio player"
+msgstr ""
+
+#. translators: %s: station name
+#: build/index.js:3
+#: build/view.js:3
+#, js-format
+msgid "%s station poster"
+msgstr ""
+
+#: build/index.js:3
+#: build/view.js:3
+msgid "Volume control"
+msgstr ""
+
+#: build/index.js:3
+#: build/view.js:3
+msgid "Mute audio"
+msgstr ""
+
+#: build/index.js:3
+#: build/view.js:3
+msgid "Unmute audio"
+msgstr ""
+
+#: build/index.js:3
+#: build/view.js:3
+msgid "Toggle audio visualizer"
+msgstr ""
+
+#: build/index.js:3
+#: build/view.js:3
+msgid "Play audio"
+msgstr ""
+
+#: build/index.js:3
+#: build/view.js:3
+msgid "Live indicator"
+msgstr ""
+
+#: build/index.js:4
+#: build/index.js:7
+#: build/view.js:4
+#: build/view.js:7
+msgid "Listening to this awesome radio!"
+msgstr ""
+
+#: build/index.js:4
+#: build/index.js:7
+#: build/view.js:4
+#: build/view.js:7
+msgid "Check out this Radio"
+msgstr ""
+
+#. translators: %s: the stream URL.
+#: build/index.js:7
+#: build/view.js:7
+#, js-format
+msgid "Listen here: %s"
+msgstr ""
+
+#. translators: %s: the stream URL.
+#: build/index.js:10
+#: build/view.js:10
+#, js-format
+msgid "Listen to this awesome radio here: %s"
+msgstr ""
+
+#: build/index.js:10
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:10
+msgid "Hover"
+msgstr ""
+
+#: build/index.js:10
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:10
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:10
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:10
+msgid "Double"
+msgstr ""
+
+#: build/index.js:10
+msgid "Groove"
+msgstr ""
+
+#: build/index.js:10
+msgid "Inset"
+msgstr ""
+
+#: build/index.js:10
+msgid "Outset"
+msgstr ""
+
+#: build/index.js:10
+msgid "Ridge"
+msgstr ""
+
+#: build/index.js:10
+msgid "All Sides"
+msgstr ""
+
+#: build/index.js:10
+msgid "Top"
+msgstr ""
+
+#: build/index.js:10
+msgid "Right"
+msgstr ""
+
+#: build/index.js:10
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:10
+msgid "Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:10
+msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js:10
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/index.js:10
+msgid "Top Right Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Right Bottom"
+msgstr ""
+
+#: build/index.js:10
+msgid "Right Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Rose Pink"
+msgstr ""
+
+#: build/index.js:10
+msgid "Sky Blue"
+msgstr ""
+
+#: build/index.js:10
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/index.js:10
+msgid "Emerald Green"
+msgstr ""
+
+#: build/index.js:10
+msgid "Lavender Red"
+msgstr ""
+
+#: build/index.js:10
+msgid "Violet Purple"
+msgstr ""
+
+#: build/index.js:10
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:10
+msgid "Default"
+msgstr ""
+
+#: build/index.js:10
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:10
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js:10
+msgid "Visible"
+msgstr ""
+
+#: build/index.js:10
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js:10
+msgid "None"
+msgstr ""
+
+#: build/index.js:10
+msgid "Fade Up"
+msgstr ""
+
+#: build/index.js:10
+msgid "Fade Down"
+msgstr ""
+
+#: build/index.js:10
+msgid "Fade Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Fade Right"
+msgstr ""
+
+#: build/index.js:10
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/index.js:10
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/index.js:10
+msgid "Flip Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Flip Right"
+msgstr ""
+
+#: build/index.js:10
+msgid "Flip Up"
+msgstr ""
+
+#: build/index.js:10
+msgid "Flip Down"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/index.js:10
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/index.js:10
+msgid "Player"
+msgstr ""
+
+#: build/index.js:10
+msgid "Radio Player Type:"
+msgstr ""
+
+#: build/index.js:10
+msgid "If your site uses https://, the stream URL must use https:// too."
+msgstr ""
+
+#: build/index.js:10
+msgid "Stream Source"
+msgstr ""
+
+#: build/index.js:10
+msgid "Player position (left, center, right) is available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "Skins:"
+msgstr ""
+
+#: build/index.js:10
+msgid "Auto Play, Initial Volume Control, Fetch Station Name from URL and player position (left, center, right) are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "The welcome message won't be shown if you fetch the name from the URL."
+msgstr ""
+
+#: build/index.js:10
+msgid "Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, a background colour picker for this player and player position (left, center, right) are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "Stream Port"
+msgstr ""
+
+#: build/index.js:10
+msgid "Stream Mount Point"
+msgstr ""
+
+#: build/index.js:10
+msgid "If the Fetch From URL is checked, use the station name from the stream URL if available; otherwise, use the name set above."
+msgstr ""
+
+#: build/index.js:10
+msgid "More themes (Bittersweet, Lightsea Green), your own poster and background image, and custom colours are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "If the station name cannot be read from the URL, the station name above is used."
+msgstr ""
+
+#: build/index.js:10
+msgid "Artist/FM Name*"
+msgstr ""
+
+#: build/index.js:10
+msgid "Custom Artwork Image and player position (left, center, right) are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "Blur"
+msgstr ""
+
+#: build/index.js:10
+msgid "Your own background image, colours for each part of the player and typography are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "Vintage textures, hover effects and time styling are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "Custom Branding (Poster Image, Background Image), Custom Color Overlays for visualizer and buttons are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "Palette"
+msgstr ""
+
+#: build/index.js:10
+msgid "Custom"
+msgstr ""
+
+#: build/index.js:10
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js:10
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:10
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:10
+msgid "Reset"
+msgstr ""
+
+#: build/index.js:10
+msgid "Color:"
+msgstr ""
+
+#: build/index.js:10
+msgid "Advanced Color control for every UI element, Hover Background Colors, Typography control (Station Name & Artist Name) are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "Advanced Color control for small elements, Hover Background Styles, Typography control (Station Name & Artist Name) are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "Station Name Typography (Font Control), Timestamp Typography & Color, Custom Textures are available in StreamCast Pro."
+msgstr ""
+
+#: build/index.js:10
+msgid "Please select a player type in settings!"
+msgstr ""
+
+#: build/index.js:10
+msgid "Enter your stream URL in the block settings (General tab) to show the player."
+msgstr ""
+
+#: build/block.json
 msgctxt "block title"
 msgid "StreamCast Block"
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block description"
 msgid "Play iceCast, Shoutcast, Radionomy, Radiojar, RadioCo and Audio Live stream in Wordpress."
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block keyword"
 msgid "audio player"
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block keyword"
 msgid "radio player"
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block keyword"
 msgid "streamcast"
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block keyword"
 msgid "live player"
 msgstr ""
 
-#: src/block.json
+#: build/block.json
 msgctxt "block keyword"
 msgid "live stream player"
 msgstr ""

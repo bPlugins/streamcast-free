@@ -14,7 +14,7 @@
   //
   // Constants
   //
-  var STREAMCAST_STREAMCAST_STREAMCAST_CSF   = STREAMCAST_STREAMCAST_STREAMCAST_CSF || {};
+  var STREAMCAST_STREAMCAST_CSF   = STREAMCAST_STREAMCAST_CSF || {};
 
   STREAMCAST_STREAMCAST_CSF.funcs = {};
 
@@ -1830,7 +1830,7 @@
         //
         //
         // Chosen init
-        if ( $this.find('.streamcast-csf--chosen').length ) {
+        if ( $this.find('.streamcast-csf--chosen').length && $.fn.chosen ) {
 
           var $chosen_selects = $this.find('select');
 
@@ -2400,7 +2400,7 @@
             $buttons.prop('disabled', true);
 
             window.wp.ajax.post( 'streamcast_csf_'+ $panel.data('unique') +'_ajax_save', {
-              data: $('#streamcast-csf-form').serializeJSONCSF()
+              data: $('#streamcast-csf-form').serializeJSONSTREAMCAST_STREAMCAST_CSF()
             })
             .done( function( response ) {
 
@@ -2987,6 +2987,10 @@
   // ChosenJS
   //
   $.fn.streamcast_csf_chosen = function() {
+    // bPlugins: Chosen is not bundled (deprecated); a select keeps the browser's own dropdown.
+    if ( ! $.fn.chosen ) {
+      return this;
+    }
     return this.each( function() {
 
       var $this       = $(this),

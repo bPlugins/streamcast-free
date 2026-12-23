@@ -40,16 +40,23 @@ class STREAMCAST_Main {
 		}, 5);
 		add_action('admin_enqueue_scripts', [__CLASS__, 'enqueue_admin_assets']);
 		add_action('admin_menu', [__CLASS__, 'add_help_pages']);
-		add_shortcode('stream', [__CLASS__, 'stream_shortcode']); 
+		// Kept: [stream] is used in posts since 1.0; renaming it would break them. [streamcast_stream] is the prefixed name.
+		add_shortcode('stream', [__CLASS__, 'stream_shortcode']);
+		add_shortcode('streamcast_stream', [__CLASS__, 'stream_shortcode']);
+		add_action('admin_init', [__CLASS__, 'delete_old_data']);
 		add_filter('plugin_action_links_' . plugin_basename(STREAMCAST_PLUGIN_FILE), [$this, 'add_action_links']);
 	}
 	
-	public static function load_metabox() {
-		if(class_exists('STREAMCAST_STREAMCAST_CSF')) { 
-			require_once STREAMCAST_PLUGIN_PATH . 'inc/class-streamcast-metabox.php';
+	/**
+	 * Once per update: delete the dismissal flag of the promotion banner that 2.4.9 had (the banner is gone).
+	 */
+	public static function delete_old_data() {
+		if ( get_option( 'streamcast_cleanup_version' ) === STREAMCAST_PLUGIN_VERSION ) {
+			return;
 		}
+		delete_metadata( 'user', 0, 'streamcast_promo_banner_dismissed_permanent', '', true );
+		update_option( 'streamcast_cleanup_version', STREAMCAST_PLUGIN_VERSION, false );
 	}
-
 
 
 	public static function enqueue_admin_assets($hook) {
@@ -61,13 +68,17 @@ class STREAMCAST_Main {
 			wp_enqueue_style('streamcast-admin-post-css', STREAMCAST_PLUGIN_DIR . 'build/admin-post.css', [], STREAMCAST_PLUGIN_VERSION);
 			wp_enqueue_style('streamcast-admin-css', STREAMCAST_PLUGIN_DIR . 'assets/admin.css', [], STREAMCAST_PLUGIN_VERSION); 
 			wp_enqueue_script('streamcast-admin-js', STREAMCAST_PLUGIN_DIR . 'assets/admin.js', ['jquery'], STREAMCAST_PLUGIN_VERSION, true);
+			wp_localize_script('streamcast-admin-js', 'streamcastAdmin', [
+				'copied'     => __('Copied!', 'streamcast'),
+				'copyFailed' => __('Press Ctrl+C to copy', 'streamcast'),
+			]);
 		}
 
 		if ('streamcast_page_streamcast' === $hook) {
 			wp_enqueue_style('streamcast-dashboard-css', STREAMCAST_PLUGIN_DIR . 'build/admin-dashboard.css', [], STREAMCAST_PLUGIN_VERSION);
 
 			$asset_file = include STREAMCAST_PLUGIN_PATH . 'build/admin-dashboard.asset.php';
-			wp_enqueue_script('streamcast-admin-dashboard', STREAMCAST_PLUGIN_DIR . 'build/admin-dashboard.js', array_merge($asset_file['dependencies'], ['wp-util']), STREAMCAST_PLUGIN_VERSION, true);
+			wp_enqueue_script('streamcast-admin-dashboard', STREAMCAST_PLUGIN_DIR . 'build/admin-dashboard.js', $asset_file['dependencies'], STREAMCAST_PLUGIN_VERSION, true);
 			wp_set_script_translations('streamcast-admin-dashboard', 'streamcast');
 		}
 	}
@@ -132,7 +143,7 @@ class STREAMCAST_Main {
 		ob_start();
 		?>
 		<div id="<?php echo esc_attr($player_id); ?>" class="streamcast-stream" style="width:200px;">
-			<audio class="streamcast-stream-audio" controls>
+			<audio class="streamcast-stream-audio" controls preload="none">
 				<source src="<?php echo esc_url($url); ?>" type="audio/mp3" />
 			</audio>
 		</div>

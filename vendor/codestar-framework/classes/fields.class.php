@@ -64,6 +64,29 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Fields' ) ) {
 
     }
 
+    /**
+     * bPlugins change: the markup the bundled fields print, for wp_kses() at each echo. Values inside it are
+     * already escaped with esc_attr() / esc_html(); this keeps the output to these tags and attributes.
+     */
+    public static function allowed_html() {
+      $common = array( 'class' => true, 'id' => true, 'style' => true, 'title' => true, 'data-*' => true, 'aria-label' => true );
+      return array(
+        'div'      => $common,
+        'span'     => $common,
+        'ul'       => $common,
+        'li'       => $common,
+        'label'    => $common + array( 'for' => true ),
+        'strong'   => array(),
+        'i'        => $common,
+        'br'       => array(),
+        'h4'       => $common,
+        'input'    => $common + array( 'type' => true, 'name' => true, 'value' => true, 'checked' => true, 'placeholder' => true, 'min' => true, 'max' => true, 'step' => true, 'readonly' => true, 'disabled' => true, 'autocomplete' => true, 'size' => true, 'maxlength' => true, 'pattern' => true, 'required' => true ),
+        'select'   => $common + array( 'name' => true, 'multiple' => true, 'disabled' => true, 'required' => true ),
+        'option'   => array( 'value' => true, 'selected' => true, 'disabled' => true ),
+        'optgroup' => array( 'label' => true ),
+      );
+    }
+
     public function field_before() {
       return ( ! empty( $this->field['before'] ) ) ? '<div class="streamcast-csf-before-text">'. $this->field['before'] .'</div>' : '';
     }
@@ -272,7 +295,7 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Fields' ) ) {
 
       // Array search by "term"
       if ( ! empty( $term ) && ! empty( $options ) && ! empty( $array_search ) ) {
-        // bPlugins change: the search term is quoted, so it is matched as text and not read as a pattern.
+        // bPlugins change: the search text is matched as plain text, not as a regular expression.
         $options = preg_grep( '/'. preg_quote( $term, '/' ) .'/i', $options );
       }
 

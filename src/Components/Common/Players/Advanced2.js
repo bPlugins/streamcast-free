@@ -24,7 +24,6 @@ const Advanced2 = ({ attributes, fetchedStationName }) => {
   } = radioPlayer;
   // The free player shows the bundled artwork and the time, centred. Custom artwork, hiding the time and
   // the position are StreamCast Pro settings.
-  const playerPosition = "center";
   const showTime = true;
 
   // Start at 65% volume.
@@ -92,7 +91,7 @@ const Advanced2 = ({ attributes, fetchedStationName }) => {
   };
 
   return (
-    <div className={`advanced-player align-${playerPosition}`}>
+    <div className="advanced-player streamcast-align-center">
       <div className="advanced-details">
         <div>
           <img src={defaultArtWorkImage} alt="" />

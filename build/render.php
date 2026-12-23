@@ -28,6 +28,21 @@ foreach ( array( 'stationName', 'welcomeMessage' ) as $streamcast_key ) {
 	}
 }
 
+// Colours and the width go into a style sheet, so only a real colour or width is kept (the same checks as the
+// shortcode and the block's view script).
+if ( class_exists( '\\StreamCast\\STREAMCAST_Shortcode' ) && isset( $streamcast_attributes['radioStyles'] ) && is_array( $streamcast_attributes['radioStyles'] ) ) {
+	$streamcast_styles = &$streamcast_attributes['radioStyles'];
+	foreach ( array( 'backgroundColor' => '#f09f8b', 'contentColor' => '#fff' ) as $streamcast_key => $streamcast_default ) {
+		if ( isset( $streamcast_styles[ $streamcast_key ] ) ) {
+			$streamcast_styles[ $streamcast_key ] = \StreamCast\STREAMCAST_Shortcode::safe_color( $streamcast_styles[ $streamcast_key ], $streamcast_default );
+		}
+	}
+	if ( isset( $streamcast_styles['playerWidth'] ) ) {
+		$streamcast_styles['playerWidth'] = \StreamCast\STREAMCAST_Shortcode::safe_width( $streamcast_styles['playerWidth'], '100%' );
+	}
+	unset( $streamcast_styles );
+}
+
 // Every player type is drawn by the block's view script from these attributes.
 ?>
-<div <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $id ); ?>' data-post-id='<?php echo esc_attr( (int) get_the_ID() ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $streamcast_attributes ) ); ?>'></div>
+<div <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $id ); ?>' data-post-id='<?php echo esc_attr( (int) get_the_ID() ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $streamcast_attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'></div>

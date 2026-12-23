@@ -19,7 +19,7 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Field_color' ) ) {
       $default_attr = ( ! empty( $this->field['default'] ) ) ? ' data-default-color="'. esc_attr( $this->field['default'] ) .'"' : '';
 
       echo wp_kses_post( $this->field_before() );
-      echo '<input type="text" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'" class="streamcast-csf-color"'. $default_attr . $this->field_attributes() .'/>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+      echo wp_kses( '<input type="text" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'" class="streamcast-csf-color"'. $default_attr . $this->field_attributes() .'/>', self::allowed_html() );
       echo wp_kses_post( $this->field_after() );
 
     }

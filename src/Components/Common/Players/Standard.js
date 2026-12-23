@@ -1,14 +1,38 @@
 import React, { useEffect, useRef, useState } from "react";
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import { decodeEntities } from "@wordpress/html-entities";
 import { PauseIcon, PlayIcon, VolumeUp, VolumeX } from "../../../utils/icons";
 import pauseIcon from "../../../../public/images/Pause_circle_icon.png";
 import playIcon from "../../../../public/images/Play_circle_icon.png";
 
 
+// The address of the stream: the stream URL itself, or for a .pls playlist the first entry (File1=) of the playlist.
+// The playlist is fetched only when the visitor presses Play.
+const isPlaylistURL = (url = "") => /\.pls(\?|#|$)/i.test(String(url).trim());
+
+const resolveStreamURL = async (url = "") => {
+  const text = String(url).trim();
+  if (!isPlaylistURL(text)) {
+    return text;
+  }
+  try {
+    const response = await fetch(text);
+    const body = await response.text();
+    for (const line of body.split("\n")) {
+      if (/^\s*file1=/i.test(line)) {
+        return line.replace(/^\s*file1=/i, "").trim();
+      }
+    }
+  } catch (error) {
+    // The playlist could not be read.
+  }
+  return "";
+};
+
+
 // The Standard player's skins (other than B Circle) use this player. It is part of
 // the plugin and keeps the width that was chosen for the player.
-const Classic = ({ src, stationName, welcomeMessage, width, playerPosition }) => {
+const Classic = ({ src, stationName, welcomeMessage, width }) => {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -44,12 +68,16 @@ const Classic = ({ src, stationName, welcomeMessage, width, playerPosition }) =>
     if (!audio || !src) return;
     setError(false);
     setLoading(true);
-    // Load the stream again so it starts live, not where it stopped.
-    audio.src = src;
-    audio.volume = volume;
-    audio.muted = muted;
-    audio
-      .play()
+    // A .pls playlist is read only now, when the visitor presses Play.
+    resolveStreamURL(src)
+      .then((url) => {
+        if (!url) throw new Error("No stream");
+        // Load the stream again so it starts live, not where it stopped.
+        audio.src = url;
+        audio.volume = volume;
+        audio.muted = muted;
+        return audio.play();
+      })
       .then(() => {
         setPlaying(true);
         setLoading(false);
@@ -74,7 +102,7 @@ const Classic = ({ src, stationName, welcomeMessage, width, playerPosition }) =>
 
   return (
     <div
-      className={`streamcast-classic align-${playerPosition || "center"}`}
+      className="streamcast-classic streamcast-align-center"
       style={style}
     >
       <button
@@ -129,117 +157,105 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
     welcomeMessage,
   } = radioPlayer;
   // The free player is centred; the position is a StreamCast Pro setting.
-  const playerPosition = "center";
   const skin = radioPlayer.skin || {};
+  const skinName = skin.name;
+  const streamText = typeof streamURL === "string" ? streamURL.trim() : "";
 
   const audioRef = useRef(null);
-  const [finalStreamURL, setFinalStreamURL] = useState("");
+  const circleRef = useRef(null);
 
-  // Handle .pls file parsing
+  // Set up Plyr for the B Circle skin. Nothing is downloaded before Play: the audio has preload="none", and a .pls
+  // playlist is read when Play is pressed.
   useEffect(() => {
-    const getStreamURL = async () => {
-      const ext = streamURL.split(".").pop();
-      if (ext === "pls") {
-        try {
-          const response = await fetch(streamURL);
-          const text = await response.text();
-          const lines = text.split("\n");
-          for (const line of lines) {
-            if (line.toLowerCase().includes("file1=")) {
-              const url = line.replace(/file1=/i, "").trim();
-              setFinalStreamURL(url);
-              return;
-            }
-          }
-        } catch (error) {
-          console.error("Error fetching the stream URL:", error);
-        }
-      } else {
-        setFinalStreamURL(streamURL.trim());
-      }
-    };
-
-    getStreamURL();
-  }, [streamURL]);
-
-  // Setup Plyr for b_circle
-  useEffect(() => {
-    if (skin.name === "b_circle" && finalStreamURL && audioRef.current) {
-      const audio = document.querySelector(".streamcast_custom_circle audio");
-      const player = new window.Plyr(audio, {
-        controls: `
-          <div class="plyr__controls">
-            <button  
-              class="plyr__control" 
-              aria-label="Play or pause"
-              data-plyr="play"
-              aria-pressed="false"
-            >
-              <img src=${pauseIcon} alt="" class="icon--pressed" aria-hidden="true" />
-              <img src=${playIcon} alt="" class="icon--not-pressed" aria-hidden="true" />
-              <span class="label--pressed plyr__tooltip" role="tooltip">Pause</span>
-              <span class="label--not-pressed plyr__tooltip" role="tooltip">Play</span>
-            </button>
-          </div>
-        `,
-      });
-
-      player.on("ready", function () {
-        const iconPressed = document.querySelector(".icon--pressed");
-        const iconNotPressed = document.querySelector(".icon--not-pressed");
-        let playing = true;
-
-        player.on("pause", function () {
-          player.play();
-          if (playing) {
-            player.muted = true;
-            playing = false;
-            iconNotPressed.style.display = "block";
-            iconPressed.style.display = "none";
-          } else {
-            iconNotPressed.style.display = "none";
-            iconPressed.style.display = "block";
-            playing = true;
-            player.muted = false;
-          }
-        });
-
-        player.on("play", function () {
-          if (player.volume === 0) {
-            player.volume = 0.5;
-          }
-          if (playing) {
-            player.muted = false;
-          }
-        });
-      });
+    const audio = audioRef.current;
+    const container = circleRef.current;
+    if (skinName !== "b_circle" || !streamText || !audio || !container || !window.Plyr) {
+      return;
     }
-  }, [skin, finalStreamURL]);
+
+    // The address that plays: known now for a stream URL, read from the playlist on the first Play for a .pls.
+    let streamSrc = isPlaylistURL(streamText) ? "" : streamText;
+    if (streamSrc) {
+      audio.src = streamSrc;
+    }
+
+    const player = new window.Plyr(audio, {
+      controls: `
+        <div class="plyr__controls">
+          <button
+            class="plyr__control"
+            aria-label="${__("Play or pause", "streamcast")}"
+            data-plyr="play"
+            aria-pressed="false"
+          >
+            <img src=${pauseIcon} alt="" class="icon--pressed" aria-hidden="true" />
+            <img src=${playIcon} alt="" class="icon--not-pressed" aria-hidden="true" />
+            <span class="label--pressed plyr__tooltip" role="tooltip">${__("Pause", "streamcast")}</span>
+            <span class="label--not-pressed plyr__tooltip" role="tooltip">${__("Play", "streamcast")}</span>
+          </button>
+        </div>
+      `,
+    });
+
+    // Play with no address loaded (the first Play of a .pls, or Play after a pause) loads the stream first, so a
+    // stream always starts live.
+    const onPlayClick = (event) => {
+      if (!event.target.closest('[data-plyr="play"]') || !audio.paused || audio.getAttribute("src")) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      (streamSrc ? Promise.resolve(streamSrc) : resolveStreamURL(streamText)).then((url) => {
+        if (!url) return;
+        streamSrc = url;
+        audio.src = url;
+        player.play();
+      });
+    };
+    container.addEventListener("click", onPlayClick, true);
+
+    // Pause stops the download of the live stream.
+    player.on("pause", () => {
+      audio.removeAttribute("src");
+      audio.load();
+    });
+    player.on("play", () => {
+      if (player.volume === 0) {
+        player.volume = 0.5;
+      }
+    });
+
+    return () => {
+      container.removeEventListener("click", onPlayClick, true);
+      player.destroy();
+    };
+  }, [skinName, streamText]);
 
   return (
     <section
       className="standard-container"
       role="region"
-      aria-label="Standard audio player"
+      aria-label={__("Standard audio player", "streamcast")}
     >
-      {skin.name === "b_circle" ? (
-        <div className="streamcast_custom_circle">
+      {skinName === "b_circle" ? (
+        <div className="streamcast_custom_circle" ref={circleRef}>
           <audio
             ref={audioRef}
             className="b_free"
-            src={finalStreamURL}
-            aria-label={`Audio stream for ${
+            preload="none"
+            aria-label={sprintf(
+              /* translators: %s: station name */
+              __("Audio stream for %s", "streamcast"),
               stationName
-            }`}
+            )}
           ></audio>
         </div>
       ) : (
         <Classic
-          src={finalStreamURL}
+          src={streamText}
           stationName={stationName}
           welcomeMessage={welcomeMessage}
           width={skin?.width}
-          playerPosition={playerPosition}
         />
       )}
     </section>

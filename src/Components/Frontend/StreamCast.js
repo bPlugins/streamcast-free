@@ -155,7 +155,7 @@ const StreamCast = ({ attributes, id, postId = 0 }) => {
   return (
     <>
       <Style attributes={attributes} id={id} />
-      <div className="streamcast-container" id={id}>
+      <div className="streamcast-container">
         {playerType === "standard" && (
           <Standard
             attributes={attributes}

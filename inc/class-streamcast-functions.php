@@ -62,16 +62,6 @@ class Functions {
 		. '</div>';
 	}
 
-	/**
-	 * Old name of pro_note(), kept so existing callers keep working.
-	 *
-	 * @param array $features List of ['name' => string, 'desc' => string].
-	 * @return string
-	 */
-	public static function shut_marquee( $features ) {
-		return self::pro_note( $features );
-	}
-
 }
 
 // Short helper for this plugin's own code. It is \StreamCast\streamcast_get_meta(), inside the namespace, as in earlier versions.

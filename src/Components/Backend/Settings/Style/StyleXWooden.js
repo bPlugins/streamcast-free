@@ -2,7 +2,7 @@ import { __experimentalUnitControl as UnitControl } from '@wordpress/components'
 import { __ } from '@wordpress/i18n';
 import { perUnit, pxUnit } from '../../../../../../bpl-tools/utils/options';
 import { ColorControl } from '../../../../../../bpl-tools/Components/ColorControl/ColorControl';
-import Notice from '../../../../../../bpl-tools/Components/Notice';
+import ProNotice from '../ProNotice';
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 
 const StyleXWooden = ({ attributes, setAttributes }) => {
@@ -35,9 +35,9 @@ const StyleXWooden = ({ attributes, setAttributes }) => {
             defaultColor='#ffffff'
         />
 
-        <Notice status='premium' isIcon={true}>
+        <ProNotice>
             {__('Station Name Typography (Font Control), Timestamp Typography & Color, Custom Textures are available in StreamCast Pro.', 'streamcast')}
-        </Notice>
+        </ProNotice>
 
     </>
 }

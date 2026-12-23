@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { updateData } from '../../../../../../bpl-tools/utils/functions'; 
 import { playerTypeOptions } from '../../../../utils/options';
 import { playerTypeSwitch } from '../../../../utils/functions'; 
-import Notice from '../../../../../../bpl-tools/Components/Notice';
+import ProNotice from '../ProNotice';
 
 const SettingsXAurora = ({ setAttributes, attributes }) => {
     const { radioPlayer } = attributes;
@@ -30,23 +30,21 @@ const SettingsXAurora = ({ setAttributes, attributes }) => {
                 onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "stationName") })}
             />
             <ToggleControl
-                className='mt20'
                 label={__('Fetch From URL', 'streamcast')}
                 checked={fetchNameFromUrl}
                 onChange={(e) => setAttributes({ radioPlayer: updateData(radioPlayer, e, "fetchNameFromUrl") })}
-                help="If station name can't access from URL then will use the given station name"
+                help={__("If the station name cannot be read from the URL, the station name above is used.", "streamcast")}
             />
 
             <TextControl
-                className="mt10"
                 label={__("Artist/FM Name*", "streamcast")}
                 value={welcomeMessage}
                 onChange={(val) => setAttributes({ radioPlayer: updateData(radioPlayer, val, "welcomeMessage") })}
             /> 
 
-            <Notice status='premium' isIcon={true}>
+            <ProNotice>
                 {__('Custom Artwork Image and player position (left, center, right) are available in StreamCast Pro.', 'streamcast')}
-            </Notice>
+            </ProNotice>
             
         </>
     )

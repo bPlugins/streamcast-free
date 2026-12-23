@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import React, { useState, useRef, useEffect } from "react";
 import {
   PlayIcon,
@@ -28,10 +29,13 @@ const EchoStream = ({ attributes, fetchedStationName }) => {
     )}`,
     twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(
       streamURL
-    )}&text=${encodeURIComponent("Listening to this awesome radio!")}`,
+    )}&text=${encodeURIComponent(__("Listening to this awesome radio!", "streamcast"))}`,
     email: `mailto:?subject=${encodeURIComponent(
-      "Check out this Radio"
-    )}&body=${encodeURIComponent("Listen here: " + streamURL)}`,
+      __("Check out this Radio", "streamcast")
+    )}&body=${encodeURIComponent(
+      // translators: %s: the stream URL.
+      sprintf(__("Listen here: %s", "streamcast"), streamURL)
+    )}`,
   };
 
   useEffect(() => {

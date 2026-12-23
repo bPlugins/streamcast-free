@@ -1,5 +1,8 @@
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
 const ESLintPlugin = require( 'eslint-webpack-plugin' );
+const TerserPlugin = require( 'terser-webpack-plugin' );
+const webpack = require( 'webpack' );
+const path = require( 'path' );
 
 const plugins = defaultConfig.plugins.filter( ( p ) => {
 	if (
@@ -30,6 +33,35 @@ class StripRemoteFontImports {
     });
   }
 }
+
+// Immer's minified error message points to a bit.ly short link. The built files point to the same page on GitHub
+// instead, so no URL shortener is shipped.
+class ReplaceShortLinks {
+	apply( compiler ) {
+		compiler.hooks.thisCompilation.tap( 'ReplaceShortLinks', ( compilation ) => {
+			const { Compilation, sources } = compiler.webpack;
+			compilation.hooks.processAssets.tap( { name: 'ReplaceShortLinks', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 1 }, ( assets ) => {
+				Object.keys( assets ).filter( ( name ) => name.endsWith( '.js' ) ).forEach( ( name ) => {
+					const js = assets[ name ].source().toString();
+					const cleaned = js.replace( /https:\/\/bit\.ly\/3cXEKWf/g, 'https://github.com/immerjs/immer/blob/main/src/utils/errors.ts' );
+					if ( cleaned !== js ) {
+						compilation.updateAsset( name, new sources.RawSource( cleaned ) );
+					}
+				} );
+			} );
+		} );
+	}
+}
+
+// The dashboard header and the Welcome overview of bpl-tools show a padlock and a crown on their "Upgrade Pro"
+// buttons. In this plugin's build they import src/admin-dashboard/utils/adminIcons.js instead, which shows an arrow.
+// bpl-tools itself is not changed.
+const DASHBOARD_ICON_IMPORTERS = /bpl-tools[\\/]Admin[\\/](Header|Welcome[\\/]Overview)$/;
+const freeDashboardIcons = new webpack.NormalModuleReplacementPlugin( /^(\.\.\/)+utils\/icons(\.js)?$/, ( resource ) => {
+	if ( DASHBOARD_ICON_IMPORTERS.test( resource.context ) ) {
+		resource.request = path.resolve( __dirname, 'src/admin-dashboard/utils/adminIcons.js' );
+	}
+} );
 
 // Removes the Google Fonts address and "Unlock" wording from this plugin's copy of the bpl-tools code (see the loader).
 const freeTextRule = {
@@ -76,6 +108,9 @@ module.exports = {
 			'react-router-dom': require( 'path' ).resolve( __dirname, 'node_modules/react-router-dom' ),
 		},
 	},
-	plugins: [ ...plugins, new StripRemoteFontImports(), new GuardAssetPhp() ],
-	optimization: {},
+	plugins: [ ...plugins, new StripRemoteFontImports(), new GuardAssetPhp(), new ReplaceShortLinks(), freeDashboardIcons ],
+	optimization: {
+		// Webpack's default minifier, but keep library licence banners and the "translators:" comments.
+		minimizer: [ new TerserPlugin( { terserOptions: { format: { comments: /translators:|@license|@preserve|^!/i } } } ) ],
+	},
 };

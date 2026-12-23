@@ -14,7 +14,7 @@
         border-radius: 3px;
     }
 
-    .tooltip {
+    .streamcast-tooltip {
         visibility: hidden;
         width: 140px;
         background-color: #555;
@@ -42,29 +42,10 @@
         }
     }
 
-    &:hover .tooltip {
+    &:hover .streamcast-tooltip {
         visibility: visible;
         opacity: 1;
     }
 
 
-}
-
-.preview-image-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    margin-right: 373px;
-    width: 100px;
-}
-
-.preview-image {
-    margin-right: 420px;
-}
-
-.preview-image img {
-    width: 40px;
-    max-width: 100px;
-    height: auto;
 }

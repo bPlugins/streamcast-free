@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
+import { __, sprintf } from "@wordpress/i18n";
 import demoPoster from "../../../../public/images/ultimate-poster.png";
 
-const Ultimate = ({ attributes, fetchedStationName }) => {
+const Ultimate = ({ attributes, id, fetchedStationName }) => {
   const { radioPlayer } = attributes;
   const {
     streamProvider,
@@ -15,6 +16,7 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
   // Other themes, colours and images are StreamCast Pro settings; Pro renders them itself.
   const progressActiveColor = "orangered";
 
+  const playerRef = useRef(null);
   const audioRef = useRef(null);
   const audioCtxRef = useRef(null);
   const sourceRef = useRef(null);
@@ -42,10 +44,26 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
   ) => {
     let finalStreamURL = "";
 
-    if (streamProvider === "shout-cast") {
-      finalStreamURL = `${streamURL}:${streamPort}/;`;
-    } else if (streamProvider === "ice-cast") {
-      finalStreamURL = `${streamURL}:${streamPort}/${streamMountPoint}`;
+    if (streamProvider === "shout-cast" || streamProvider === "ice-cast") {
+      // The port goes after the host name, also when the saved address has a path or ends with "/". An address
+      // that already names a port keeps it. Addresses that are not a full URL are joined as before.
+      let base = `${streamURL}:${streamPort}`;
+      let path = "/";
+      try {
+        const url = new URL(streamURL);
+        if (!url.port && streamPort) {
+          url.port = String(streamPort);
+        }
+        base = url.origin;
+        path = url.pathname;
+      } catch (e) {
+        // Not a full URL: keep the old joining.
+      }
+      if (streamProvider === "shout-cast") {
+        finalStreamURL = "/" === path ? `${base}/;` : `${base}${path}`;
+      } else {
+        finalStreamURL = `${base}${path.replace(/\/+$/, "")}/${streamMountPoint}`;
+      }
     } else {
       finalStreamURL = streamURL;
     }
@@ -66,225 +84,216 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
       initializeAudioContext();
     }
 
-    const allAudioPlayer = document.querySelectorAll(".bRadioPlayer");
+    // Every element is looked up inside this player only, so several Ultimate players on one page each control
+    // their own audio.
+    const audioPlayer = playerRef.current;
+    if (!audioPlayer) return;
 
-    Object.values(allAudioPlayer).map((audioPlayer) => {
-      const audioElement = audioPlayer.querySelector(`#bRadioAudio`);
-      const playPauseButton = document.querySelector(`.playPauseAudio`);
-      const volumeBar = document.querySelector(`.volumeBar`);
-      const volumeZero = document.querySelector(`.rangeControls .mute`);
-      const volumePlace = document.querySelector(`.rangeControls .volumePlace`);
-      const volumeHundred = document.querySelector(`.rangeControls .unMute`);
+    const audioElement = audioRef.current;
+    const playPauseButton = audioPlayer.querySelector(".playPauseAudio");
+    const volumeBar = audioPlayer.querySelector(".volumeBar");
+    const volumeZero = audioPlayer.querySelector(".rangeControls .mute");
+    const volumePlace = audioPlayer.querySelector(".rangeControls .volumePlace");
+    const volumeHundred = audioPlayer.querySelector(".rangeControls .unMute");
+    const visualizerCircleContainer = audioPlayer.querySelector(".visualizerCircle");
+    const visualizerBarContainer = audioPlayer.querySelector(".visualizerBar");
+    const visualizerToggle = audioPlayer.querySelector(".audioControl .visualizerToggle");
 
-      const isMobile = 544 > window.innerWidth; // Is Mobile
+    const isMobile = 544 > window.innerWidth; // Is Mobile
 
-      const audioState = {
-        isReplay: false,
-        isPaused: true,
-      };
+    const audioState = {
+      isReplay: false,
+      isPaused: true,
+    };
 
-      const audioPlayPause = () => {
-        if (audioState.isPaused) {
+    const audioPlayPause = () => {
+      if (audioState.isPaused) {
+        playPauseButton.innerHTML = pauseIcon;
+        audioElement.play();
+      } else {
+        if (audioState.isReplay) {
+          // Replay
           playPauseButton.innerHTML = pauseIcon;
-          audioRef.current.play();
-        } else {
-          if (audioState.isReplay) {
-            // Replay
-            playPauseButton.innerHTML = pauseIcon;
-            audioRef.current.play();
-            audioState.isReplay = false;
-            return;
-          }
-          playPauseButton.innerHTML = playIcon;
-          audioRef.current.pause();
+          audioElement.play();
+          audioState.isReplay = false;
+          return;
         }
+        playPauseButton.innerHTML = playIcon;
+        audioElement.pause();
+      }
 
-        audioState.isPaused = !audioState.isPaused;
-      };
+      audioState.isPaused = !audioState.isPaused;
+    };
 
-      playPauseButton.addEventListener("click", () => {
-        if (isChrome) {
-          audioCtxRef.current?.resume().then((res) => {
-            audioPlayPause();
-          });
-        } else {
+    playPauseButton.addEventListener("click", () => {
+      if (isChrome) {
+        audioCtxRef.current?.resume().then(() => {
           audioPlayPause();
+        });
+      } else {
+        audioPlayPause();
+      }
+    });
+
+    // Volume Control
+    volumeBar.value = 50;
+
+    const volumeBarStyle = (val) => {
+      volumeBar.style.background = `-webkit-gradient(linear, left top, right top, color-stop(${val}%,${progressActiveColor}), color-stop(${val}%, #fff))`;
+      volumeBar.style.background = `linear-gradient(90deg,${progressActiveColor} ${val}%, #fff ${val}%)`;
+
+      volumePlace.innerHTML = `${parseInt(val)}%`;
+    };
+
+    // Set Volume by clicking volume progress
+    volumeBar.addEventListener("input", (e) => {
+      volumeBar.value = e.target.value;
+      audioElement.volume = e.target.value / 100;
+
+      volumeBarStyle(e.target.value);
+    });
+
+    // Set Volume by clicking on the mute and unmute button
+    volumeZero.addEventListener("click", () => {
+      const interval = setInterval(() => {
+        if (volumeBar.value > 0) {
+          volumeBar.value--;
+          audioElement.volume = volumeBar.value / 100;
+
+          volumeBarStyle(volumeBar.value);
+        } else {
+          clearInterval(interval);
         }
       });
+    });
 
-      // Volume Control
-      volumeBar.value = 50;
+    volumeHundred.addEventListener("click", () => {
+      const interval = setInterval(() => {
+        if (volumeBar.value < 100) {
+          volumeBar.value++;
+          audioElement.volume = volumeBar.value / 100;
 
-      const volumeBarStyle = (val) => {
-        volumeBar.style.background = `-webkit-gradient(linear, left top, right top, color-stop(${val}%,${progressActiveColor}), color-stop(${val}%, #fff))`;
-        volumeBar.style.background = `linear-gradient(90deg,${progressActiveColor} ${val}%, #fff ${val}%)`;
-
-        volumePlace.innerHTML = `${parseInt(val)}%`;
-      };
-
-      // Set Volume by clicking volume progress
-      volumeBar.addEventListener("input", (e) => {
-        volumeBar.value = e.target.value;
-        audioElement.volume = e.target.value / 100;
-
-        volumeBarStyle(e.target.value);
+          volumeBarStyle(volumeBar.value);
+        } else {
+          clearInterval(interval);
+        }
       });
+    });
 
-      // Set Volume by clicking on the mute and unmute button
-      volumeZero.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          if (volumeBar.value > 0) {
-            volumeBar.value--;
-            audioElement.volume = volumeBar.value / 100;
+    const frequencyData = new Uint8Array(
+      analyserRef.current.frequencyBinCount
+    );
+    analyserRef.current.getByteFrequencyData(frequencyData);
 
-            volumeBarStyle(volumeBar.value);
-          } else {
-            clearInterval(interval);
-          }
-        });
-      });
+    // Visualize Circle
+    const visualizerCircle = () => {
+      const numberOfCircleEl = 360; // The number of circle elements that should be displayed
+      const circleEls = [];
 
-      volumeHundred.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          if (volumeBar.value < 100) {
-            volumeBar.value++;
-            audioElement.volume = volumeBar.value / 100;
+      // Create a set of pre-defined circle elements
+      for (let i = 0; i < numberOfCircleEl; i++) {
+        const circleEl = document.createElement("SPAN");
+        circleEl.setAttribute("class", "visualizerCircleEl");
+        visualizerCircleContainer.appendChild(circleEl);
+        circleEls.push(circleEl);
+      }
 
-            volumeBarStyle(volumeBar.value);
-          } else {
-            clearInterval(interval);
-          }
-        });
-      });
+      // This function has the task to adjust the circle elements heights according to the frequency data
+      const renderCircleFrame = () => {
+        // Stop when the circle visualizer was switched off
+        if (!circleEls[0].isConnected) {
+          return;
+        }
 
-      const frequencyData = new Uint8Array(
-        analyserRef.current.frequencyBinCount
-      );
-      analyserRef.current.getByteFrequencyData(frequencyData);
+        // Update our frequency data array with the latest frequency data
+        analyserRef.current.getByteFrequencyData(frequencyData);
 
-      // Visualize Circle
-      const visualizerCircleContainer = document.querySelector(
-        `#${audioPlayer.id} .visualizerCircle`
-      ); // Visualizer Circle container
-      const visualizerCircle = () => {
-        const numberOfCircleEl = 360; // The number of circle elements that should be displayed
-
-        // Create a set of pre-defined circle elements
         for (let i = 0; i < numberOfCircleEl; i++) {
-          const circleEl = document.createElement("SPAN");
-          circleEl.setAttribute("id", `circleEl${i}`);
-          circleEl.setAttribute("class", "visualizerCircleEl");
-          visualizerCircleContainer.appendChild(circleEl);
+          // Since the frequency data array is 1024 in length, we don't want to fetch
+          // the first numberOfCircleEl of values, but try and grab frequencies over the whole spectrum
+          const index = i + 40;
+          // fd is a frequency value between 0 and 255
+          const fd = frequencyData[index];
+
+          // If fd is undefined, default to 0, then make sure fd is at least 280
+          // This will make make a quiet frequency at least 280px high for visual effects
+          const initCircleElHeight = isMobile ? 206 : 280;
+
+          const circleElHeight = Math.max(
+            initCircleElHeight,
+            fd / 2 + initCircleElHeight || 0
+          );
+          circleEls[i].style.height = `${circleElHeight}px`;
+          circleEls[i].style.transform = `translate(-50%, -50%) rotate(${i - 90
+            }deg)`;
         }
 
-        // This function has the task to adjust the circle elements heights according to the frequency data
-        const renderCircleFrame = () => {
-          // Update our frequency data array with the latest frequency data
-          analyserRef.current.getByteFrequencyData(frequencyData);
-
-          for (let i = 0; i < numberOfCircleEl; i++) {
-            // Since the frequency data array is 1024 in length, we don't want to fetch
-            // the first numberOfCircleEl of values, but try and grab frequencies over the whole spectrum
-            const index = i + 40;
-            // fd is a frequency value between 0 and 255
-            const fd = frequencyData[index];
-
-            // Fetch the circle elements
-            const circleEl = document.querySelector(
-              `#${audioPlayer.id}  .visualizerCircle #circleEl${i}`
-            );
-            if (!circleEl) {
-              continue;
-            }
-
-            // If fd is undefined, default to 0, then make sure fd is at least 280
-            // This will make make a quiet frequency at least 280px high for visual effects
-            const initCircleElHeight = isMobile ? 206 : 280;
-
-            const circleElHeight = Math.max(
-              initCircleElHeight,
-              fd / 2 + initCircleElHeight || 0
-            );
-            circleEl.style.height = `${circleElHeight}px`;
-            circleEl.style.transform = `translate(-50%, -50%) rotate(${i - 90
-              }deg)`;
-          }
-
-          // At the next animation frame, call ourselves
-          requestAnimationFrame(renderCircleFrame);
-        };
-        renderCircleFrame();
+        // At the next animation frame, call ourselves
+        requestAnimationFrame(renderCircleFrame);
       };
+      renderCircleFrame();
+    };
 
-      // Visualizer Bar
-      const visualizerBarContainer = document.querySelector(
-        `#${audioPlayer.id} .visualizerBar`
-      ); // Visualizer Bar container
-      const visualizerBar = () => {
-        const numberOfBarEl = 50; // The number of bar elements that should be displayed
+    // Visualizer Bar
+    const visualizerBar = () => {
+      const numberOfBarEl = 50; // The number of bar elements that should be displayed
+      const barEls = [];
 
-        // Create a set of pre-defined bar elements
+      // Create a set of pre-defined bar elements
+      for (let i = 0; i < numberOfBarEl; i++) {
+        const barEl = document.createElement("SPAN");
+        barEl.setAttribute("class", "visualizerBarEl");
+        visualizerBarContainer.appendChild(barEl);
+        barEls.push(barEl);
+      }
+
+      // This function has the task to adjust the bar elements heights according to the frequency data
+      const renderBarFrame = () => {
+        // Stop when the bar visualizer was switched off
+        if (!barEls[0].isConnected) {
+          return;
+        }
+
+        // Update our frequency data array with the latest frequency data
+        analyserRef.current.getByteFrequencyData(frequencyData);
+
         for (let i = 0; i < numberOfBarEl; i++) {
-          const barEl = document.createElement("SPAN");
-          barEl.setAttribute("id", `barEl${i}`);
-          barEl.setAttribute("class", "visualizerBarEl");
-          visualizerBarContainer.appendChild(barEl);
+          // Since the frequency data array is 1024 in length, we don't want to fetch
+          // the first numberOfBarEl of values, but try and grab frequencies over the whole spectrum
+          const index = (i + 10) * 10;
+          // fd is a frequency value between 0 and 255
+          const fd = frequencyData[index];
+
+          // If fd is undefined, default to 0, then make sure fd is at least 2
+          // This will make make a quiet frequency at least 2px high for visual effects
+          const barElHeight = Math.max(2, fd || 0);
+          barEls[i].style.height = `${barElHeight}px`;
         }
 
-        // This function has the task to adjust the bar elements heights according to the frequency data
-        const renderBarFrame = () => {
-          // Update our frequency data array with the latest frequency data
-          analyserRef.current.getByteFrequencyData(frequencyData);
-
-          for (let i = 0; i < numberOfBarEl; i++) {
-            // Since the frequency data array is 1024 in length, we don't want to fetch
-            // the first numberOfBarEl of values, but try and grab frequencies over the whole spectrum
-            const index = (i + 10) * 10;
-            // fd is a frequency value between 0 and 255
-            const fd = frequencyData[index];
-
-            // Fetch the bar elements DIV element
-            const barEl = document.querySelector(
-              `#${audioPlayer.id} .visualizerBar #barEl${i}`
-            );
-            if (!barEl) {
-              continue;
-            }
-
-            // If fd is undefined, default to 0, then make sure fd is at least 2
-            // This will make make a quiet frequency at least 2px high for visual effects
-            const barElHeight = Math.max(2, fd || 0);
-            barEl.style.height = `${barElHeight}px`;
-          }
-
-          // At the next animation frame, call ourselves
-          requestAnimationFrame(renderBarFrame);
-        };
-        renderBarFrame();
+        // At the next animation frame, call ourselves
+        requestAnimationFrame(renderBarFrame);
       };
+      renderBarFrame();
+    };
 
-      // Toggle between visualizer
-      const visualizerToggle = document.querySelector(
-        `#${audioPlayer.id} .audioControl .visualizerToggle`
-      );
-      let isNumber = 0;
-      visualizerToggle.addEventListener("click", () => {
-        isNumber === 2 ? (isNumber = 0) : isNumber++;
+    // Toggle between visualizer
+    let isNumber = 0;
+    visualizerToggle.addEventListener("click", () => {
+      isNumber === 2 ? (isNumber = 0) : isNumber++;
 
-        switch (isNumber) {
-          case 0:
-            visualizerBarContainer.innerHTML = "";
-            visualizerCircleContainer.innerHTML = "";
-            break;
-          case 1:
-            visualizerCircle();
-            visualizerBarContainer.innerHTML = "";
-            break;
-          case 2:
-            visualizerBar();
-            visualizerCircleContainer.innerHTML = "";
-        }
-      });
+      switch (isNumber) {
+        case 0:
+          visualizerBarContainer.innerHTML = "";
+          visualizerCircleContainer.innerHTML = "";
+          break;
+        case 1:
+          visualizerCircle();
+          visualizerBarContainer.innerHTML = "";
+          break;
+        case 2:
+          visualizerBar();
+          visualizerCircleContainer.innerHTML = "";
+      }
     });
   }, []);
 
@@ -292,14 +301,17 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
     <section
       className="ultimate-container"
       role="region"
-      aria-label="Ultimate audio player"
+      aria-label={__("Ultimate audio player", "streamcast")}
     >
-      <div id="bRadioPlayer" className="bRadioPlayer dodgerBlue">
+      <div ref={playerRef} className="bRadioPlayer dodgerBlue">
         <div className="imageHolder">
           <img
             src={demoPoster}
-            alt={`${fetchNameFromUrl ? fetchedStationName : stationName
-              } station poster`}
+            alt={sprintf(
+              /* translators: %s: station name */
+              __("%s station poster", "streamcast"),
+              fetchNameFromUrl ? fetchedStationName : stationName
+            )}
           />
           <div className="visualizerCircle" aria-hidden="true"></div>
         </div>
@@ -309,25 +321,25 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
         </div>
 
         <label
-          htmlFor="volumeBar"
+          htmlFor={`${id}-volume`}
           className="sr-only"
           style={{ display: "none" }}
         >
-          Volume
+          {__("Volume", "streamcast")}
         </label>
         <input
-          id="volumeBar"
+          id={`${id}-volume`}
           className="volumeBar"
           type="range"
           min="0"
           max="100"
           step="0.001"
           defaultValue="50"
-          aria-label="Volume control"
+          aria-label={__("Volume control", "streamcast")}
         />
 
         <div className="rangeControls">
-          <button className="mute" aria-label="Mute audio">
+          <button className="mute" aria-label={__("Mute audio", "streamcast")}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="42"
@@ -343,7 +355,7 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
             50%
           </span>
 
-          <button className="unMute" aria-label="Unmute audio">
+          <button className="unMute" aria-label={__("Unmute audio", "streamcast")}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="42"
@@ -358,7 +370,7 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
         <div className="audioControl">
           <button
             className="visualizerToggle"
-            aria-label="Toggle audio visualizer"
+            aria-label={__("Toggle audio visualizer", "streamcast")}
             aria-pressed="false"
           >
             <svg
@@ -376,7 +388,7 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
 
           <button
             className="playPauseAudio"
-            aria-label="Play audio"
+            aria-label={__("Play audio", "streamcast")}
             aria-pressed="false"
           >
             <svg
@@ -389,7 +401,7 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
             </svg>
           </button>
 
-          <button className="live" aria-label="Live indicator" disabled>
+          <button className="live" aria-label={__("Live indicator", "streamcast")} disabled>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="42"
@@ -409,14 +421,16 @@ const Ultimate = ({ attributes, fetchedStationName }) => {
         <div className="visualizerBar" aria-hidden="true"></div>
 
         <audio
-          id="bRadioAudio"
           className="bRadioAudio"
           crossOrigin="anonymous"
           preload="none"
           ref={audioRef}
           style={{ height: 0, width: 0, opacity: 0 }}
-          aria-label={`Audio stream for ${fetchNameFromUrl ? fetchedStationName : stationName
-            }`}
+          aria-label={sprintf(
+            /* translators: %s: station name */
+            __("Audio stream for %s", "streamcast"),
+            fetchNameFromUrl ? fetchedStationName : stationName
+          )}
         >
           <source
             src={getFinalStreamURL(

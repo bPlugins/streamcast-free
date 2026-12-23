@@ -25,7 +25,7 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Field_number' ) ) {
 
       echo wp_kses_post( $this->field_before() );
       echo '<div class="streamcast-csf--wrap">';
-      echo '<input type="number" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .' min="'. esc_attr( $args['min'] ) .'" max="'. esc_attr( $args['max'] ) .'" step="'. esc_attr( $args['step'] ) .'"/>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+      echo wp_kses( '<input type="number" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .' min="'. esc_attr( $args['min'] ) .'" max="'. esc_attr( $args['max'] ) .'" step="'. esc_attr( $args['step'] ) .'"/>', self::allowed_html() );
       echo ( ! empty( $args['unit'] ) ) ? '<span class="streamcast-csf--unit">'. esc_attr( $args['unit'] ) .'</span>' : '';
       echo '</div>';
       echo wp_kses_post( $this->field_after() );

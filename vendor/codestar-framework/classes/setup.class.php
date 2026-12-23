@@ -67,6 +67,9 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
       // Init action
       do_action( 'streamcast_csf_init' );
 
+      // Setup textdomain
+      self::textdomain();
+
       add_action( 'after_setup_theme', array( 'STREAMCAST_STREAMCAST_CSF', 'setup' ) );
       add_action( 'init', array( 'STREAMCAST_STREAMCAST_CSF', 'setup' ) );
       add_action( 'switch_theme', array( 'STREAMCAST_STREAMCAST_CSF', 'setup' ) );
@@ -170,7 +173,7 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
       // Setup taxonomy option framework
       $params = array();
       if ( class_exists( 'STREAMCAST_STREAMCAST_CSF_Taxonomy_Options' ) && ! empty( self::$args['taxonomy_options'] ) ) {
-        $taxonomy = ( isset( $_GET['taxonomy'] ) ) ? sanitize_text_field( wp_unslash( $_GET['taxonomy'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $taxonomy = ( isset( $_GET['taxonomy'] ) ) ? sanitize_text_field( wp_unslash( $_GET['taxonomy'] ) ) : '';
         foreach ( self::$args['taxonomy_options'] as $key => $value ) {
           if ( ! empty( self::$args['sections'][$key] ) && ! isset( self::$inited[$key] ) ) {
 
@@ -298,12 +301,12 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
     }
 
     // Set directory constants
-    // bPlugins change: the framework always sits in this plugin's vendor folder, so its path and URL are built from
-    // the plugin's own path and URL (also right for renamed, symlinked or moved plugin folders).
     public static function constants() {
 
-      self::$dir = untrailingslashit( STREAMCAST_PLUGIN_PATH ) . '/vendor/codestar-framework';
-      self::$url = STREAMCAST_PLUGIN_DIR . 'vendor/codestar-framework';
+      // bPlugins: build the URL with plugins_url() instead of guessing it from WP_PLUGIN_DIR and hardcoded host paths.
+      // This copy of the framework always lives inside the plugin (vendor/codestar-framework).
+      self::$dir = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
+      self::$url = untrailingslashit( plugins_url( '', dirname( self::$file ) ) );
 
     }
 
@@ -373,64 +376,25 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
       // Include free version classes
       self::include_plugin_file( 'classes/abstract.class.php'      );
       self::include_plugin_file( 'classes/fields.class.php'        );
-      self::include_plugin_file( 'classes/admin-options.class.php' );
 
-      // Include premium version classes
+      // bPlugins: only the Metabox class of the Premium edition is used by this plugin (the options page and the other
+      // classes were removed).
       if ( self::$premium ) {
-        self::include_plugin_file( 'classes/customize-options.class.php' );
         self::include_plugin_file( 'classes/metabox-options.class.php'   );
-        self::include_plugin_file( 'classes/nav-menu-options.class.php'  );
-        self::include_plugin_file( 'classes/profile-options.class.php'   );
-        self::include_plugin_file( 'classes/shortcode-options.class.php' );
-        self::include_plugin_file( 'classes/taxonomy-options.class.php'  );
-        self::include_plugin_file( 'classes/widget-options.class.php'    );
-        self::include_plugin_file( 'classes/comment-options.class.php'   );
       }
 
       // Include all framework fields
+      // bPlugins change: only the field types the StreamCast player meta box uses are bundled.
       $fields = apply_filters( 'streamcast_csf_fields', array(
-        'accordion',
-        'background',
-        'backup',
-        'border',
         'button_set',
-        'callback',
-        'checkbox',
-        'code_editor',
         'color',
-        'color_group',
         'content',
-        'date',
-        'datetime',
-        'dimensions',
-        'fieldset',
-        'gallery',
-        'group',
-        'heading',
-        'icon',
-        'image_select',
-        'link_color',
-        'map',
-        'media',
-        'notice',
         'number',
-        'palette',
         'radio',
-        'repeater',
         'select',
-        'slider',
-        'sortable',
-        'sorter',
-        'spacing',
         'spinner',
-        'subheading',
-        'submessage',
         'switcher',
-        'tabbed',
         'text',
-        'textarea',
-        'upload',
-        'wp_editor',
       ) );
 
       if ( ! empty( $fields ) ) {
@@ -441,6 +405,11 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
         }
       }
 
+    }
+
+    // Setup textdomain
+    public static function textdomain() {
+      // bPlugins: the framework's old translation files were removed; its texts are translated with the plugin (streamcast).
     }
 
     // Set all of used fields
@@ -553,19 +522,18 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
       wp_enqueue_style( 'wp-color-picker' );
       wp_enqueue_script( 'wp-color-picker' );
 
-      // Font awesome 4 and 5 loader
-      if ( apply_filters( 'streamcast_csf_fa4', false ) ) {
-        wp_enqueue_style( 'streamcast-csf-fa', self::include_plugin_url( 'assets/vendor/font-awesome/4.7.0/css/font-awesome.min.css' ), array(), '4.7.0', 'all' );
-      } else {
-        wp_enqueue_style( 'streamcast-csf-fa5', self::include_plugin_url( 'assets/vendor/fontawesome-free/5.15.4/css/all.min.css' ), array(), '5.15.5', 'all' );
-        wp_enqueue_style( 'streamcast-csf-fa5-v4-shims', self::include_plugin_url( 'assets/vendor/fontawesome-free/5.15.4/css/v4-shims.min.css' ), array(), '5.15.5', 'all' );
-      }
+      // bPlugins change: Font Awesome is not loaded or bundled. The few icons the framework shows here use WordPress's
+      // Dashicons font (assets/css/icons.css, enqueued after the main style below).
+      wp_enqueue_style( 'dashicons' );
 
       // Check for developer mode
       $min = ( self::$premium && SCRIPT_DEBUG ) ? '' : '.min';
 
       // Main style
       wp_enqueue_style( 'streamcast', self::include_plugin_url( 'assets/css/style'. $min .'.css' ), array(), self::$version, 'all' );
+
+      // bPlugins: Dashicons for the framework's icons (built from this file's folder, like the main style's own copy).
+      wp_enqueue_style( 'streamcast-csf-icons', plugins_url( 'assets/css/icons.css', __DIR__ ), array( 'streamcast', 'dashicons' ), self::$version, 'all' );
 
       // Main RTL styles
       if ( is_rtl() ) {
@@ -609,11 +577,11 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
 
     }
 
-    // Add typography enqueue styles to front page
+    // Add typography enqueue styles to front page.
+    // bPlugins: disabled. It loaded fonts from fonts.googleapis.com / ajax.googleapis.com without the visitor's consent,
+    // and this plugin has no typography fields.
     public static function add_typography_enqueue_styles() {
-
-      // Remote Google Fonts loading was removed: fonts are never requested from third parties.
-
+      return;
     }
 
     // Add admin body class
@@ -631,7 +599,7 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
     public static function add_custom_css() {
 
       if ( ! empty( self::$css ) ) {
-        echo '<style type="text/css">'. wp_strip_all_tags( self::$css ) .'</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo '<style type="text/css">'. wp_strip_all_tags( self::$css ) .'</style>';
       }
 
     }
@@ -691,7 +659,7 @@ if ( ! class_exists( 'STREAMCAST_STREAMCAST_CSF_Setup' ) ) {
       }
 
       // These attributes has been sanitized above.
-      echo '<div class="streamcast-csf-field streamcast-csf-field-'. $field_type . $is_pseudo . $class . $visible .'"'. $depend .'>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+      echo wp_kses( '<div class="streamcast-csf-field streamcast-csf-field-'. esc_attr( $field_type . $is_pseudo . $class . $visible ) .'"'. $depend .'>', STREAMCAST_STREAMCAST_CSF_Fields::allowed_html() );
 
       if ( ! empty( $field_type ) ) {
 
