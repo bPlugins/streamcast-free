@@ -264,7 +264,7 @@ Apart from the stream you enter, this plugin connects to the following services:
 
 The bundled Plyr library can play YouTube and Vimeo videos and Google IMA ads, but StreamCast never uses those features: Plyr only plays the audio stream you enter, so nothing is loaded from YouTube, Vimeo or Google.
 
-The player images and the dashboard page images (including the plugin icon and banner) are bundled with the plugin and are not loaded from other sites.
+The player images and the dashboard page images (including the plugin icon and banner) are bundled with the plugin and are not loaded from other sites. The default player images in `public/images` (the ON AIR poster and artwork, and the B Circle play and pause buttons) were drawn by bPlugins for StreamCast and are licensed GPLv2 or later, like the plugin.
 
 Share buttons in the player (Facebook, Twitter/X) only open the network's share page when a visitor clicks them. Facebook: [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/). X: [Terms](https://x.com/en/tos), [Privacy Policy](https://x.com/en/privacy).
 
@@ -325,6 +325,7 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **Privacy:** The B Circle skin, [stream] and .pls playlists connect to the stream only when Play is pressed.
 * **Changed:** Freemius opens its opt-in page only on the first activation and shows its notice only on the Plugins and StreamCast screens.
 * **Changed:** New shortcode names [streamcast_player] and [streamcast_stream]. [radio_player] and [stream] keep working.
+* **Changed:** The default ON AIR and play/pause images are redrawn by bPlugins (GPLv2 or later).
 * **Removed:** The bundled background image with a radio brand logo, the crown icons, unused code and styles, and a duplicate old Plyr stylesheet.
 * **Fix:** Several Ultimate and B Circle players work on one page, B Circle stops downloading when paused, Ultimate adds the port to the right place, EchoStream text stays readable on the default background, and the Our Plugins tab works on WordPress 6.3.
 * **Update:** Freemius 2.13.5, Immer 11.2.16 and React Router 7.18.8. All texts can be translated.

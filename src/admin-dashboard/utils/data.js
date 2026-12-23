@@ -102,6 +102,7 @@ export const welcomeInfo = ( adminUrl ) => {
 					'<strong>Privacy:</strong> The B Circle skin, [stream] and .pls playlists connect to the stream only when Play is pressed.',
 					'<strong>Changed:</strong> Freemius opens its opt-in page only on the first activation and shows its notice only on the Plugins and StreamCast screens.',
 					'<strong>Changed:</strong> New shortcode names [streamcast_player] and [streamcast_stream]. [radio_player] and [stream] keep working.',
+					'<strong>Changed:</strong> The default ON AIR and play/pause images are redrawn by bPlugins (GPLv2 or later).',
 					'<strong>Removed:</strong> The bundled background image with a radio brand logo, the crown icons, unused code and styles, and a duplicate old Plyr stylesheet.',
 					'<strong>Fix:</strong> Several Ultimate and B Circle players work on one page, B Circle stops downloading when paused, Ultimate adds the port to the right place, EchoStream text stays readable on the default background, and the Our Plugins tab works on WordPress 6.3.',
 					'<strong>Update:</strong> Freemius 2.13.5, Immer 11.2.16 and React Router 7.18.8. All texts can be translated.',
