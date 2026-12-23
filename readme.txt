@@ -236,7 +236,7 @@ Please report security bugs found in the source code of the StreamCast plugin th
 
 The full, human-readable source code of this plugin (including the React/JavaScript that is compiled into the `build/` folder) is available on GitHub: https://github.com/bPlugins/streamcast-free (release tag `v2.4.11`: https://github.com/bPlugins/streamcast-free/tree/v2.4.11).
 
-Release 2.4.10 on WordPress.org is built from tag v2.4.10 (8439f35); the GitHub release zip was replaced on 13 December 2026. Earlier releases are tagged v2.4.9 (0e38564), v2.4.8 (4a58ede) and v2.4.7 (5c0be7a; the 2.4.7 readme on WordPress.org lacks one full stop in the description).
+Release 2.4.10 on WordPress.org is built from tag v2.4.10 (8439f35); the GitHub release zip was replaced on 13 December 2026.
 
 How to build it:
 
