@@ -14,7 +14,7 @@
     "build": "wp-scripts build && npm run i18n && gulp package"
   },
   "dependencies": {
-    "immer": "^11.2.16",
+    "immer": "^11.2.26",
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {

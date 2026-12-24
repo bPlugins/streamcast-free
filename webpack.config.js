@@ -71,6 +71,26 @@ const freeTextRule = {
 	use: [ require.resolve( './bin/free-text-loader.js' ) ],
 };
 
+// The block editor bundle loads on every editor screen. The bpl-tools class names in it (bPlButton, bPlColor...)
+// get a "streamcast-" prefix in both its CSS and its JS, so they cannot clash with other plugins that use another
+// bpl-tools version. bpl-tools itself is not changed.
+class PrefixEditorLibraryClasses {
+	apply( compiler ) {
+		compiler.hooks.thisCompilation.tap( 'PrefixEditorLibraryClasses', ( compilation ) => {
+			const { Compilation, sources } = compiler.webpack;
+			compilation.hooks.processAssets.tap( { name: 'PrefixEditorLibraryClasses', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, ( assets ) => {
+				Object.keys( assets ).filter( ( name ) => /^index(-rtl)?\.(js|css)$/.test( name ) ).forEach( ( name ) => {
+					const code = assets[ name ].source().toString();
+					const prefixed = code.replace( /(^|[^\w-])bPl([A-Z][\w-]*)/g, '$1streamcast-bPl$2' );
+					if ( prefixed !== code ) {
+						compilation.updateAsset( name, new sources.RawSource( prefixed ) );
+					}
+				} );
+			} );
+		} );
+	}
+}
+
 // Every *.asset.php file starts with an ABSPATH check, like the plugin's other PHP files.
 class GuardAssetPhp {
 	apply( compiler ) {
@@ -108,7 +128,7 @@ module.exports = {
 			'react-router-dom': require( 'path' ).resolve( __dirname, 'node_modules/react-router-dom' ),
 		},
 	},
-	plugins: [ ...plugins, new StripRemoteFontImports(), new GuardAssetPhp(), new ReplaceShortLinks(), freeDashboardIcons ],
+	plugins: [ ...plugins, new StripRemoteFontImports(), new GuardAssetPhp(), new ReplaceShortLinks(), new PrefixEditorLibraryClasses(), freeDashboardIcons ],
 	optimization: {
 		// Webpack's default minifier, but keep library licence banners and the "translators:" comments.
 		minimizer: [ new TerserPlugin( { terserOptions: { format: { comments: /translators:|@license|@preserve|^!/i } } } ) ],

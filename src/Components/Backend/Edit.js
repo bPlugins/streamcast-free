@@ -98,7 +98,7 @@ const Edit = (props) => {
             stream?.title ||
             stream?.song ||
             stream?.server_name ||
-            "No Title Available";
+            __("No Title Available", "streamcast");
           return title;
         }
       }

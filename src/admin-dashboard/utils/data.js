@@ -11,7 +11,7 @@ export const dashboardInfo = ( info ) => {
 	return {
 		name: 'StreamCast',
 		displayName: __( 'StreamCast - Live Radio Streaming Player', 'streamcast' ),
-		description: __( 'A simple, accessible, user-friendly and fully customizable radio player for WordPress. You can play iceCast, Shoutcast, Radionomy, Radiojar, RadioCo Live stream in WordPress website using shortcode.', 'streamcast' ),
+		description: __( 'A simple, accessible, user-friendly and fully customizable radio player for WordPress. You can play iceCast, Shoutcast, Radiojar, RadioCo Live stream in WordPress website using shortcode.', 'streamcast' ),
 		slug,
 		version,
 		adminUrl,
@@ -25,7 +25,7 @@ export const dashboardInfo = ( info ) => {
 			org: `https://wordpress.org/plugins/${ slug }/`,
 			landing: `https://bplugins.com/products/${ slug }/`,
 			docs: `https://bplugins.com/docs/${ slug }/`,
-			pricing: `https://bplugins.com/products/${ slug }/pricing`,
+			pricing: 'https://bplugins.com/products/streamcast-radio-player/pricing/',
 			featureRequest: `https://bplugins.com/products/streamcast-radio-player/roadmap-and-ideas/`,
 		},
 		freemius: {
@@ -94,18 +94,21 @@ export const welcomeInfo = ( adminUrl ) => {
 		},
 		changelogs: [
 			{
-				version: '2.4.11 - 23 December 2026',
+				version: '2.4.11 - 24 December 2026',
 				type: 'Fix',
 				list: [
+					'<strong>Security:</strong> The [stream] player starts Plyr only on its own audio element and ignores Plyr settings typed into a post. The block starts only players the plugin printed. Cached stream titles are capped at 300 characters.',
+					'<strong>Changed:</strong> Each volume slider has its own id, editor and admin class names use the streamcast prefix, and Pro notes use their own style.',
+					'<strong>Fix:</strong> The shortcode copy button copies the whole shortcode, See Pro features works for editors, and the Feature Comparison shows the Standard player in Pro.',
 					'<strong>Security:</strong> Block and shortcode colours and widths accept only real colour and size values. Player data is encoded safely, so a quote in a station name no longer stops the players. The title lookup rejects malformed requests, uses only 200 answers and remembers failed lookups for a minute.',
 					'<strong>Security:</strong> The bundled Codestar framework escapes its output and reads form data safely. Its unused parts (Font Awesome, flatpickr, Chosen and unused option types) are removed.',
 					'<strong>Privacy:</strong> The B Circle skin, [stream] and .pls playlists connect to the stream only when Play is pressed.',
 					'<strong>Changed:</strong> Freemius opens its opt-in page only on the first activation and shows its notice only on the Plugins and StreamCast screens.',
 					'<strong>Changed:</strong> New shortcode names [streamcast_player] and [streamcast_stream]. [radio_player] and [stream] keep working.',
-					'<strong>Changed:</strong> The default ON AIR and play/pause images are redrawn by bPlugins (GPLv2 or later).',
+					'<strong>Changed:</strong> The default ON AIR and play/pause images are redrawn by bPlugins (GPLv2 or later). Radionomy (closed) is no longer listed.',
 					'<strong>Removed:</strong> The bundled background image with a radio brand logo, the crown icons, unused code and styles, and a duplicate old Plyr stylesheet.',
 					'<strong>Fix:</strong> Several Ultimate and B Circle players work on one page, B Circle stops downloading when paused, Ultimate adds the port to the right place, EchoStream text stays readable on the default background, and the Our Plugins tab works on WordPress 6.3.',
-					'<strong>Update:</strong> Freemius 2.13.5, Immer 11.2.16 and React Router 7.18.8. All texts can be translated.',
+					'<strong>Update:</strong> Freemius 2.13.5, Immer 11.2.26 and React Router 7.18.8. All texts can be translated.',
 				],
 			},
 			{
@@ -372,119 +375,7 @@ export const productInfo = {
 					title: __( 'Minimal Player', 'streamcast' ),
 				},
 				{
-					title: __( 'Standard Player (80+ Radio Skins)', 'streamcast' ),
-				},
-				{
-					title: __( 'Advanced Player', 'streamcast' ),
-				},
-				{
-					title: __( 'Ultimate Player', 'streamcast' ),
-				},
-				{
-					title: __( 'AuroraPlay', 'streamcast' ),
-				},
-				{
-					title: __( 'EchoStream Player', 'streamcast' ),
-				},
-				{
-					title: __( 'Wooden Player', 'streamcast' ),
-				},
-				{
-					title: __( 'Responsive Player Layouts', 'streamcast' ),
-				},
-				{
-					title: __( 'Player Position (Left, Center, Right)', 'streamcast' ),
-				},
-				{
-					title: __( 'Auto Play &amp; Initial Volume Control', 'streamcast' ),
-				},
-				{
-					title: __( 'Fetch Station Name from URL', 'streamcast' ),
-				},
-				{
-					title: __( 'Full Metadata Fetching (Artist &amp; Track Name)', 'streamcast' ),
-				},
-				{
-					title: __( 'Custom Artwork Image (94x94 px)', 'streamcast' ),
-				},
-				{
-					title: __( 'Show/Hide Play Time', 'streamcast' ),
-				},
-				{
-					title: __( 'Background Color (AuroraPlay, Wooden; Advanced via the shortcode background attribute)', 'streamcast' ),
-				},
-				{
-					title: __( 'Background Color Picker for the Advanced Player', 'streamcast' ),
-				},
-				{
-					title: __( 'Background Image Support', 'streamcast' ),
-				},
-				{
-					title: __( 'Custom Branding (Poster Image)', 'streamcast' ),
-				},
-				{
-					title: __( 'Audio Visualizer', 'streamcast' ),
-				},
-				{
-					title: __( 'More Ultimate Themes (Bittersweet, Lightsea Green)', 'streamcast' ),
-				},
-				{
-					title: __( 'Custom Color Overlays (Visualizer &amp; Buttons)', 'streamcast' ),
-				},
-				{
-					title: __( 'Advanced Color Control for UI Elements', 'streamcast' ),
-				},
-				{
-					title: __( 'Hover Background Colors &amp; Styles', 'streamcast' ),
-				},
-				{
-					title: __( 'Typography Control (Station Name &amp; Artist Name)', 'streamcast' ),
-				},
-				{
-					title: __( 'Station Name Typography (Font Control)', 'streamcast' ),
-				},
-				{
-					title: __( 'Timestamp Typography &amp; Color', 'streamcast' ),
-				},
-				{
-					title: __( 'Vintage Textures &amp; Custom Premium Textures', 'streamcast' ),
-				},
-				{
-					title: __( 'Player Metadata &amp; Timestamp Styling', 'streamcast' ),
-				},
-				{
-					title: __( 'Hover Effects', 'streamcast' ),
-				},
-				{
-					title: __( 'Priority Expert Support', 'streamcast' ),
-				},
-			],
-		},
-		{
-			id: '13418',
-			name: 'proplus',
-			title: __( 'Pro +', 'streamcast' ),
-			description: null,
-			pricing: [
-				{
-					licenses: 3,
-					monthly: 13.99,
-					annual: 131.88,
-					lifetime: 399.99,
-				},
-			],
-			features: [
-				{
-					title: __( 'Standard Stream Support (SHOUTcast, Icecast, Other)', 'streamcast' ),
-				},
-				{
-					title: __( 'Gutenberg Block Support', 'streamcast' ),
-				},
-				{
-					title: __( 'ShortCode to use StreamCast anywhere', 'streamcast' ),
-				},
-				{
-					title: __( 'Minimal Player', 'streamcast' ),
+					title: __( 'Standard Player (Classic and B Circle skins)', 'streamcast' ),
 				},
 				{
 					title: __( 'Standard Player (80+ Radio Skins)', 'streamcast' ),
@@ -568,47 +459,7 @@ export const productInfo = {
 					title: __( 'Player Metadata &amp; Timestamp Styling', 'streamcast' ),
 				},
 				{
-					title: __( 'Hover Effects', 'streamcast' ),
-				},
-				{
 					title: __( 'Priority Expert Support', 'streamcast' ),
-				},
-			],
-		},
-		{
-			id: '13419',
-			name: 'developer',
-			title: __( 'Developer', 'streamcast' ),
-			description: __( 'Description text goes here.', 'streamcast' ),
-			pricing: [
-				{
-					licenses: null,
-					monthly: 53.99,
-					annual: 515.88,
-					lifetime: 1549.99,
-				},
-			],
-			features: [
-				{
-					title: __( 'Standard Stream Support (SHOUTcast, Icecast, Other)', 'streamcast' ),
-				},
-				{
-					title: __( 'Gutenberg Block Support', 'streamcast' ),
-				},
-				{
-					title: __( 'ShortCode to use StreamCast anywhere', 'streamcast' ),
-				},
-				{
-					title: __( 'Minimal Player', 'streamcast' ),
-				},
-				{
-					title: __( 'Standard Player (80+ Radio Skins)', 'streamcast' ),
-				},
-				{
-					title: __( 'Advanced Player', 'streamcast' ),
-				},
-				{
-					title: __( 'Ultimate Player', 'streamcast' ),
 				},
 			],
 		},

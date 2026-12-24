@@ -157,7 +157,7 @@ class STREAMCAST_SideBox {
 					data-shortcode="<?php echo esc_attr($shortcode); ?>"
 					title="<?php esc_attr_e('Copy shortcode', 'streamcast'); ?>">
 				<span class="streamcast-jack streamcast-jack--sm" aria-hidden="true"></span>
-				<span class="streamcast-bay__code copy-text"><?php echo esc_html($shortcode); ?></span>
+				<span class="streamcast-bay__code streamcast-copy-text"><?php echo esc_html($shortcode); ?></span>
 				<span class="streamcast-bay__arrow" aria-hidden="true">&rarr;</span>
 			</button>
 
@@ -193,7 +193,7 @@ class STREAMCAST_SideBox {
 				<span class="streamcast-tuner__on"><?php esc_html_e('Free', 'streamcast'); ?></span>
 				<span>&middot;</span>
 				<span>&middot;</span>
-				<span><?php esc_html_e('Pro — 24 settings', 'streamcast'); ?></span>
+				<span><?php esc_html_e('Pro', 'streamcast'); ?></span>
 			</div>
 		</div>
 

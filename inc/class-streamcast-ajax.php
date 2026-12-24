@@ -243,7 +243,8 @@ class AJAX {
 		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
 
 		if ( ! preg_match( '#/status-json\.xsl$#i', $path ) ) {
-			return wp_strip_all_tags( (string) $body );
+			// Only a short title is kept, so a stream host cannot fill the cache with a large answer.
+			return mb_substr( sanitize_text_field( wp_strip_all_tags( (string) $body ) ), 0, 300 );
 		}
 
 		$data = json_decode( (string) $body, true );
@@ -257,7 +258,7 @@ class AJAX {
 		if ( is_array( $source ) ) {
 			// Multi-mount servers send a list of sources, single-mount servers one object
 			$icestats['source'] = wp_is_numeric_array( $source )
-				? array_values( array_map( array( $this, 'sanitize_icecast_source' ), array_filter( $source, 'is_array' ) ) )
+				? array_values( array_map( array( $this, 'sanitize_icecast_source' ), array_slice( array_filter( $source, 'is_array' ), 0, 50 ) ) )
 				: $this->sanitize_icecast_source( $source );
 		}
 
@@ -271,7 +272,7 @@ class AJAX {
 		$clean = array();
 		foreach ( array( 'title', 'song', 'server_name' ) as $key ) {
 			if ( isset( $source[ $key ] ) && is_scalar( $source[ $key ] ) ) {
-				$clean[ $key ] = wp_strip_all_tags( (string) $source[ $key ] );
+				$clean[ $key ] = mb_substr( sanitize_text_field( wp_strip_all_tags( (string) $source[ $key ] ) ), 0, 300 );
 			}
 		}
 

@@ -5,7 +5,7 @@
       e.preventDefault();
       const $btn = $(this);
       const text = $btn.data("shortcode") || $btn.data("clipboard-text");
-      const $textSpan = $btn.find(".copy-text");
+      const $textSpan = $btn.find(".streamcast-copy-text");
       const originalText = $textSpan.length ? $textSpan.text() : "";
 
       if (!text) return;

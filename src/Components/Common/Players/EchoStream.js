@@ -11,7 +11,7 @@ import {
   Email,
 } from "../../../utils/icons";
 
-const EchoStream = ({ attributes, fetchedStationName }) => {
+const EchoStream = ({ attributes, id = 'streamcast', fetchedStationName }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [showShare, setShowShare] = useState(false);
   const [volume, setVolume] = useState(1);
@@ -92,7 +92,7 @@ const EchoStream = ({ attributes, fetchedStationName }) => {
     <section
       className="echoStream"
       role="region"
-      aria-label="EchoStream audio player"
+      aria-label={__("EchoStream audio player", "streamcast")}
     >
       <div className="echoStream__container">
         <div className="echoStream__bg-blur" aria-hidden="true"></div>
@@ -115,7 +115,7 @@ const EchoStream = ({ attributes, fetchedStationName }) => {
               <div
                 className="loading-spinner"
                 role="status"
-                aria-label="Loading audio"
+                aria-label={__("Loading audio", "streamcast")}
               />
             ) : isPlaying ? (
               <PauseIcon aria-hidden="true" />
@@ -154,11 +154,11 @@ const EchoStream = ({ attributes, fetchedStationName }) => {
                     }, 1000);
                   }}
                 >
-                  {/* <label style={{display: n}} htmlFor="echo-volume" className="sr-only">
+                  {/* <label style={{display: n}} htmlFor={`${id}-volume`} className="sr-only">
                     Volume control
                   </label> */}
                   <input
-                    id="echo-volume"
+                    id={`${id}-volume`}
                     type="range"
                     min="0"
                     max="1"
@@ -170,7 +170,7 @@ const EchoStream = ({ attributes, fetchedStationName }) => {
                     aria-valuemin={0}
                     aria-valuemax={1}
                     aria-valuenow={volume}
-                    aria-label="Volume"
+                    aria-label={__("Volume", "streamcast")}
                   />
                 </div>
               )}
@@ -180,17 +180,17 @@ const EchoStream = ({ attributes, fetchedStationName }) => {
             <div
               className="echoStream__live-indicator"
               role="status"
-              aria-label="Live broadcast"
+              aria-label={__("Live broadcast", "streamcast")}
             >
               <span aria-hidden="true"></span>
-              <span>Live</span>
+              <span>{__("Live", "streamcast")}</span>
             </div>
 
             {/* Share */}
             <button
               onClick={() => setShowShare(!showShare)}
               aria-expanded={showShare}
-              aria-label="Share this station"
+              aria-label={__("Share this station", "streamcast")}
             >
               <Share2 aria-hidden="true" />
             </button>
@@ -204,18 +204,18 @@ const EchoStream = ({ attributes, fetchedStationName }) => {
               className="overlay"
               role="button"
               tabIndex={0}
-              aria-label="Close share options"
+              aria-label={__("Close share options", "streamcast")}
               onClick={() => setShowShare(false)}
               onKeyDown={(e) => e.key === "Enter" && setShowShare(false)}
             ></div>
 
-            <div className="echoStream__share" role="dialog" aria-label="Share">
+            <div className="echoStream__share" role="dialog" aria-label={__("Share", "streamcast")}>
               <div className="echoStream__share-links">
                 <a
                   href={shareLinks.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Share on Twitter"
+                  aria-label={__("Share on Twitter", "streamcast")}
                 >
                   <Twitter aria-hidden="true" />
                 </a>
@@ -223,11 +223,11 @@ const EchoStream = ({ attributes, fetchedStationName }) => {
                   href={shareLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Share on Facebook"
+                  aria-label={__("Share on Facebook", "streamcast")}
                 >
                   <Facebook aria-hidden="true" />
                 </a>
-                <a href={shareLinks.email} aria-label="Share via Email">
+                <a href={shareLinks.email} aria-label={__("Share via Email", "streamcast")}>
                   <Email aria-hidden="true" />
                 </a>
               </div>

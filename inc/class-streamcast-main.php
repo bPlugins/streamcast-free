@@ -131,13 +131,11 @@ class STREAMCAST_Main {
 				. '#' . $player_id . ' .plyr--audio .plyr__controls{background:' . $background . ' !important;border-radius:3px !important;}'
 			);
 
-			static $streamcast_stream_script = false;
-			if ( ! $streamcast_stream_script ) {
-				$streamcast_stream_script = true;
-				\StreamCast\STREAMCAST_Block::add_inline_script(
-					"if (typeof Plyr !== 'undefined') { document.querySelectorAll('audio.streamcast-stream-audio').forEach(function (el) { new Plyr(el, { controls: ['play', 'mute', 'volume'] }); }); }"
-				);
-			}
+			// Plyr starts only on the player this shortcode printed, and any config attribute on it is removed first,
+			// so markup typed into a post cannot pass options to Plyr.
+			\StreamCast\STREAMCAST_Block::add_inline_script(
+				'(function (id) { if (typeof Plyr === "undefined") { return; } var el = document.querySelector("#" + id + " > audio.streamcast-stream-audio"); if (!el || el.plyr) { return; } el.removeAttribute("data-plyr-config"); new Plyr(el, { controls: ["play", "mute", "volume"] }); })(' . wp_json_encode( $player_id ) . ');'
+			);
 		}
 
 		ob_start();

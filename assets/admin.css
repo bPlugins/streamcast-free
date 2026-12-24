@@ -478,7 +478,7 @@
   flex: none;
 }
 
-/* Set by assets/admin.js, which also swaps the .copy-text label. */
+/* Set by assets/admin.js, which also swaps the .streamcast-copy-text label. */
 .streamcast-rail__copy.copied {
   background: var(--sc-rail-copied);
   border-left-color: #005c13;

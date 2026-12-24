@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { useEffect, useState } from "react";
 import Minimal from "../Common/Players/Minimal";
 import Standard from "../Common/Players/Standard";
@@ -93,7 +94,7 @@ const StreamCast = ({ attributes, id, postId = 0 }) => {
             stream?.title ||
             stream?.song ||
             stream?.server_name ||
-            "No Title Available";
+            __("No Title Available", "streamcast");
           return title;
         }
       }

@@ -1,12 +1,5 @@
 import { __ } from '@wordpress/i18n';
 
-import { verticalLineIcon, horizontalLineIcon, LifeCirle, FileText, ThumbUp } from './icons';
-
-export const layouts = [
-    { label: __('Vertical', 'streamcast'), value: 'vertical', icon: verticalLineIcon },
-    { label: __('Horizontal', 'streamcast'), value: 'horizontal', icon: horizontalLineIcon }
-];
-
 export const generalStyleTabs = [
     { name: 'general', title: __('General', 'streamcast') },
     { name: 'style', title: __('Style', 'streamcast') }
@@ -27,28 +20,4 @@ export const playerTypeOptions = [
 export const skins = [
     { label: __('Classic', 'streamcast'), value: 'classic' },
     { label: __('B Circle', 'streamcast'), value: 'b_circle' },
-];
-
-export const helpfulLinks = [
-    {
-        title: 'Need any Assistance?',
-        description: 'Our Expert Support Team is always ready to help you out promptly.',
-        icon: <LifeCirle />,
-        link: 'https://bplugins.com/support',
-        linkText: 'Contact Support'
-    },
-    {
-        title: 'Looking for Documentation?',
-        description: 'We have detailed documentation on every aspects of the plugin.',
-        icon: <FileText />,
-        link: 'https://bplugins.com/docs/streamcast-radio-player/',
-        linkText: 'Documentation'
-    },
-    {
-        title: 'Liked This Plugin?',
-        description: 'Glad to know that, you can support us by leaving a 5 &#11088; rating.',
-        icon: <ThumbUp />,
-        link: 'https://wordpress.org/support/plugin/streamcast/reviews/',
-        linkText: 'Rate the Plugin'
-    }
 ];

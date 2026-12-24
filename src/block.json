@@ -5,7 +5,7 @@
   "version": "2.4.11",
   "title": "StreamCast Block",
   "category": "widgets",
-  "description": "Play iceCast, Shoutcast, Radionomy, Radiojar, RadioCo and Audio Live stream in Wordpress.",
+  "description": "Play iceCast, Shoutcast, Radiojar, RadioCo and Audio Live stream in WordPress.",
   "keywords": [
     "audio player",
     "radio player",
@@ -16,8 +16,7 @@
   "textdomain": "streamcast",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "radioPlayer": {
       "type": "object",

@@ -1,0 +1,27 @@
+// StreamCast's own note style for the block settings (info look only).
+.streamcast-pro-note {
+	font-size: 12px;
+	line-height: 1.4;
+	font-weight: 400;
+	display: flex;
+	gap: 8px;
+	box-sizing: border-box;
+	margin-top: 10px;
+	padding: 6px 8px 6px 10px;
+	border-left: 3px solid #146ef5;
+	color: #146ef5;
+	background-color: #146ef50a;
+
+	.streamcast-pro-note-icon {
+		flex-shrink: 0;
+		align-self: start;
+		display: flex;
+		opacity: 0.9;
+		margin-top: 2px;
+
+		svg {
+			width: 15px;
+			height: 15px;
+		}
+	}
+}

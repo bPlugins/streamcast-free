@@ -1,7 +1,8 @@
+import { __ } from "@wordpress/i18n";
 import React, { useEffect, useState, useRef } from "react";
 import { PauseIcon, PlayIcon, VolumeUp, VolumeX } from "../../../utils/icons";
 
-const Wooden = ({ attributes, fetchedStationName }) => {
+const Wooden = ({ attributes, id = 'streamcast', fetchedStationName }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(1);
   const [showVolume, setShowVolume] = useState(false);
@@ -77,7 +78,7 @@ const Wooden = ({ attributes, fetchedStationName }) => {
       className="woodenPlayer"
       ref={woodenPlayerRef}
       role="region"
-      aria-label="Audio player"
+      aria-label={__("Audio player", "streamcast")}
     >
       <div className="woodenContainer">
         <div className="discarea" aria-hidden="true">
@@ -103,7 +104,7 @@ const Wooden = ({ attributes, fetchedStationName }) => {
               disabled={isLoading}
             >
               {isLoading ? (
-                <span className="loading-spinner" aria-label="Loading audio" />
+                <span className="loading-spinner" aria-label={__("Loading audio", "streamcast")} />
               ) : isPlaying ? (
                 <PauseIcon aria-hidden="true" />
               ) : (
@@ -126,14 +127,14 @@ const Wooden = ({ attributes, fetchedStationName }) => {
             </button>
 
             {/* <label
-              htmlFor="volumeControl"
+              htmlFor={`${id}-volume`}
               className="sr-only"
               style={{ display: "none" }}
             >
               Volume
             </label> */}
             <input
-              id="volumeControl"
+              id={`${id}-volume`}
               className="woodenVolume"
               type="range"
               min="0"
@@ -144,7 +145,7 @@ const Wooden = ({ attributes, fetchedStationName }) => {
               aria-valuemin={0}
               aria-valuemax={1}
               aria-valuenow={volume}
-              aria-label="Volume control"
+              aria-label={__("Volume control", "streamcast")}
             />
           </div>
 
@@ -152,10 +153,10 @@ const Wooden = ({ attributes, fetchedStationName }) => {
             <div
               className="wooden-live-indicator"
               role="status"
-              aria-label="Live broadcast"
+              aria-label={__("Live broadcast", "streamcast")}
             >
               <span aria-hidden="true"></span>
-              <span>Live</span>
+              <span>{__("Live", "streamcast")}</span>
             </div>
             <time
               className="time"

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T10:21:59+00:00\n"
+"POT-Creation-Date: 2026-12-24T03:22:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: streamcast\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: streamcast.php
-msgid "Play iceCast, Shoutcast, Radioco, Radionomy Live stream in Wordpress."
+msgid "Play iceCast, Shoutcast, Radioco and other live streams in WordPress."
 msgstr ""
 
 #. Author of the plugin
@@ -81,44 +81,43 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:55
-#: inc/class-streamcast-admin.php:65
+#: inc/class-streamcast-admin.php:62
 msgid "Updated"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:96
-#: inc/class-streamcast-admin.php:132
+#: inc/class-streamcast-admin.php:93
+#: inc/class-streamcast-admin.php:129
 msgid "Shortcode"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:97
+#: inc/class-streamcast-admin.php:94
 msgid "Date"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:106
+#: inc/class-streamcast-admin.php:103
 #: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:140
+#: inc/class-streamcast-admin.php:137
 #: inc/class-streamcast-sidebox.php:158
 msgid "Copy shortcode"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:142
+#: inc/class-streamcast-admin.php:139
 msgid "Copy"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:146
+#: inc/class-streamcast-admin.php:143
 msgid "Paste it into any post, page, or widget."
 msgstr ""
 
-#: inc/class-streamcast-functions.php:56
+#: inc/class-streamcast-functions.php:60
 #: inc/class-streamcast-sidebox.php:202
 msgid "Available in StreamCast Pro"
 msgstr ""
 
-#: inc/class-streamcast-functions.php:60
+#: inc/class-streamcast-functions.php:64
 #: inc/class-streamcast-sidebox.php:212
 msgid "See Pro features"
 msgstr ""
@@ -128,6 +127,7 @@ msgid "Copied!"
 msgstr ""
 
 #: inc/class-streamcast-main.php:73
+#: build/admin-post.js:1
 msgid "Press Ctrl+C to copy"
 msgstr ""
 
@@ -136,7 +136,7 @@ msgstr ""
 msgid "Demo & Help"
 msgstr ""
 
-#: inc/class-streamcast-main.php:155
+#: inc/class-streamcast-main.php:153
 msgid "Help & Demos"
 msgstr ""
 
@@ -550,7 +550,9 @@ msgid "Free"
 msgstr ""
 
 #: inc/class-streamcast-sidebox.php:196
-msgid "Pro — 24 settings"
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
+msgid "Pro"
 msgstr ""
 
 #. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
@@ -894,11 +896,6 @@ msgid "Feature"
 msgstr ""
 
 #: build/admin-dashboard.js:12
-#: build/admin-dashboard.js:21
-msgid "Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:12
 msgid "No features match your search."
 msgstr ""
 
@@ -1215,7 +1212,7 @@ msgid "StreamCast - Live Radio Streaming Player"
 msgstr ""
 
 #: build/admin-dashboard.js:21
-msgid "A simple, accessible, user-friendly and fully customizable radio player for WordPress. You can play iceCast, Shoutcast, Radionomy, Radiojar, RadioCo Live stream in WordPress website using shortcode."
+msgid "A simple, accessible, user-friendly and fully customizable radio player for WordPress. You can play iceCast, Shoutcast, Radiojar, RadioCo Live stream in WordPress website using shortcode."
 msgstr ""
 
 #: build/admin-dashboard.js:21
@@ -1228,7 +1225,11 @@ msgstr ""
 
 #: build/admin-dashboard.js:21
 #: build/index.js:1
+#: build/index.js:7
+#: build/index.js:10
 #: build/view.js:1
+#: build/view.js:7
+#: build/view.js:10
 msgid "Live"
 msgstr ""
 
@@ -1505,23 +1506,7 @@ msgid "Player Metadata &amp; Timestamp Styling"
 msgstr ""
 
 #: build/admin-dashboard.js:21
-msgid "Hover Effects"
-msgstr ""
-
-#: build/admin-dashboard.js:21
 msgid "Priority Expert Support"
-msgstr ""
-
-#: build/admin-dashboard.js:21
-msgid "Pro +"
-msgstr ""
-
-#: build/admin-dashboard.js:21
-msgid "Developer"
-msgstr ""
-
-#: build/admin-dashboard.js:21
-msgid "Description text goes here."
 msgstr ""
 
 #: build/admin-post.js:1
@@ -1533,19 +1518,36 @@ msgid "Pro adds more Ultimate player themes, background images, custom artwork, 
 msgstr ""
 
 #: build/index.js:1
-msgid "Vertical"
-msgstr ""
-
-#: build/index.js:1
-msgid "Horizontal"
-msgstr ""
-
-#: build/index.js:1
 msgid "General"
 msgstr ""
 
 #: build/index.js:1
 msgid "Style"
+msgstr ""
+
+#: build/index.js:1
+#: build/view.js:1
+msgid "Minimal audio player"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:7
+#: build/index.js:10
+#: build/view.js:1
+#: build/view.js:7
+#: build/view.js:10
+msgid "Loading audio"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:3
+#: build/index.js:7
+#: build/index.js:10
+#: build/view.js:1
+#: build/view.js:3
+#: build/view.js:7
+#: build/view.js:10
+msgid "Volume"
 msgstr ""
 
 #: build/index.js:1
@@ -1576,13 +1578,6 @@ msgstr ""
 #: build/index.js:1
 #: build/view.js:1
 msgid "Mute"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:3
-#: build/view.js:1
-#: build/view.js:3
-msgid "Volume"
 msgstr ""
 
 #: build/index.js:1
@@ -1622,7 +1617,9 @@ msgid "%s station poster"
 msgstr ""
 
 #: build/index.js:3
+#: build/index.js:10
 #: build/view.js:3
+#: build/view.js:10
 msgid "Volume control"
 msgstr ""
 
@@ -1672,11 +1669,78 @@ msgstr ""
 msgid "Listen here: %s"
 msgstr ""
 
+#: build/index.js:7
+#: build/view.js:7
+msgid "EchoStream audio player"
+msgstr ""
+
+#: build/index.js:7
+#: build/index.js:10
+#: build/view.js:7
+#: build/view.js:10
+msgid "Live broadcast"
+msgstr ""
+
+#: build/index.js:7
+#: build/index.js:10
+#: build/view.js:7
+#: build/view.js:10
+msgid "Share this station"
+msgstr ""
+
+#: build/index.js:7
+#: build/index.js:10
+#: build/view.js:7
+#: build/view.js:10
+msgid "Close share options"
+msgstr ""
+
+#: build/index.js:7
+#: build/view.js:7
+msgid "Share"
+msgstr ""
+
+#: build/index.js:7
+#: build/index.js:10
+#: build/view.js:7
+#: build/view.js:10
+msgid "Share on Twitter"
+msgstr ""
+
+#: build/index.js:7
+#: build/index.js:10
+#: build/view.js:7
+#: build/view.js:10
+msgid "Share on Facebook"
+msgstr ""
+
+#: build/index.js:7
+#: build/index.js:10
+#: build/view.js:7
+#: build/view.js:10
+msgid "Share via Email"
+msgstr ""
+
 #. translators: %s: the stream URL.
 #: build/index.js:10
 #: build/view.js:10
 #, js-format
 msgid "Listen to this awesome radio here: %s"
+msgstr ""
+
+#: build/index.js:10
+#: build/view.js:10
+msgid "Aurora audio player"
+msgstr ""
+
+#: build/index.js:10
+#: build/view.js:10
+msgid "Share station"
+msgstr ""
+
+#: build/index.js:10
+#: build/view.js:10
+msgid "Audio player"
 msgstr ""
 
 #: build/index.js:10
@@ -2040,6 +2104,11 @@ msgid "Station Name Typography (Font Control), Timestamp Typography & Color, Cus
 msgstr ""
 
 #: build/index.js:10
+#: build/view.js:10
+msgid "No Title Available"
+msgstr ""
+
+#: build/index.js:10
 msgid "Please select a player type in settings!"
 msgstr ""
 
@@ -2054,7 +2123,7 @@ msgstr ""
 
 #: build/block.json
 msgctxt "block description"
-msgid "Play iceCast, Shoutcast, Radionomy, Radiojar, RadioCo and Audio Live stream in Wordpress."
+msgid "Play iceCast, Shoutcast, Radiojar, RadioCo and Audio Live stream in WordPress."
 msgstr ""
 
 #: build/block.json

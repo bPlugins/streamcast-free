@@ -100,7 +100,7 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
     <section
       className="auroraPlay"
       role="region"
-      aria-label="Aurora audio player"
+      aria-label={__("Aurora audio player", "streamcast")}
     >
       <div className="auroraContainer">
         {/* Artwork */}
@@ -127,7 +127,7 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
                 <div
                   className="loading-spinner"
                   role="status"
-                  aria-label="Loading audio"
+                  aria-label={__("Loading audio", "streamcast")}
                 />
               ) : isPlaying ? (
                 <PauseIcon aria-hidden="true" />
@@ -171,7 +171,7 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
               <button
                 className="share2"
                 onClick={() => setShowShare(!showShare)}
-                aria-label="Share this station"
+                aria-label={__("Share this station", "streamcast")}
                 aria-expanded={showShare}
               >
                 <Share2 aria-hidden="true" />
@@ -197,7 +197,7 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
               className="overlay"
               role="button"
               tabIndex={0}
-              aria-label="Close share options"
+              aria-label={__("Close share options", "streamcast")}
               onClick={() => setShowShare(false)}
               onKeyDown={(e) => e.key === "Enter" && setShowShare(false)}
             ></div>
@@ -205,14 +205,14 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
             <div
               className="auroraPlay-share"
               role="dialog"
-              aria-label="Share station"
+              aria-label={__("Share station", "streamcast")}
             >
               <div className="auroraPlay-share-links">
                 <a
                   href={shareLinks.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Share on Twitter"
+                  aria-label={__("Share on Twitter", "streamcast")}
                 >
                   <Twitter aria-hidden="true" />
                 </a>
@@ -220,11 +220,11 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
                   href={shareLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Share on Facebook"
+                  aria-label={__("Share on Facebook", "streamcast")}
                 >
                   <Facebook aria-hidden="true" />
                 </a>
-                <a href={shareLinks.email} aria-label="Share via Email">
+                <a href={shareLinks.email} aria-label={__("Share via Email", "streamcast")}>
                   <Email aria-hidden="true" />
                 </a>
               </div>

@@ -51,9 +51,6 @@ class STREAMCAST_Admin {
 			if ($original === 'Publish') {
 				return __('Save', 'streamcast');
 			}
-			if ($original === 'Update') {
-				return __('Updated', 'streamcast');
-			}
 		}
 		return $translation;
 	}
@@ -101,7 +98,7 @@ class STREAMCAST_Admin {
 	public function manage_custom_columns($column_name, $post_ID)
 	{
 		if ($column_name === 'shortcode') {
-			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
+			echo '<div class="streamcast-admin-shortcode" id="streamcast-admin-shortcode-' . esc_attr($post_ID) . '">
                 <input value="[streamcast_player id=' . esc_attr($post_ID) . ']" readonly>
                 <span class="streamcast-tooltip">' . esc_html__('Copy To Clipboard', 'streamcast') . '</span>
             </div>';
@@ -113,7 +110,7 @@ class STREAMCAST_Admin {
 	 * presented as the value it is rather than as a button -- same object as the
 	 * side column's copy rail, scaled up for the main column.
 	 *
-	 * The streamcast_shortcode_copy_btn class and the .copy-text span are the hooks
+	 * The streamcast_shortcode_copy_btn class and the .streamcast-copy-text span are the hooks
 	 * assets/admin.js binds to; it toggles .copied and swaps the label.
 	 */
 	public function shortcode_area() {
@@ -139,7 +136,7 @@ class STREAMCAST_Admin {
 						data-shortcode="<?php echo esc_attr($shortcode); ?>"
 						title="<?php esc_attr_e('Copy shortcode', 'streamcast'); ?>">
 					<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
-					<span class="copy-text"><?php esc_html_e('Copy', 'streamcast'); ?></span>
+					<span class="streamcast-copy-text"><?php esc_html_e('Copy', 'streamcast'); ?></span>
 				</button>
 			</div>
 

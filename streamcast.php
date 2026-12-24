@@ -3,7 +3,7 @@
 /*
  * Plugin Name: StreamCast – bring live radio to your site with a sleek player
  * Plugin URI:  https://bplugins.com/products/streamcast-radio-player/
- * Description: Play iceCast, Shoutcast, Radioco, Radionomy Live stream in Wordpress.
+ * Description: Play iceCast, Shoutcast, Radioco and other live streams in WordPress.
  * Version: 2.4.11
  * Author: bPlugins
  * Author URI: https://bplugins.com

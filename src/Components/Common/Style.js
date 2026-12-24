@@ -41,7 +41,8 @@ const Style = ({ attributes, id }) => {
   )
     return null;
 
-  const mainPlayer = `#${id}`;
+  if (typeof id !== "string" || !/^[A-Za-z][\w-]*$/.test(id)) return null;
+  const mainPlayer = `#${typeof CSS !== "undefined" && CSS.escape ? CSS.escape(id) : id}`;
   const minimalPlayer = `${mainPlayer} .minimal`;
   const minimalContainer = `${mainPlayer} .minimalContainer`;
   const advancedPlayer = `${mainPlayer} .advanced-player`;

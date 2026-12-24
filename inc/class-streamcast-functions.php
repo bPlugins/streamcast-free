@@ -15,6 +15,10 @@ class Functions {
 	 * loads remote scripts.
 	 */
 	public static function pro_url() {
+		// The dashboard's pricing tab needs manage_options; other people who can edit players get the public page.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return 'https://bplugins.com/products/streamcast-radio-player/pricing/';
+		}
 		return admin_url( 'edit.php?post_type=streamcast&page=streamcast#/pricing' );
 	}
 

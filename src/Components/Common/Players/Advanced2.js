@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import React, { useRef, useState, useEffect } from "react";
 import {
   PauseIcon,
@@ -140,7 +141,7 @@ const Advanced2 = ({ attributes, fetchedStationName }) => {
           step="0.05"
           value={volume}
           onChange={onVolumeSliderChange}
-          aria-label="Volume"
+          aria-label={__("Volume", "streamcast")}
           aria-valuemin={0}
           aria-valuemax={1}
           aria-valuenow={volume}

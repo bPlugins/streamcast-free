@@ -7,7 +7,7 @@ Requires PHP: 7.1
 Requires at least: 6.3
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Embed a responsive live radio streaming player in WordPress – IceCast, Shoutcast, RadioCo, RadioJar & more via shortcode or Gutenberg block.
 
@@ -19,7 +19,7 @@ Embed a responsive live radio streaming player in WordPress – IceCast, Shoutca
 
 StreamCast is a simple, accessible, and fully customizable online radio streaming player for WordPress.
 
-Play **IceCast**, **Shoutcast**, **RadioCo**, **RadioJar**, **Radionomy**, and many more stream types using shortcodes or Gutenberg blocks — without writing code.
+Play **IceCast**, **Shoutcast**, **RadioCo**, **RadioJar**, and many more stream types using shortcodes or Gutenberg blocks — without writing code.
 
 It’s lightweight, fast, responsive, and works across all major browsers and devices.
 
@@ -35,7 +35,7 @@ https://www.youtube.com/watch?v=ad_LKLe_YQg
 ### Key Features (Free)
 
 * **Responsive Radio Player** – Works on desktop, tablet, and mobile.  
-* **Supports Major Providers** – IceCast, Shoutcast, Radiojar, Radionomy, RadioCo & more.  
+* **Supports Major Providers** – IceCast, Shoutcast, Radiojar, RadioCo & more.  
 * **No-Code Setup** – Add with a simple shortcode or Gutenberg block.  
 * **Customizable Skins** – Adjust background colors and styles.  
 * **Cross-Browser Compatible** – Chrome, Firefox, Safari, Edge.  
@@ -58,6 +58,8 @@ Every player type above works in the free plugin. StreamCast Pro is a separate p
 * Autoplay and initial volume
 * Station name from the stream URL for the Standard player
 * Standard player with 80+ radio skins
+* Vintage and premium textures for the Wooden player
+* Custom CSS for each player
 
 👉 [**Get Premium Version**](https://bplugins.com/products/streamcast-radio-player/pricing/)
 
@@ -157,7 +159,6 @@ StreamCast supports most major radio streaming formats including:
 * Shoutcast streams  
 * RadioCo  
 * RadioJar  
-* Radionomy  
 * MP3 live stream URLs  
 * AAC / AAC+ streams  
 * OGG streams  
@@ -264,7 +265,7 @@ Apart from the stream you enter, this plugin connects to the following services:
 
 The bundled Plyr library can play YouTube and Vimeo videos and Google IMA ads, but StreamCast never uses those features: Plyr only plays the audio stream you enter, so nothing is loaded from YouTube, Vimeo or Google.
 
-The player images and the dashboard page images (including the plugin icon and banner) are bundled with the plugin and are not loaded from other sites. The default player images in `public/images` (the ON AIR poster and artwork, and the B Circle play and pause buttons) were drawn by bPlugins for StreamCast and are licensed GPLv2 or later, like the plugin.
+The player images and the dashboard page images (including the plugin icon and banner) are bundled with the plugin and are not loaded from other sites. The default player images in `build/images` (the ON AIR poster and artwork, and the B Circle play and pause buttons) were drawn by bPlugins for StreamCast and are licensed GPLv2 or later, like the plugin.
 
 Share buttons in the player (Facebook, Twitter/X) only open the network's share page when a visitor clicks them. Facebook: [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/). X: [Terms](https://x.com/en/tos), [Privacy Policy](https://x.com/en/privacy).
 
@@ -277,8 +278,8 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * **Source:** [https://codestarframework.com/](https://codestarframework.com/) (the Premium edition, bought and licensed by bPlugins)
 * **GitHub:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
 * **License:** GPLv2 – `vendor/codestar-framework/LICENSE.txt` (Codestar allows the Premium edition in free WordPress.org plugins)
-* **Includes:** jQuery serializeObject (MIT) in `vendor/codestar-framework/assets/js/plugins.js`.
-* **Purpose:** The player meta box. Only the Admin Options and Metabox parts are included; the other Premium parts (customizer, menus, profile, taxonomy, widget, comment, shortcode generator) were removed because this plugin does not use them.
+* **Includes:** jQuery serializeObject (BSD) and jQuery Interdependencies (MIT, https://github.com/miohtama/jquery-interdependencies, customized by Codestar) in `vendor/codestar-framework/assets/js/plugins.js`.
+* **Purpose:** The player meta box. Only the Metabox part is included; the other Premium parts (customizer, menus, profile, taxonomy, widget, comment, shortcode generator) were removed because this plugin does not use them.
 * **Changes made by bPlugins:** capability and option-name checks on its AJAX actions, output escaped where it is printed, form values sanitized as they are read, no fonts or scripts loaded from CDNs or Google, and the plugin's own text domain (streamcast). Font Awesome, the icon picker, the flatpickr date picker and the deprecated Chosen library were removed; the few icons it shows use WordPress's Dashicons.
 
 = Freemius SDK 2.13.5 =
@@ -292,12 +293,12 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 * **Source / GitHub:** https://github.com/sampotts/plyr
 * **License:** MIT – https://github.com/sampotts/plyr/blob/master/LICENSE.md
-* **Purpose:** Audio controls for the Standard player's "B Circle" skin and the [stream] shortcode. The script is bundled unmodified inside `public/js/streamcast-final.js` and its stylesheet unmodified as `assets/vendor/plyr/plyr.css`; its icons and blank video load from `assets/vendor/plyr/` in the plugin, not from cdn.plyr.io.
+* **Purpose:** Audio controls for the Standard player's "B Circle" skin and the [stream] shortcode. The script is bundled unmodified inside `public/js/streamcast-final.js`, with one line added after it that points Plyr's icon and blank-video URLs to local files; its stylesheet is unmodified as `assets/vendor/plyr/plyr.css` and its icon sprite as `assets/vendor/plyr/plyr.svg`; its icons and blank video load from `assets/vendor/plyr/` in the plugin, not from cdn.plyr.io.
 * **Note:** Plyr now receives security updates only. The other player types already use the browser's own audio element; a move away from Plyr is planned.
 
 = Other JavaScript libraries (compiled into build/) =
 
-* **Immer 11.2.16** (MIT) – https://github.com/immerjs/immer
+* **Immer 11.2.26** (MIT) – https://github.com/immerjs/immer
 * **React Router 7.18.8** (MIT) – https://github.com/remix-run/react-router
 
 = bpl-tools =
@@ -319,16 +320,19 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 == Changelog ==
 
-= 2.4.11 - 23 December 2026 =
+= 2.4.11 - 24 December 2026 =
+* **Security:** The [stream] player starts Plyr only on its own audio element and ignores Plyr settings typed into a post. The block starts only players the plugin printed. Cached stream titles are capped at 300 characters.
+* **Changed:** Each volume slider has its own id, editor and admin class names use the streamcast prefix, and Pro notes use their own style.
+* **Fix:** The shortcode copy button copies the whole shortcode, See Pro features works for editors, and the Feature Comparison shows the Standard player in Pro.
 * **Security:** Block and shortcode colours and widths accept only real colour and size values. Player data is encoded safely, so a quote in a station name no longer stops the players. The title lookup rejects malformed requests, uses only 200 answers and remembers failed lookups for a minute.
 * **Security:** The bundled Codestar framework escapes its output and reads form data safely. Its unused parts (Font Awesome, flatpickr, Chosen and unused option types) are removed.
 * **Privacy:** The B Circle skin, [stream] and .pls playlists connect to the stream only when Play is pressed.
 * **Changed:** Freemius opens its opt-in page only on the first activation and shows its notice only on the Plugins and StreamCast screens.
 * **Changed:** New shortcode names [streamcast_player] and [streamcast_stream]. [radio_player] and [stream] keep working.
-* **Changed:** The default ON AIR and play/pause images are redrawn by bPlugins (GPLv2 or later).
+* **Changed:** The default ON AIR and play/pause images are redrawn by bPlugins (GPLv2 or later). Radionomy (closed) is no longer listed.
 * **Removed:** The bundled background image with a radio brand logo, the crown icons, unused code and styles, and a duplicate old Plyr stylesheet.
 * **Fix:** Several Ultimate and B Circle players work on one page, B Circle stops downloading when paused, Ultimate adds the port to the right place, EchoStream text stays readable on the default background, and the Our Plugins tab works on WordPress 6.3.
-* **Update:** Freemius 2.13.5, Immer 11.2.16 and React Router 7.18.8. All texts can be translated.
+* **Update:** Freemius 2.13.5, Immer 11.2.26 and React Router 7.18.8. All texts can be translated.
 
 = 2.4.10 - 14 December 2026 =
 * **Removed:** The Muses Radio Player and its skins: their licence does not allow them in a GPL plugin, and part of the code was obfuscated. Standard players that used a Muses skin now use the new Classic skin; saved settings are kept.

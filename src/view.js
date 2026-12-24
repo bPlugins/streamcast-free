@@ -7,7 +7,8 @@ import StreamCast from './Components/Frontend/StreamCast';
 document.addEventListener('DOMContentLoaded', () => {
 	const streamCastBlockEls = document.querySelectorAll('.wp-block-scb-streamcast-block');
 	streamCastBlockEls.forEach(streamCastBlockEl => {
-		if (!streamCastBlockEl.dataset.attributes) {
+		// Only players printed by render.php (id "streamcast-<number>") start; the id goes into a style sheet.
+		if (!/^streamcast-\d+$/.test(streamCastBlockEl.id) || !streamCastBlockEl.dataset.attributes) {
 			return;
 		}
 		let attributes;

@@ -1,7 +1,8 @@
+import { __ } from "@wordpress/i18n";
 import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon, VolumeUp, VolumeX } from "../../../utils/icons";
 
-const Minimal = ({ attributes }) => {
+const Minimal = ({ attributes, id = 'streamcast' }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [volume, setVolume] = useState(1);
@@ -81,7 +82,7 @@ const Minimal = ({ attributes }) => {
     <section
       className="minimal"
       role="region"
-      aria-label="Minimal audio player"
+      aria-label={__("Minimal audio player", "streamcast")}
     >
       <div className="minimalContainer">
         <div className="minimal-controls">
@@ -97,7 +98,7 @@ const Minimal = ({ attributes }) => {
               <div
                 className="loading-spinner"
                 role="status"
-                aria-label="Loading audio"
+                aria-label={__("Loading audio", "streamcast")}
               />
             ) : isPlaying ? (
               <PauseIcon aria-hidden="true" />
@@ -129,11 +130,11 @@ const Minimal = ({ attributes }) => {
               )}
             </button>
 
-            {/* <label htmlFor="minimal-volume" className="sr-only">
+            {/* <label htmlFor={`${id}-volume`} className="sr-only">
               Volume control
             </label> */}
             <input
-              id="minimal-volume"
+              id={`${id}-volume`}
               ref={volInputRef}
               className="vol-range"
               type="range"
@@ -142,7 +143,7 @@ const Minimal = ({ attributes }) => {
               step="0.05"
               value={volume}
               onChange={onVolumeSliderChange}
-              aria-label="Volume"
+              aria-label={__("Volume", "streamcast")}
               aria-valuemin={0}
               aria-valuemax={1}
               aria-valuenow={volume}
