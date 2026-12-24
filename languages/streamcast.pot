@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T03:22:34+00:00\n"
+"POT-Creation-Date: 2026-12-24T05:13:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: streamcast\n"
@@ -86,7 +86,7 @@ msgid "Updated"
 msgstr ""
 
 #: inc/class-streamcast-admin.php:93
-#: inc/class-streamcast-admin.php:129
+#: inc/class-streamcast-admin.php:131
 msgid "Shortcode"
 msgstr ""
 
@@ -94,21 +94,21 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:103
+#: inc/class-streamcast-admin.php:105
 #: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:137
+#: inc/class-streamcast-admin.php:139
 #: inc/class-streamcast-sidebox.php:158
 msgid "Copy shortcode"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:139
+#: inc/class-streamcast-admin.php:141
 msgid "Copy"
 msgstr ""
 
-#: inc/class-streamcast-admin.php:143
+#: inc/class-streamcast-admin.php:145
 msgid "Paste it into any post, page, or widget."
 msgstr ""
 

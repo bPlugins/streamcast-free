@@ -99,7 +99,7 @@ export const welcomeInfo = ( adminUrl ) => {
 				list: [
 					'<strong>Security:</strong> The [stream] player starts Plyr only on its own audio element and ignores Plyr settings typed into a post. The block starts only players the plugin printed. Cached stream titles are capped at 300 characters.',
 					'<strong>Changed:</strong> Each volume slider has its own id, editor and admin class names use the streamcast prefix, and Pro notes use their own style.',
-					'<strong>Fix:</strong> The shortcode copy button copies the whole shortcode, See Pro features works for editors, and the Feature Comparison shows the Standard player in Pro.',
+					'<strong>Fix:</strong> The shortcode copy button copies the whole shortcode, the players list shows the full shortcode, See Pro features works for editors, and the Feature Comparison shows the Standard player in Pro.',
 					'<strong>Security:</strong> Block and shortcode colours and widths accept only real colour and size values. Player data is encoded safely, so a quote in a station name no longer stops the players. The title lookup rejects malformed requests, uses only 200 answers and remembers failed lookups for a minute.',
 					'<strong>Security:</strong> The bundled Codestar framework escapes its output and reads form data safely. Its unused parts (Font Awesome, flatpickr, Chosen and unused option types) are removed.',
 					'<strong>Privacy:</strong> The B Circle skin, [stream] and .pls playlists connect to the stream only when Play is pressed.',

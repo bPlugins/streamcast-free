@@ -98,8 +98,10 @@ class STREAMCAST_Admin {
 	public function manage_custom_columns($column_name, $post_ID)
 	{
 		if ($column_name === 'shortcode') {
+			$shortcode = '[streamcast_player id=' . absint($post_ID) . ']';
+			// size keeps the whole shortcode visible in the box.
 			echo '<div class="streamcast-admin-shortcode" id="streamcast-admin-shortcode-' . esc_attr($post_ID) . '">
-                <input value="[streamcast_player id=' . esc_attr($post_ID) . ']" readonly>
+                <input value="' . esc_attr($shortcode) . '" size="' . absint(strlen($shortcode)) . '" readonly>
                 <span class="streamcast-tooltip">' . esc_html__('Copy To Clipboard', 'streamcast') . '</span>
             </div>';
 		}
