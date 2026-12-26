@@ -1,15 +1,6 @@
-import { getTypoCSS, isValidCSS } from "../../../../bpl-tools/utils/getCSS";
+import { isValidCSS } from "../../../../bpl-tools/utils/getCSS";
 import { safeColor, safeWidth } from "../../utils/safeCss";
 import radioBg from "../../../public/images/ultimate-poster.png";
-
-// Text styles of the free players. The text colours, typography, hover colours, position, background images
-// and custom colours of the Ultimate player are StreamCast Pro settings: the free player always uses these
-// defaults (the same as in block.json), and Pro renders the saved values itself.
-const FREE_TEXT = {
-  stationName: { color: "#fff", bgColor: "#50241b", typo: { fontSize: { desktop: 18 }, fontFamily: "Default" } },
-  artistFmName: { color: "#fff", typo: { fontSize: { desktop: 15 }, fontFamily: "Default" } },
-  timeStamp: { color: "#fff", bgColor: "#50241b", typo: { fontSize: { desktop: 18 }, fontFamily: "Default" } },
-};
 
 const Style = ({ attributes, id }) => {
   const { radioPlayer = {}, radioStyles = {} } = attributes;
@@ -19,14 +10,11 @@ const Style = ({ attributes, id }) => {
     backgroundColor = "#f09f8b",
     echoStream = {},
   } = radioStyles;
-  const { stationName, artistFmName, timeStamp } = FREE_TEXT;
   // Saved style values go into a style sheet, so only a real colour or width is used (the same checks run in
   // PHP when the block is rendered).
   const background = safeColor(backgroundColor, "#f09f8b");
   const contentColor = safeColor(radioStyles?.contentColor, "#fff");
   const width = safeWidth(playerWidth, "100%");
-  const playerPosition = "center";
-  const playBtnColor = "red";
 
   if (
     ![
@@ -60,35 +48,24 @@ const Style = ({ attributes, id }) => {
 
   // Default styles applied to all themes
   const defaultStyles = `
-		${getTypoCSS(`${auroraAudioDetails} .details h3`, stationName?.typo).styles}
-		${getTypoCSS(`${auroraAudioDetails} .details p`, artistFmName?.typo).styles}
-		${
-      getTypoCSS(
-        `${echoStreamContainer} .echoStream__content .echoStream__info h1`,
-        stationName?.typo
-      ).styles
-    }
-		${
-      getTypoCSS(
-        `${echoStreamContainer} .echoStream__content .echoStream__info p`,
-        artistFmName?.typo
-      ).styles
-    }
-		${getTypoCSS(`${woodenContentBox} .title`, stationName?.typo).styles}
-		${getTypoCSS(`${woodenContentBox} .info .time`, timeStamp?.typo).styles}
-
+    ${auroraAudioDetails} .details h3 { font-size: 18px; }
+    ${auroraAudioDetails} .details p { font-size: 15px; }
+    ${echoStreamContainer} .echoStream__content .echoStream__info h1 { font-size: 18px; }
+    ${echoStreamContainer} .echoStream__content .echoStream__info p { font-size: 15px; }
+    ${woodenContentBox} .title { font-size: 18px; }
+    ${woodenContentBox} .info .time { font-size: 18px; }
     `;
 
   // Theme-specific styles
   const themes = {
     minimal: `
             ${minimalPlayer} {
-                ${isValidCSS("justify-content", playerPosition)}
+                justify-content: center;
             }
         `,
     standard: `
             ${bCirclePlayer} {
-                ${isValidCSS("justify-content", playerPosition)}
+                justify-content: center;
             }
             ${bCirclePlayer} .plyr__control {
                 ${isValidCSS("width", width)}
@@ -96,7 +73,7 @@ const Style = ({ attributes, id }) => {
         `,
     ultimate: ` 
            ${ultimatePlayer} {
-                ${isValidCSS("justify-content", playerPosition)}
+                justify-content: center;
             }
             ${ultimatePlayer} .bRadioPlayer{
                 ${isValidCSS("width", width)}
@@ -109,7 +86,7 @@ const Style = ({ attributes, id }) => {
         `,
     echoStream: `
             ${echoStreamPlayer} {
-                ${isValidCSS("justify-content", playerPosition)}
+                justify-content: center;
             }
             ${echoStreamContainer} {
                 ${isValidCSS("width", width)}
@@ -117,10 +94,10 @@ const Style = ({ attributes, id }) => {
                 backdrop-filter: blur(${Number(echoStream?.blur) || 0}px);
             }
             ${echoStreamContainer} .echoStream__content .echoStream__info h1 {
-                ${isValidCSS("color", stationName?.color)}
+                color: #fff;
             }
             ${echoStreamContainer} .echoStream__content .echoStream__info p {
-                ${isValidCSS("color", artistFmName?.color)}
+                color: #fff;
             }
             ${echoStreamPlayer} .echoStream__volume-control button svg, ${echoStreamContainer} button svg, ${echoStreamControls} .echoStream__live-indicator span:last-child  {
                 ${isValidCSS("color", contentColor)}
@@ -130,12 +107,12 @@ const Style = ({ attributes, id }) => {
             }
 
             ${echoStreamContainer} .echoStream__content .echoStream__play-button svg {
-                ${isValidCSS("color", playBtnColor)}
+                color: red;
             }
         `,
     auroraPlay: `  
             ${auroraPlay} {
-                ${isValidCSS("justify-content", playerPosition)}
+                justify-content: center;
             }
             ${auroraPlay} .auroraContainer {
                 ${isValidCSS("width", width)}
@@ -145,10 +122,10 @@ const Style = ({ attributes, id }) => {
                 ${isValidCSS("border-color", contentColor)}
             }
             ${auroraAudioDetails} .details h3 {
-                ${isValidCSS("color", stationName?.color)}
+                color: #fff;
             }
             ${auroraAudioDetails} .details p {
-                ${isValidCSS("color", artistFmName?.color)}
+                color: #fff;
             }
             ${auroraAudioStuff} .details-play-pause .play-pause-btn svg, ${auroraAudioStuff} .volume-audioTime .vol-and-share-btn svg, ${auroraAudioStuff} .volume-audioTime .currentTime .time {
                 ${isValidCSS("color", contentColor)}
@@ -157,15 +134,15 @@ const Style = ({ attributes, id }) => {
         `,
     wooden: `
             ${woodenPlayer} {
-                ${isValidCSS("justify-content", playerPosition)}
+                justify-content: center;
             }
             ${woodenPlayer} .woodenContainer {
                 ${isValidCSS("width", width)}
                 ${isValidCSS("background-color", background)}
             }
             ${woodenContentBox} .title{
-                ${isValidCSS("color", stationName?.color)}
-                ${isValidCSS("background-color", stationName?.bgColor)}
+                color: #fff;
+                background-color: #50241b;
                 transition: all 0.3s ease-in-out;
             }
             ${woodenContentBox} .woodenControls .play-pause-btn svg, ${woodenContentBox} .woodenControls .toggleVol svg, ${woodenContentBox} .info .wooden-live-indicator  {
@@ -178,8 +155,8 @@ const Style = ({ attributes, id }) => {
                 ${isValidCSS("background-color", contentColor)}
             }
             ${woodenContentBox} .info .time {
-                ${isValidCSS("color", timeStamp?.color)}
-                ${isValidCSS("background-color", timeStamp?.bgColor)}
+                color: #fff;
+                background-color: #50241b;
                 transition: all 0.3s ease-in-out;
             }
         `,

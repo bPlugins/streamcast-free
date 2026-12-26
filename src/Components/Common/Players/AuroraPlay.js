@@ -21,7 +21,6 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
   const audioRef = useRef();
   const volumeTimeout = useRef();
   const { radioPlayer } = attributes;
-  // The free player shows the bundled artwork; custom artwork is a StreamCast Pro setting.
   const { fetchNameFromUrl, stationName, welcomeMessage, streamURL } =
     radioPlayer;
 

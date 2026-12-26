@@ -157,7 +157,6 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
     stationName,
     welcomeMessage,
   } = radioPlayer;
-  // The free player is centred; the position is a StreamCast Pro setting.
   const skin = radioPlayer.skin || {};
   const skinName = skin.name;
   const streamText = typeof streamURL === "string" ? streamURL.trim() : "";

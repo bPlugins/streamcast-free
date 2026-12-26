@@ -119,7 +119,6 @@ class STREAMCAST_Shortcode {
 		$streamURL = $url ? esc_url_raw($url) : esc_url_raw(streamcast_get_meta($id, 'stream_url', ''));
 		$stationName = self::text(streamcast_get_meta($id, 'station_name', __('Station Name', 'streamcast')));
 		$welcomeMsg = self::text(streamcast_get_meta($id, 'welcome_msgs', __('Welcome Message', 'streamcast')));
-		$artWork = ''; // Default from block.json.
 		$backgroundColor = $background ? self::safe_color($background, '#f09f8b') : self::safe_color(streamcast_get_meta($id, 'background', '#f09f8b'), '#f09f8b');
 		$playerWidth = self::safe_width(streamcast_get_meta($id, 'playerWidth', '100%'), '100%');
 
@@ -155,9 +154,6 @@ class STREAMCAST_Shortcode {
 					'fetchNameFromUrl' => in_array($player_type, ['advanced', 'ultimate', 'echoStream', 'auroraPlay', 'wooden'], true) && (bool) streamcast_get_meta($id, 'fetchNameFromUrl', false),
 					'stationName' => $stationName,
 					'welcomeMessage' => $welcomeMsg,
-					'artWork' => $artWork,
-					'showTime' => true,
-					'playerPosition' => 'center',
 					'skin' => [
 						'name' => self::text($skin_name),
 						'width' => self::classic_width($skin_name),
@@ -166,52 +162,11 @@ class STREAMCAST_Shortcode {
 				],
 				'radioStyles' => [
 					'playerWidth' => $playerWidth,
-					'ultimate' => [
-						'playerColors' => 'theme',
-						'playerTheme' => 'dodgerBlue',
-						'playerOverlayColor' => 'rgba(15,17,21,0.5)',
-						'thumbnailBorderColor' => 'rgba(255, 255, 255, 0.2)',
-						'contentColor' => '#fff',
-						'buttonHoverColor' => 'orangered',
-						'progressActiveColor' => 'orangered',
-						'visualizerColor' => 'orangered',
-						'playerBackgroundImg' => '',
-						'posterImg' => [],
-					],
 					'echoStream' => [
-						'bgImg' => [],
 						'blur' => (int) streamcast_get_meta($id, 'blur_effect', 7),
 					],
 					'backgroundColor' => $backgroundColor,
-					'stationName' => [
-						'color' => '#fff',
-						'hoverColor' => '',
-						'typo' => [
-							'fontSize' => ['desktop' => 18],
-							'fontFamily' => 'Default',
-						],
-						'bgColor' => '#50241b',
-						'hoverBgColor' => '',
-					],
-					'artistFmName' => [
-						'color' => '#fff',
-						'typo' => [
-							'fontSize' => ['desktop' => 15],
-							'fontFamily' => 'Default',
-						],
-					],
 					'contentColor' => self::safe_color(streamcast_get_meta($id, 'contentColorEchoXauroraXwooden', '#fff'), '#fff'),
-					'playBtnColor' => 'red',
-					'timeStamp' => [
-						'color' => '#fff',
-						'hoverColor' => '',
-						'typo' => [
-							'fontSize' => ['desktop' => 18],
-							'fontFamily' => 'Default',
-						],
-						'bgColor' => '#50241b',
-						'hoverBgColor' => '',
-					],
 				],
 			],
 			'innerBlocks' => [],

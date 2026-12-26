@@ -12,9 +12,6 @@ const Ultimate = ({ attributes, id, fetchedStationName }) => {
     fetchNameFromUrl,
     stationName,
   } = radioPlayer;
-  // The free player always uses the Dodger Blue theme, the bundled poster and the default progress colour.
-  // Other themes, colours and images are StreamCast Pro settings; Pro renders them itself.
-  const progressActiveColor = "orangered";
 
   const playerRef = useRef(null);
   const audioRef = useRef(null);
@@ -139,8 +136,8 @@ const Ultimate = ({ attributes, id, fetchedStationName }) => {
     volumeBar.value = 50;
 
     const volumeBarStyle = (val) => {
-      volumeBar.style.background = `-webkit-gradient(linear, left top, right top, color-stop(${val}%,${progressActiveColor}), color-stop(${val}%, #fff))`;
-      volumeBar.style.background = `linear-gradient(90deg,${progressActiveColor} ${val}%, #fff ${val}%)`;
+      volumeBar.style.background = `-webkit-gradient(linear, left top, right top, color-stop(${val}%,orangered), color-stop(${val}%, #fff))`;
+      volumeBar.style.background = `linear-gradient(90deg,orangered ${val}%, #fff ${val}%)`;
 
       volumePlace.innerHTML = `${parseInt(val)}%`;
     };

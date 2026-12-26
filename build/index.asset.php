@@ -1,1 +1,1 @@
-<?php if ( ! defined( 'ABSPATH' ) ) { exit; } return array('dependencies' => array('react', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-escape-html', 'wp-html-entities', 'wp-i18n'), 'version' => 'a260159bc8a7a883b1bf');
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } return array('dependencies' => array('react', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-escape-html', 'wp-html-entities', 'wp-i18n'), 'version' => 'b126390d41c004c25e2f');
