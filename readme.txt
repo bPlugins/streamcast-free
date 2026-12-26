@@ -320,20 +320,16 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 == Changelog ==
 
-= 2.4.11 - 24 December 2026 =
-* **Security:** Player settings save only one value of the expected type, the B Circle controls are escaped, and the hidden Freemius pricing page opens the plugin's own pricing tab, so nothing loads from Freemius before opt-in.
-* **Security:** The [stream] player starts Plyr only on its own audio element and ignores Plyr settings typed into a post. The block starts only players the plugin printed. Cached stream titles are capped at 300 characters.
-* **Changed:** Each volume slider has its own id, editor and admin class names use the streamcast prefix, and Pro notes use their own style.
-* **Fix:** The shortcode copy button copies the whole shortcode, the players list shows the full shortcode, See Pro features works for editors, and the Feature Comparison shows the Standard player in Pro.
-* **Security:** Block and shortcode colours and widths accept only real colour and size values. Player data is encoded safely, so a quote in a station name no longer stops the players. The title lookup rejects malformed requests, uses only 200 answers and remembers failed lookups for a minute.
-* **Security:** The bundled Codestar framework escapes its output and reads form data safely. Its unused parts (Font Awesome, flatpickr, Chosen and unused option types) are removed.
-* **Privacy:** The B Circle skin, [stream] and .pls playlists connect to the stream only when Play is pressed.
-* **Changed:** Freemius opens its opt-in page only on the first activation and shows its notice only on the Plugins and StreamCast screens.
-* **Changed:** New shortcode names [streamcast_player] and [streamcast_stream]. [radio_player] and [stream] keep working.
-* **Changed:** The default ON AIR and play/pause images are redrawn by bPlugins (GPLv2 or later). Radionomy (closed) is no longer listed.
-* **Removed:** The bundled background image with a radio brand logo, the crown icons, unused code and styles, and a duplicate old Plyr stylesheet.
-* **Fix:** Several Ultimate and B Circle players work on one page, B Circle stops downloading when paused, Ultimate adds the port to the right place, EchoStream text stays readable on the default background, and the Our Plugins tab works on WordPress 6.3.
-* **Update:** Freemius 2.13.5, Immer 11.2.26 and React Router 7.18.8. All texts can be translated.
+= 2.4.11 - 26 December 2026 =
+* **Security:** Player settings, colours and sizes are sanitized, and output is escaped.
+* **Security:** Players use only the settings the plugin prints.
+* **Privacy:** B Circle, [stream] and .pls playlists connect only when Play is pressed.
+* **Changed:** The Freemius opt-in shows once, and only on plugin screens.
+* **Changed:** New shortcodes [streamcast_player] and [streamcast_stream]; old ones keep working.
+* **Changed:** Redrawn ON AIR and play/pause images, and class names use the streamcast prefix.
+* **Fix:** Fixed shortcode copy, several players on one page, B Circle pause and the Our Plugins tab.
+* **Update:** Freemius 2.13.5, Immer 11.2.26 and React Router 7.18.8.
+* **Removed:** Crown icons, a brand logo image, unused code and styles.
 
 = 2.4.10 - 14 December 2026 =
 * **Removed:** The Muses Radio Player and its skins: their licence does not allow them in a GPL plugin, and part of the code was obfuscated. Standard players that used a Muses skin now use the new Classic skin; saved settings are kept.
