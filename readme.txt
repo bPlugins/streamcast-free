@@ -259,7 +259,7 @@ Apart from the stream you enter, this plugin connects to the following services:
 
 2. **Freemius** (freemius.com / wp.freemius.com)
    - Used for: The optional Freemius SDK that handles opt-in usage tracking and the paid-plan checkout and upgrade page
-   - Data sent: Nothing until you opt in. After opt-in, basic site and plugin information as described by Freemius
+   - Data sent: Nothing until you opt in, except the deactivation form: if you submit it, your answer and an anonymous site ID are sent when the plugin is deleted. After opt-in, basic site and plugin information as described by Freemius
    - Loaded on: The plugin's admin pages, and the checkout page if you choose to upgrade
    - Terms: https://freemius.com/terms/ | Privacy Policy: https://freemius.com/privacy/
 
