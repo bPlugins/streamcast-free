@@ -1,6 +1,6 @@
 {
     "name": "bplugins/streamcast-free",
-    "description": "Play iceCast, Shoutcast, Radioco, Radionomy Live stream in Wordpress.",
+    "description": "Play Icecast, Shoutcast and other live radio streams in WordPress.",
     "version": "2.4.11",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",

@@ -107,9 +107,11 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
         <div className="posterImg">
           <img
             src={defaultArtwork}
-            alt={`Artwork for ${
+            alt={sprintf(
+              /* translators: %s: station name */
+              __("Artwork for %s", "streamcast"),
               fetchNameFromUrl ? fetchedStationName : stationName
-            }`}
+            )}
           />
         </div>
 
@@ -119,7 +121,7 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
             <button
               className={`play-pause-btn ${isLoading ? "loading" : ""}`}
               onClick={togglePlay}
-              aria-label={isPlaying ? "Pause" : "Play"}
+              aria-label={isPlaying ? __("Pause", "streamcast") : __("Play", "streamcast")}
               aria-pressed={isPlaying}
               disabled={isLoading}
             >
@@ -158,7 +160,7 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
               <button
                 className="vol"
                 onClick={toggleVolume}
-                aria-label={volume === 0 ? "Unmute" : "Mute"}
+                aria-label={volume === 0 ? __("Unmute", "streamcast") : __("Mute", "streamcast")}
                 aria-pressed={volume === 0}
               >
                 {volume === 0 ? (
@@ -182,7 +184,11 @@ const AuroraPlay = ({ attributes, fetchedStationName }) => {
               <span aria-hidden="true"></span>
               <time
                 className="time"
-                aria-label={`Current playback time ${formatTime(currentTime)}`}
+                aria-label={sprintf(
+              /* translators: %s: playback time, such as 01:23 */
+              __("Current playback time %s", "streamcast"),
+              formatTime(currentTime)
+            )}
               >
                 {formatTime(currentTime)}
               </time>

@@ -101,7 +101,7 @@ const Advanced2 = ({ attributes, fetchedStationName }) => {
         <div className="details">
           <div className="info">
             <h3>{fetchNameFromUrl ? fetchedStationName : stationName}</h3>
-            <p>{welcomeMessage || "Listen to the radio stream"}</p>
+            <p>{welcomeMessage || __("Listen to the radio stream", "streamcast")}</p>
           </div>
 
           <div className="controls">
@@ -123,7 +123,7 @@ const Advanced2 = ({ attributes, fetchedStationName }) => {
         <button
           className="vol-btn"
           onClick={toggleVolume}
-          aria-label={volume === 0 ? "Unmute" : "Mute"}
+          aria-label={volume === 0 ? __("Unmute", "streamcast") : __("Mute", "streamcast")}
           aria-pressed={volume === 0}
         >
           {volume === 0 ? (

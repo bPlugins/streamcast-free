@@ -267,7 +267,7 @@ The bundled Plyr library can play YouTube and Vimeo videos and Google IMA ads, b
 
 The player images and the dashboard page images (including the plugin icon and banner) are bundled with the plugin and are not loaded from other sites. The default player images in `build/images` (the ON AIR poster and artwork, and the B Circle play and pause buttons) were drawn by bPlugins for StreamCast and are licensed GPLv2 or later, like the plugin.
 
-Share buttons in the player (Facebook, Twitter/X) only open the network's share page when a visitor clicks them. Facebook: [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/). X: [Terms](https://x.com/en/tos), [Privacy Policy](https://x.com/en/privacy).
+Share buttons in the player (Facebook, Twitter/X) only open the network's share page when a visitor clicks them. Facebook: [Terms](https://www.facebook.com/legal/terms), [Privacy Policy](https://www.facebook.com/privacy/policy/). X: [Terms](https://x.com/en/tos), [Privacy Policy](https://x.com/en/privacy).
 
 == Third-Party Libraries ==
 
@@ -321,6 +321,7 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 == Changelog ==
 
 = 2.4.11 - 24 December 2026 =
+* **Security:** Player settings save only one value of the expected type, the B Circle controls are escaped, and the hidden Freemius pricing page opens the plugin's own pricing tab, so nothing loads from Freemius before opt-in.
 * **Security:** The [stream] player starts Plyr only on its own audio element and ignores Plyr settings typed into a post. The block starts only players the plugin printed. Cached stream titles are capped at 300 characters.
 * **Changed:** Each volume slider has its own id, editor and admin class names use the streamcast prefix, and Pro notes use their own style.
 * **Fix:** The shortcode copy button copies the whole shortcode, the players list shows the full shortcode, See Pro features works for editors, and the Feature Comparison shows the Standard player in Pro.
@@ -374,7 +375,7 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 
 = 2.4.3 - 5 July 2026 =
 * **Refactor:** Reorganized plugin architecture by keeping blocks under src/blocks/streamcast/ and admin dashboard under src/admin-dashboard/.
-* **Refactor:** Realigned all backend PHP file and folder structures, namespaces, classes, and constants to match the StreamCast free repository on GitHub while preserving all premium-only features.
+* **Refactor:** Realigned all backend PHP file and folder structures, namespaces, classes, and constants to match the StreamCast free repository on GitHub.
 * **Update:** Upgraded admin dashboard welcome layout to use the unified bpl-tools Admin experience.
 
 = 2.4.2 - 26 May 2026 =
@@ -430,7 +431,7 @@ This plugin bundles the following third-party libraries. Their licenses are GPL-
 * Fixed unexpected number issue
 
 = 2.2.0 - 26 Aug 2023 =
-* Added new premium skin "B Circle"
+* Added new skin "B Circle"
 
 = 2.1.11 - 26 Aug 2023 =
 * Fixed uncaught error at line 335

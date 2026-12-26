@@ -107,7 +107,7 @@ const EchoStream = ({ attributes, id = 'streamcast', fetchedStationName }) => {
           <button
             onClick={togglePlay}
             className={`echoStream__play-button ${isLoading ? "loading" : ""}`}
-            aria-label={isPlaying ? "Pause" : "Play"}
+            aria-label={isPlaying ? __("Pause", "streamcast") : __("Play", "streamcast")}
             aria-pressed={isPlaying}
             disabled={isLoading}
           >
@@ -130,7 +130,7 @@ const EchoStream = ({ attributes, id = 'streamcast', fetchedStationName }) => {
               <button
                 onClick={toggleVolume}
                 onMouseEnter={() => setShowVolume(true)}
-                aria-label={volume === 0 ? "Unmute" : "Mute"}
+                aria-label={volume === 0 ? __("Unmute", "streamcast") : __("Mute", "streamcast")}
                 aria-pressed={volume === 0}
               >
                 {volume === 0 ? (

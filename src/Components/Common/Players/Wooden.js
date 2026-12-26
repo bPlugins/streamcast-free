@@ -1,4 +1,4 @@
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import React, { useEffect, useState, useRef } from "react";
 import { PauseIcon, PlayIcon, VolumeUp, VolumeX } from "../../../utils/icons";
 
@@ -99,7 +99,7 @@ const Wooden = ({ attributes, id = 'streamcast', fetchedStationName }) => {
             <button
               className={`play-pause-btn ${isLoading ? "loading" : ""}`}
               onClick={togglePlay}
-              aria-label={isPlaying ? "Pause" : "Play"}
+              aria-label={isPlaying ? __("Pause", "streamcast") : __("Play", "streamcast")}
               aria-pressed={isPlaying}
               disabled={isLoading}
             >
@@ -115,7 +115,7 @@ const Wooden = ({ attributes, id = 'streamcast', fetchedStationName }) => {
             <button
               className="toggleVol"
               onClick={toggleVolume}
-              aria-label={volume === 0 ? "Unmute" : "Mute"}
+              aria-label={volume === 0 ? __("Unmute", "streamcast") : __("Mute", "streamcast")}
               aria-pressed={volume === 0}
               onMouseEnter={() => setShowVolume(true)}
             >
@@ -160,7 +160,11 @@ const Wooden = ({ attributes, id = 'streamcast', fetchedStationName }) => {
             </div>
             <time
               className="time"
-              aria-label={`Current playback time ${formatTime(currentTime)}`}
+              aria-label={sprintf(
+              /* translators: %s: playback time, such as 01:23 */
+              __("Current playback time %s", "streamcast"),
+              formatTime(currentTime)
+            )}
             >
               {formatTime(currentTime)}
             </time>

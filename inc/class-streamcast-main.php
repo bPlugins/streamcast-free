@@ -44,6 +44,7 @@ class STREAMCAST_Main {
 		add_shortcode('stream', [__CLASS__, 'stream_shortcode']);
 		add_shortcode('streamcast_stream', [__CLASS__, 'stream_shortcode']);
 		add_action('admin_init', [__CLASS__, 'delete_old_data']);
+		add_action('admin_init', [__CLASS__, 'redirect_pricing_page']);
 		add_filter('plugin_action_links_' . plugin_basename(STREAMCAST_PLUGIN_FILE), [$this, 'add_action_links']);
 	}
 	
@@ -51,13 +52,25 @@ class STREAMCAST_Main {
 	 * Once per update: delete the dismissal flag of the promotion banner that 2.4.9 had (the banner is gone).
 	 */
 	public static function delete_old_data() {
-		if ( get_option( 'streamcast_cleanup_version' ) === STREAMCAST_PLUGIN_VERSION ) {
+		if ( ! current_user_can( 'manage_options' ) || get_option( 'streamcast_cleanup_version' ) === STREAMCAST_PLUGIN_VERSION ) {
 			return;
 		}
 		delete_metadata( 'user', 0, 'streamcast_promo_banner_dismissed_permanent', '', true );
 		update_option( 'streamcast_cleanup_version', STREAMCAST_PLUGIN_VERSION, false );
 	}
 
+
+	/**
+	 * Freemius keeps a hidden pricing page (streamcast-pricing) that loads its checkout from api.freemius.com. This free
+	 * plugin opens its own pricing tab instead, so nothing is loaded from Freemius before the user opts in.
+	 */
+	public static function redirect_pricing_page() {
+		if ( ! isset( $_GET['page'] ) || 'streamcast-pricing' !== sanitize_key( wp_unslash( $_GET['page'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+		wp_safe_redirect( \StreamCast\Functions::pro_url() );
+		exit;
+	}
 
 	public static function enqueue_admin_assets($hook) {
 		global $typenow;

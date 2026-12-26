@@ -97,6 +97,7 @@ export const welcomeInfo = ( adminUrl ) => {
 				version: '2.4.11 - 24 December 2026',
 				type: 'Fix',
 				list: [
+					"<strong>Security:</strong> Player settings save only one value of the expected type, the B Circle controls are escaped, and the hidden Freemius pricing page opens the plugin's own pricing tab, so nothing loads from Freemius before opt-in.",
 					'<strong>Security:</strong> The [stream] player starts Plyr only on its own audio element and ignores Plyr settings typed into a post. The block starts only players the plugin printed. Cached stream titles are capped at 300 characters.',
 					'<strong>Changed:</strong> Each volume slider has its own id, editor and admin class names use the streamcast prefix, and Pro notes use their own style.',
 					'<strong>Fix:</strong> The shortcode copy button copies the whole shortcode, the players list shows the full shortcode, See Pro features works for editors, and the Feature Comparison shows the Standard player in Pro.',

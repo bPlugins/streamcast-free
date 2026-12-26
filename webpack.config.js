@@ -53,12 +53,12 @@ class ReplaceShortLinks {
 	}
 }
 
-// The dashboard header and the Welcome overview of bpl-tools show a padlock and a crown on their "Upgrade Pro"
-// buttons. In this plugin's build they import src/admin-dashboard/utils/adminIcons.js instead, which shows an arrow.
-// bpl-tools itself is not changed.
-const DASHBOARD_ICON_IMPORTERS = /bpl-tools[\\/]Admin[\\/](Header|Welcome[\\/]Overview)$/;
-const freeDashboardIcons = new webpack.NormalModuleReplacementPlugin( /^(\.\.\/)+utils\/icons(\.js)?$/, ( resource ) => {
-	if ( DASHBOARD_ICON_IMPORTERS.test( resource.context ) ) {
+// The bpl-tools dashboard icons include a crown and a padlock. In this plugin's build every import of
+// bpl-tools/Admin/utils/icons gets src/admin-dashboard/utils/adminIcons.js instead, a copy without those two (an arrow
+// and a shield take their place). bpl-tools itself is not changed.
+const BPL_ADMIN_ICONS = path.resolve( __dirname, '../bpl-tools/Admin/utils/icons' );
+const freeDashboardIcons = new webpack.NormalModuleReplacementPlugin( /utils\/icons(\.js)?$/, ( resource ) => {
+	if ( resource.context && path.resolve( resource.context, resource.request ).replace( /\.js$/, '' ) === BPL_ADMIN_ICONS ) {
 		resource.request = path.resolve( __dirname, 'src/admin-dashboard/utils/adminIcons.js' );
 	}
 } );

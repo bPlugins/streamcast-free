@@ -6,7 +6,54 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class Functions {
 	public static function get_meta( $id, $key, $default = null ) {
 		$value = get_post_meta( $id, $key, true );
+		// Each player setting is one value; anything else (such as an array) falls back to the default.
+		if ( ! is_scalar( $value ) ) {
+			return $default;
+		}
 		return $value ?: $default;
+	}
+
+	/**
+	 * Gives each meta box field without its own sanitize callback one for its type, so only a single value of the
+	 * expected kind is saved: one of the field's options, a number, a switch, a URL or plain text.
+	 */
+	public static function with_sanitizers( $fields ) {
+		foreach ( $fields as $i => $field ) {
+			if ( empty( $field['id'] ) || empty( $field['type'] ) || isset( $field['sanitize'] ) ) {
+				continue;
+			}
+			$default = isset( $field['default'] ) && is_scalar( $field['default'] ) ? (string) $field['default'] : '';
+			$options = isset( $field['options'] ) && is_array( $field['options'] ) ? array_map( 'strval', array_keys( $field['options'] ) ) : array();
+			switch ( $field['type'] ) {
+				case 'radio':
+				case 'select':
+				case 'button_set':
+					$fields[ $i ]['sanitize'] = static function ( $value ) use ( $options, $default ) {
+						return is_scalar( $value ) && in_array( (string) $value, $options, true ) ? (string) $value : $default;
+					};
+					break;
+				case 'number':
+				case 'spinner':
+					$fields[ $i ]['sanitize'] = static function ( $value ) use ( $default ) {
+						return is_scalar( $value ) && is_numeric( $value ) ? (string) ( 0 + $value ) : $default;
+					};
+					break;
+				case 'switcher':
+					$fields[ $i ]['sanitize'] = static function ( $value ) {
+						return is_scalar( $value ) && in_array( (string) $value, array( '1', 'true', 'on', 'yes' ), true ) ? '1' : '0';
+					};
+					break;
+				default:
+					$is_url = false !== strpos( $field['id'], 'url' );
+					$fields[ $i ]['sanitize'] = static function ( $value ) use ( $is_url ) {
+						if ( ! is_scalar( $value ) ) {
+							return '';
+						}
+						return $is_url ? esc_url_raw( trim( (string) $value ) ) : sanitize_text_field( (string) $value );
+					};
+			}
+		}
+		return $fields;
 	}
 
 	/**

@@ -20,6 +20,7 @@ export const renderPlayer = (
       return (
         <Advanced2
           attributes={attributes}
+          id={id}
           fetchedStationName={fetchedStationName}
         />
       );
@@ -27,6 +28,7 @@ export const renderPlayer = (
       return (
         <Minimal
           attributes={attributes}
+          id={id}
           fetchedStationName={fetchedStationName}
         />
       );
@@ -50,6 +52,7 @@ export const renderPlayer = (
       return (
         <EchoStream
           attributes={attributes}
+          id={id}
           fetchedStationName={fetchedStationName}
         />
       );
@@ -57,6 +60,7 @@ export const renderPlayer = (
       return (
         <AuroraPlay
           attributes={attributes}
+          id={id}
           fetchedStationName={fetchedStationName}
         />
       );
@@ -64,6 +68,7 @@ export const renderPlayer = (
       return (
         <Wooden
           attributes={attributes}
+          id={id}
           fetchedStationName={fetchedStationName}
         />
       );

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T05:13:37+00:00\n"
+"POT-Creation-Date: 2026-12-26T02:27:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: streamcast\n"
@@ -112,31 +112,31 @@ msgstr ""
 msgid "Paste it into any post, page, or widget."
 msgstr ""
 
-#: inc/class-streamcast-functions.php:60
+#: inc/class-streamcast-functions.php:107
 #: inc/class-streamcast-sidebox.php:202
 msgid "Available in StreamCast Pro"
 msgstr ""
 
-#: inc/class-streamcast-functions.php:64
+#: inc/class-streamcast-functions.php:111
 #: inc/class-streamcast-sidebox.php:212
 msgid "See Pro features"
 msgstr ""
 
-#: inc/class-streamcast-main.php:72
+#: inc/class-streamcast-main.php:85
 msgid "Copied!"
 msgstr ""
 
-#: inc/class-streamcast-main.php:73
+#: inc/class-streamcast-main.php:86
 #: build/admin-post.js:1
 msgid "Press Ctrl+C to copy"
 msgstr ""
 
-#: inc/class-streamcast-main.php:90
-#: inc/class-streamcast-main.php:91
+#: inc/class-streamcast-main.php:103
+#: inc/class-streamcast-main.php:104
 msgid "Demo & Help"
 msgstr ""
 
-#: inc/class-streamcast-main.php:153
+#: inc/class-streamcast-main.php:166
 msgid "Help & Demos"
 msgstr ""
 
@@ -193,7 +193,7 @@ msgid "Wooden"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:47
-#: build/index.js:10
+#: build/index.js:14
 msgid "Stream URL*"
 msgstr ""
 
@@ -206,7 +206,7 @@ msgid "Remove Mp3"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:58
-#: build/index.js:10
+#: build/index.js:14
 msgid "Stream URL"
 msgstr ""
 
@@ -232,12 +232,12 @@ msgstr ""
 
 #: inc/class-streamcast-metabox.php:71
 #: inc/class-streamcast-metabox.php:78
-#: build/index.js:10
+#: build/index.js:14
 msgid "Station Name*"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:87
-#: build/index.js:10
+#: build/index.js:14
 msgid "Welcome Message*"
 msgstr ""
 
@@ -248,7 +248,7 @@ msgstr ""
 #: inc/class-streamcast-metabox.php:102
 #: inc/class-streamcast-metabox.php:110
 #: inc/class-streamcast-metabox.php:178
-#: build/index.js:10
+#: build/index.js:14
 msgid "Player Width"
 msgstr ""
 
@@ -271,22 +271,22 @@ msgid "B Circle"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:131
-#: build/index.js:10
+#: build/index.js:14
 msgid "Stream Provider*"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:133
-#: build/index.js:10
+#: build/index.js:14
 msgid "SHOUT cast"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:134
-#: build/index.js:10
+#: build/index.js:14
 msgid "Ice cast"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:135
-#: build/index.js:10
+#: build/index.js:14
 msgid "Other"
 msgstr ""
 
@@ -314,17 +314,17 @@ msgstr ""
 
 #: inc/class-streamcast-metabox.php:198
 #: inc/class-streamcast-metabox.php:206
-#: build/index.js:10
+#: build/index.js:14
 msgid "Background Color"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:214
-#: build/index.js:10
+#: build/index.js:14
 msgid "Content Color"
 msgstr ""
 
 #: inc/class-streamcast-metabox.php:221
-#: build/index.js:10
+#: build/index.js:14
 msgid "Fetch From URL"
 msgstr ""
 
@@ -1224,12 +1224,12 @@ msgid "Radio"
 msgstr ""
 
 #: build/admin-dashboard.js:21
-#: build/index.js:1
-#: build/index.js:7
-#: build/index.js:10
-#: build/view.js:1
-#: build/view.js:7
-#: build/view.js:10
+#: build/index.js:2
+#: build/index.js:8
+#: build/index.js:13
+#: build/view.js:2
+#: build/view.js:8
+#: build/view.js:13
 msgid "Live"
 msgstr ""
 
@@ -1531,588 +1531,645 @@ msgid "Minimal audio player"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:7
-#: build/index.js:10
+#: build/index.js:2
+#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:13
 #: build/view.js:1
-#: build/view.js:7
-#: build/view.js:10
-msgid "Loading audio"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:3
-#: build/index.js:7
-#: build/index.js:10
-#: build/view.js:1
-#: build/view.js:3
-#: build/view.js:7
-#: build/view.js:10
-msgid "Volume"
-msgstr ""
-
-#: build/index.js:1
-#: build/view.js:1
-msgid "The stream could not be played."
-msgstr ""
-
-#: build/index.js:1
-#: build/view.js:1
-msgid "Connecting…"
-msgstr ""
-
-#: build/index.js:1
-#: build/view.js:1
-msgid "Stop"
-msgstr ""
-
-#: build/index.js:1
-#: build/view.js:1
-msgid "Play"
-msgstr ""
-
-#: build/index.js:1
-#: build/view.js:1
-msgid "Unmute"
-msgstr ""
-
-#: build/index.js:1
-#: build/view.js:1
-msgid "Mute"
-msgstr ""
-
-#: build/index.js:1
-#: build/view.js:1
-msgid "Play or pause"
-msgstr ""
-
-#: build/index.js:1
-#: build/view.js:1
+#: build/view.js:2
+#: build/view.js:8
+#: build/view.js:12
+#: build/view.js:13
 msgid "Pause"
 msgstr ""
 
 #: build/index.js:1
+#: build/index.js:2
+#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:13
 #: build/view.js:1
+#: build/view.js:2
+#: build/view.js:8
+#: build/view.js:12
+#: build/view.js:13
+msgid "Play"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:13
+#: build/view.js:1
+#: build/view.js:8
+#: build/view.js:12
+#: build/view.js:13
+msgid "Loading audio"
+msgstr ""
+
+#. translators: %s: playback time, such as 01:23
+#: build/index.js:2
+#: build/index.js:13
+#: build/index.js:14
+#: build/view.js:2
+#: build/view.js:13
+#: build/view.js:14
+#, js-format
+msgid "Current playback time %s"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:13
+#: build/index.js:14
+#: build/view.js:2
+#: build/view.js:8
+#: build/view.js:12
+#: build/view.js:13
+#: build/view.js:14
+msgid "Unmute"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:8
+#: build/index.js:12
+#: build/index.js:13
+#: build/index.js:14
+#: build/view.js:2
+#: build/view.js:8
+#: build/view.js:12
+#: build/view.js:13
+#: build/view.js:14
+msgid "Mute"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:4
+#: build/index.js:8
+#: build/index.js:14
+#: build/view.js:2
+#: build/view.js:4
+#: build/view.js:8
+#: build/view.js:14
+msgid "Volume"
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "The stream could not be played."
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "Connecting…"
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "Stop"
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
+msgid "Play or pause"
+msgstr ""
+
+#: build/index.js:2
+#: build/view.js:2
 msgid "Standard audio player"
 msgstr ""
 
 #. translators: %s: station name
-#: build/index.js:2
-#: build/index.js:4
-#: build/view.js:2
-#: build/view.js:4
+#: build/index.js:3
+#: build/index.js:5
+#: build/view.js:3
+#: build/view.js:5
 #, js-format
 msgid "Audio stream for %s"
 msgstr ""
 
-#: build/index.js:2
-#: build/view.js:2
+#: build/index.js:3
+#: build/view.js:3
 msgid "Ultimate audio player"
 msgstr ""
 
 #. translators: %s: station name
-#: build/index.js:3
-#: build/view.js:3
+#: build/index.js:4
+#: build/view.js:4
 #, js-format
 msgid "%s station poster"
 msgstr ""
 
-#: build/index.js:3
-#: build/index.js:10
-#: build/view.js:3
-#: build/view.js:10
+#: build/index.js:4
+#: build/index.js:13
+#: build/view.js:4
+#: build/view.js:13
 msgid "Volume control"
 msgstr ""
 
-#: build/index.js:3
-#: build/view.js:3
+#: build/index.js:4
+#: build/view.js:4
 msgid "Mute audio"
 msgstr ""
 
-#: build/index.js:3
-#: build/view.js:3
+#: build/index.js:4
+#: build/view.js:4
 msgid "Unmute audio"
 msgstr ""
 
-#: build/index.js:3
-#: build/view.js:3
+#: build/index.js:4
+#: build/view.js:4
 msgid "Toggle audio visualizer"
 msgstr ""
 
-#: build/index.js:3
-#: build/view.js:3
+#: build/index.js:4
+#: build/view.js:4
 msgid "Play audio"
 msgstr ""
 
-#: build/index.js:3
-#: build/view.js:3
+#: build/index.js:4
+#: build/view.js:4
 msgid "Live indicator"
 msgstr ""
 
-#: build/index.js:4
-#: build/index.js:7
-#: build/view.js:4
-#: build/view.js:7
+#: build/index.js:5
+#: build/index.js:8
+#: build/view.js:5
+#: build/view.js:8
 msgid "Listening to this awesome radio!"
 msgstr ""
 
-#: build/index.js:4
-#: build/index.js:7
-#: build/view.js:4
-#: build/view.js:7
+#: build/index.js:5
+#: build/index.js:8
+#: build/view.js:5
+#: build/view.js:8
 msgid "Check out this Radio"
 msgstr ""
 
 #. translators: %s: the stream URL.
-#: build/index.js:7
-#: build/view.js:7
+#: build/index.js:8
+#: build/view.js:8
 #, js-format
 msgid "Listen here: %s"
 msgstr ""
 
-#: build/index.js:7
-#: build/view.js:7
+#: build/index.js:8
+#: build/view.js:8
 msgid "EchoStream audio player"
 msgstr ""
 
-#: build/index.js:7
-#: build/index.js:10
-#: build/view.js:7
-#: build/view.js:10
+#: build/index.js:8
+#: build/index.js:13
+#: build/view.js:8
+#: build/view.js:13
 msgid "Live broadcast"
 msgstr ""
 
-#: build/index.js:7
-#: build/index.js:10
-#: build/view.js:7
-#: build/view.js:10
+#: build/index.js:8
+#: build/index.js:12
+#: build/view.js:8
+#: build/view.js:12
 msgid "Share this station"
 msgstr ""
 
-#: build/index.js:7
-#: build/index.js:10
-#: build/view.js:7
-#: build/view.js:10
+#: build/index.js:8
+#: build/index.js:13
+#: build/view.js:8
+#: build/view.js:13
 msgid "Close share options"
 msgstr ""
 
-#: build/index.js:7
-#: build/view.js:7
+#: build/index.js:8
+#: build/view.js:8
 msgid "Share"
 msgstr ""
 
-#: build/index.js:7
-#: build/index.js:10
-#: build/view.js:7
-#: build/view.js:10
+#: build/index.js:8
+#: build/index.js:13
+#: build/view.js:8
+#: build/view.js:13
 msgid "Share on Twitter"
 msgstr ""
 
-#: build/index.js:7
-#: build/index.js:10
-#: build/view.js:7
-#: build/view.js:10
+#: build/index.js:8
+#: build/index.js:13
+#: build/view.js:8
+#: build/view.js:13
 msgid "Share on Facebook"
 msgstr ""
 
-#: build/index.js:7
-#: build/index.js:10
-#: build/view.js:7
-#: build/view.js:10
+#: build/index.js:8
+#: build/index.js:13
+#: build/view.js:8
+#: build/view.js:13
 msgid "Share via Email"
 msgstr ""
 
 #. translators: %s: the stream URL.
-#: build/index.js:10
-#: build/view.js:10
+#: build/index.js:11
+#: build/view.js:11
 #, js-format
 msgid "Listen to this awesome radio here: %s"
 msgstr ""
 
-#: build/index.js:10
-#: build/view.js:10
+#: build/index.js:11
+#: build/view.js:11
 msgid "Aurora audio player"
 msgstr ""
 
-#: build/index.js:10
-#: build/view.js:10
+#. translators: %s: station name
+#: build/index.js:12
+#: build/view.js:12
+#, js-format
+msgid "Artwork for %s"
+msgstr ""
+
+#: build/index.js:13
+#: build/view.js:13
 msgid "Share station"
 msgstr ""
 
-#: build/index.js:10
-#: build/view.js:10
+#: build/index.js:13
+#: build/view.js:13
 msgid "Audio player"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
+#: build/view.js:14
+msgid "Listen to the radio stream"
+msgstr ""
+
+#: build/index.js:14
 msgid "Normal"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Hover"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Solid"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Dashed"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Dotted"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Double"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Groove"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Inset"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Outset"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Ridge"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "All Sides"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Top"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Right"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Bottom"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Top Right"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Top Bottom"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Top Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Top Right Bottom"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Top Right Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Top Bottom Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Right Bottom"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Right Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Right Bottom Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Bottom Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Rose Pink"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Sky Blue"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Sunset Orange"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Emerald Green"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Lavender Red"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Violet Purple"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Gradient"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Default"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Auto"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Hidden"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Visible"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Scroll"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "None"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Fade Up"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Fade Down"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Fade Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Fade Right"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Fade Up Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Fade Up Right"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Fade Down Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Fade Down Right"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Flip Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Flip Right"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Flip Up"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Flip Down"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom In"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom In Up"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom In Down"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom In Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom In Right"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom Out"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom Out Up"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom Out Down"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom Out Right"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Zoom Out Left"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Player"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Radio Player Type:"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "If your site uses https://, the stream URL must use https:// too."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Stream Source"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Player position (left, center, right) is available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Skins:"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Auto Play, Initial Volume Control, Fetch Station Name from URL and player position (left, center, right) are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "The welcome message won't be shown if you fetch the name from the URL."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Custom Artwork Image (94x94 px), Auto Play, Initial Volume Control, Show/Hide Play Time, a background colour picker for this player and player position (left, center, right) are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Stream Port"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Stream Mount Point"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "If the Fetch From URL is checked, use the station name from the stream URL if available; otherwise, use the name set above."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "More themes (Bittersweet, Lightsea Green), your own poster and background image, and custom colours are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "If the station name cannot be read from the URL, the station name above is used."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Artist/FM Name*"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Custom Artwork Image and player position (left, center, right) are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Blur"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Your own background image, colours for each part of the player and typography are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Vintage textures, hover effects and time styling are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Custom Branding (Poster Image, Background Image), Custom Color Overlays for visualizer and buttons are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Palette"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Custom"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Global Colors"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Customize"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Theme Colors"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Reset"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Color:"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Advanced Color control for every UI element, Hover Background Colors, Typography control (Station Name & Artist Name) are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Advanced Color control for small elements, Hover Background Styles, Typography control (Station Name & Artist Name) are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Station Name Typography (Font Control), Timestamp Typography & Color, Custom Textures are available in StreamCast Pro."
 msgstr ""
 
-#: build/index.js:10
-#: build/view.js:10
+#: build/index.js:14
+#: build/view.js:14
 msgid "No Title Available"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Please select a player type in settings!"
 msgstr ""
 
-#: build/index.js:10
+#: build/index.js:14
 msgid "Enter your stream URL in the block settings (General tab) to show the player."
 msgstr ""
 

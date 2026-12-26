@@ -16,7 +16,8 @@
   "textdomain": "streamcast",
   "attributes": {
     "align": {
-      "type": "string"
+      "type": "string",
+      "enum": ["", "left", "center", "right", "wide", "full"]
     },
     "radioPlayer": {
       "type": "object",

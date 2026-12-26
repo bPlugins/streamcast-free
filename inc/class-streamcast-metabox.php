@@ -21,7 +21,7 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 
 	\STREAMCAST_STREAMCAST_CSF::createSection($streamcast_prefix, array(
 		'title' => __('Required fields are marked with an * (asterisk)', 'streamcast'),
-		'fields' => array(
+		'fields' => \StreamCast\Functions::with_sanitizers(array(
 			array(
 				'id' => 'opt-radio',
 				'type' => 'radio',
@@ -325,7 +325,7 @@ if (class_exists('STREAMCAST_STREAMCAST_CSF')) {
 				'dependency' => array('opt-radio', 'any', 'echoStream,auroraPlay,wooden'),
 			),
 
-		)
+		))
 	));
 
 }

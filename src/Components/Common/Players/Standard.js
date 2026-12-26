@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
+import { escapeAttribute, escapeHTML } from "@wordpress/escape-html";
 import { decodeEntities } from "@wordpress/html-entities";
 import { PauseIcon, PlayIcon, VolumeUp, VolumeX } from "../../../utils/icons";
 import pauseIcon from "../../../../public/images/Pause_circle_icon.png";
@@ -184,14 +185,14 @@ const Standard = ({ attributes, id, fetchedStationName }) => {
         <div class="plyr__controls">
           <button
             class="plyr__control"
-            aria-label="${__("Play or pause", "streamcast")}"
+            aria-label="${escapeAttribute(__("Play or pause", "streamcast"))}"
             data-plyr="play"
             aria-pressed="false"
           >
-            <img src=${pauseIcon} alt="" class="icon--pressed" aria-hidden="true" />
-            <img src=${playIcon} alt="" class="icon--not-pressed" aria-hidden="true" />
-            <span class="label--pressed plyr__tooltip" role="tooltip">${__("Pause", "streamcast")}</span>
-            <span class="label--not-pressed plyr__tooltip" role="tooltip">${__("Play", "streamcast")}</span>
+            <img src="${escapeAttribute(pauseIcon)}" alt="" class="icon--pressed" aria-hidden="true" />
+            <img src="${escapeAttribute(playIcon)}" alt="" class="icon--not-pressed" aria-hidden="true" />
+            <span class="label--pressed plyr__tooltip" role="tooltip">${escapeHTML(__("Pause", "streamcast"))}</span>
+            <span class="label--not-pressed plyr__tooltip" role="tooltip">${escapeHTML(__("Play", "streamcast"))}</span>
           </button>
         </div>
       `,

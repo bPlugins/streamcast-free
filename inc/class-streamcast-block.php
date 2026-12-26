@@ -83,6 +83,8 @@ class STREAMCAST_Block {
 	public static function enqueue_assets() {
 		// Plyr 3.8.5's own stylesheet, unmodified, then the player styles of StreamCast.
 		wp_register_style('streamcast-plyr', STREAMCAST_PLUGIN_DIR . 'assets/vendor/plyr/plyr.css', array(), '3.8.5');
+		// Plyr's fullscreen fallback class is not scoped to its player; keep it from moving other elements that use it.
+		wp_add_inline_style('streamcast-plyr', ':not(.plyr).plyr--fullscreen-fallback{position:static!important;inset:auto!important;z-index:auto!important;width:auto!important;height:auto!important}');
 		wp_enqueue_style('streamcast-radio', STREAMCAST_PLUGIN_DIR . 'public/css/radio.css', array('streamcast-plyr'), STREAMCAST_PLUGIN_VERSION, 'all');
 		wp_enqueue_script('streamcast-player', STREAMCAST_PLUGIN_DIR . 'public/js/streamcast-final.js', array(), STREAMCAST_PLUGIN_VERSION, true);
 
